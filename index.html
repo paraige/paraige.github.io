@@ -35,7 +35,7 @@
         <span>Paraige</span>
       </a>
       <nav class="top-nav" aria-label="Sections">
-        <a href="#pages"><span lang="en">Pages</span><span lang="fr">Pages</span></a>
+        <a href="#pages"><span lang="en">Features</span><span lang="fr">Fonctionnalités</span></a>
         <a href="#assistant"><span lang="en">Assistant</span><span lang="fr">Assistant</span></a>
         <a href="#import"><span lang="en">Import</span><span lang="fr">Import</span></a>
         <a href="#prices"><span lang="en">Prices</span><span lang="fr">Cours</span></a>
@@ -72,12 +72,12 @@
     <!-- How it is used: at the user's own pace. -->
     <section class="plain rhythm" id="rhythm" aria-labelledby="rhythm-title">
       <div class="wrap">
-        <div class="split">
-          <div>
-            <h2 id="rhythm-title">
+        <h2 id="rhythm-title">
               <span lang="en">At your own pace</span>
               <span lang="fr">À votre rythme</span>
             </h2>
+        <div class="split">
+          <div>
             <p class="section-intro">
               <span lang="en">Every day, every week, or once a month, it's up to you: Paraige gives you the picture whenever you look. Nothing to keep up with in between. Download your statements, drop them in, and everything is up to date.</span>
               <span lang="fr">Chaque jour, chaque semaine, ou une fois par mois, c'est votre choix : Paraige vous donne la vue d'ensemble quand vous la regardez. Rien à tenir à jour entre deux. Téléchargez vos relevés, déposez-les, et tout est à jour.</span>
@@ -130,10 +130,6 @@
           <span lang="en">One page for each question</span>
           <span lang="fr">Une page pour chaque question</span>
         </h2>
-        <p class="section-intro">
-          <span lang="en">The same sidebar as in the app. Pick a page to see it, with the data of a fictitious household.</span>
-          <span lang="fr">La même barre latérale que dans l'app. Choisissez une page pour la voir, avec les données d'un foyer fictif.</span>
-        </p>
 
         <div class="explorer">
           <div class="explorer-nav" role="tablist" aria-orientation="vertical" aria-labelledby="pages-title">
@@ -250,12 +246,12 @@
     <!-- Assistant: every other question, through MCP. -->
     <section class="plain assistant" id="assistant" aria-labelledby="assistant-title">
       <div class="wrap">
-        <div class="split">
-          <div>
-            <h2 id="assistant-title">
+        <h2 id="assistant-title">
               <span lang="en">And for every other question</span>
               <span lang="fr">Et pour toutes les autres questions</span>
             </h2>
+        <div class="split">
+          <div>
             <p class="section-intro">
               <span lang="en">Paraige's pages answer the main questions. For everything else, connect an assistant: a model running on your computer, or an online one if you wish. Paraige gives it what it needs to answer, and it can answer questions nobody thought of.</span>
               <span lang="fr">Les pages de Paraige répondent aux questions principales. Pour tout le reste, branchez un assistant : un modèle qui tourne sur votre ordinateur, ou un service en ligne si vous le souhaitez. Paraige lui donne ce qu'il faut pour répondre, y compris aux questions auxquelles on n'aurait pas pensé.</span>
@@ -289,21 +285,18 @@
             </div>
           </figure>
         </div>
-        <p class="chat-note">
-          <span lang="en">Real exchanges on the fictitious demo household: the assistant wrote these answers from what Paraige returned.</span>
-          <span lang="fr">Échanges réels sur le foyer fictif de démonstration : l'assistant a rédigé ces réponses à partir de ce que Paraige lui a renvoyé.</span>
-        </p>
       </div>
     </section>
 
     <!-- Statement import: a real sequence, hence the numbers. -->
     <section class="band" id="import" aria-labelledby="import-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="import-title">
+      <div class="wrap">
+        <h2 id="import-title">
             <span lang="en">Your statements, whatever the bank</span>
             <span lang="fr">Vos relevés, quelle que soit la banque</span>
           </h2>
+        <div class="split">
+        <div>
           <p class="section-intro">
             <span lang="en">Paraige imports OFX and QFX statements, which many banks provide in their online space, as well as QIF.</span>
             <span lang="fr">Paraige importe les relevés OFX et QFX, que fournissent de nombreuses banques dans leur espace client, ainsi que le QIF.</span>
@@ -344,6 +337,7 @@
             <p lang="fr">Mouvements et soldes sont enregistrés en une seule écriture. Annuler un import remet la base exactement dans son état d'avant.</p>
           </li>
         </ol>
+      </div>
       </div>
     </section>
 
@@ -399,12 +393,13 @@
 
     <!-- Data and privacy. -->
     <section class="plain" id="data" aria-labelledby="data-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="data-title">
+      <div class="wrap">
+        <h2 id="data-title">
             <span lang="en">Your data stays on your computer</span>
             <span lang="fr">Vos données restent sur votre ordinateur</span>
           </h2>
+        <div class="split">
+        <div>
           <p class="section-intro">
             <span lang="en">No account, no server, no cloud: your accounts, transactions and wealth stay with you. Paraige only goes online to fetch the prices of your assets.</span>
             <span lang="fr">Pas de compte, pas de serveur, pas de cloud : vos comptes, vos mouvements et votre patrimoine restent chez vous. Paraige ne va sur internet que pour récupérer les cours de vos actifs.</span>
@@ -418,6 +413,7 @@
           <li lang="en">You can go back to a backup at any time.</li>
           <li lang="fr">Vous pouvez revenir à une sauvegarde à tout moment.</li>
         </ul>
+      </div>
       </div>
     </section>
 
@@ -455,12 +451,13 @@
 
     <!-- Install / status. -->
     <section class="plain" id="install" aria-labelledby="install-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="install-title">
+      <div class="wrap">
+        <h2 id="install-title">
             <span lang="en">Install</span>
             <span lang="fr">Installer</span>
           </h2>
+        <div class="split">
+        <div>
           <p class="section-intro">
             <span lang="en">Paraige is a native desktop app written in Rust. It is under active development: no version is published for download yet.</span>
             <span lang="fr">Paraige est une application de bureau native écrite en Rust. Elle est en cours de développement : aucune version n'est encore publiée en téléchargement.</span>
@@ -473,14 +470,15 @@
           <li lang="fr">Vous utilisez déjà Paraige ? Restaurez l'une de vos sauvegardes depuis la même page.</li>
         </ul>
       </div>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-inner">
       <span class="brand small"><img src="assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
-      <p lang="en">All screenshots show a fictitious household; names and amounts are invented.</p>
-      <p lang="fr">Toutes les captures montrent un foyer fictif ; noms et montants sont inventés.</p>
+      <p lang="en">Screenshots and examples: a fictitious household.</p>
+      <p lang="fr">Captures et exemples : un foyer fictif.</p>
     </div>
   </footer>
 </body>

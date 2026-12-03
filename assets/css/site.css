@@ -156,13 +156,16 @@ h1, h2 {
 h1 {
   font-size: clamp(2.1rem, 4.2vw, 3.4rem);
   line-height: 1.08;
-  max-width: 18ch;
+  /* One line on a wide screen; wraps naturally on a narrow one. */
+  max-width: 30ch;
 }
 
 h2 {
   font-size: clamp(1.9rem, 3.4vw, 2.8rem);
   line-height: 1.1;
-  max-width: 22ch;
+  /* Wide enough for a title on one line; the narrow columns of the split sections wrap
+     them anyway. */
+  max-width: 34ch;
 }
 
 h3 {
@@ -181,6 +184,7 @@ p { margin: 0 0 12px; }
 }
 .lede { margin-top: 22px; font-size: 1.15rem; }
 .section-intro { margin-top: 18px; }
+.split .section-intro:first-child { margin-top: 0; }
 
 /* ---------- Hero ---------- */
 
@@ -216,6 +220,7 @@ p { margin: 0 0 12px; }
 .rhythm { padding-top: clamp(150px, 16vw, 230px); }
 
 .split {
+  margin-top: 24px;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(32px, 6vw, 88px);
@@ -349,11 +354,6 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
 }
 .chat .answer p { margin: 0 0 8px; }
 .chat .answer strong { color: var(--gold-light); font-weight: 600; }
-.chat-note {
-  margin: 16px 0 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
 
 /* ---------- Import steps (a real sequence) ---------- */
 
