@@ -18,9 +18,9 @@
     document.querySelectorAll('img[data-shot]').forEach(function (img) {
       img.src = 'assets/img/' + img.dataset.shot + '-' + lang + '.webp';
     });
-    document.title = lang === 'fr'
-      ? 'Paraige — suivi de patrimoine personnel'
-      : 'Paraige — personal wealth tracking';
+    // Each page gives its titles on <html data-title-en data-title-fr>.
+    var title = root.getAttribute('data-title-' + lang);
+    if (title) document.title = title;
   }
 
   document.querySelectorAll('[data-set-lang]').forEach(function (button) {
