@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paraige — personal wealth tracking</title>
+  <meta name="description" content="Paraige is a desktop app to follow your accounts, assets, loans and spending, with your data kept in a local database on your computer.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">
+        <img src="assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#pages"><span lang="en">Pages</span><span lang="fr">Pages</span></a>
+        <a href="#assistant"><span lang="en">Assistant</span><span lang="fr">Assistant</span></a>
+        <a href="#import"><span lang="en">Import</span><span lang="fr">Import</span></a>
+        <a href="#prices"><span lang="en">Prices</span><span lang="fr">Cours</span></a>
+        <a href="#data"><span lang="en">Your data</span><span lang="fr">Vos données</span></a>
+        <a href="#install"><span lang="en">Install</span><span lang="fr">Installer</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the Home page in one line. -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>
+          <span lang="en">Your wealth, on your computer.</span>
+          <span lang="fr">Votre patrimoine sur votre ordinateur.</span>
+        </h1>
+        <p class="lede">
+          <span lang="en">Paraige follows a household's bank accounts, savings, investments and loans, and turns bank statements into a clear view of your money, without friction. Everything is kept in a local database, on your computer.</span>
+          <span lang="fr">Paraige suit les comptes, l'épargne, les placements et les emprunts d'un foyer, et transforme les relevés bancaires en une vue claire de votre argent, sans friction. Tout est enregistré dans une base de données locale, sur votre ordinateur.</span>
+        </p>
+
+        <div class="window">
+          <img class="shot" data-shot="home" src="assets/img/home-en.webp" width="1440" height="901"
+               alt="Paraige home page: net worth, gross wealth and debts, breakdown table and chart">
+        </div>
+      </div>
+    </section>
+
+    <!-- How it is used: at the user's own pace. -->
+    <section class="plain rhythm" id="rhythm" aria-labelledby="rhythm-title">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 id="rhythm-title">
+              <span lang="en">At your own pace</span>
+              <span lang="fr">À votre rythme</span>
+            </h2>
+            <p class="section-intro">
+              <span lang="en">Every day, every week, or once a month, it's up to you: Paraige gives you the picture whenever you look. Nothing to keep up with in between. Download your statements, drop them in, and everything is up to date.</span>
+              <span lang="fr">Chaque jour, chaque semaine, ou une fois par mois, c'est votre choix : Paraige vous donne la vue d'ensemble quand vous la regardez. Rien à tenir à jour entre deux. Téléchargez vos relevés, déposez-les, et tout est à jour.</span>
+            </p>
+          </div>
+          <div>
+            <h3><span lang="en">Once a month, for example</span><span lang="fr">Une fois par mois, par exemple</span></h3>
+            <ul class="facts">
+              <li lang="en">Your new statements wait in the statements folder; an alert reminds you they are there.</li>
+              <li lang="fr">Vos nouveaux relevés attendent dans le dossier des relevés ; une alerte rappelle qu'ils sont là.</li>
+              <li lang="en">Your transactions are categorized from your habits: you only confirm the few that remain.</li>
+              <li lang="fr">Vos mouvements sont catégorisés d'après vos habitudes : vous ne validez que les quelques-uns qui restent.</li>
+              <li lang="en">The prices of your assets catch up on their own, missing days included.</li>
+              <li lang="fr">Les cours de vos actifs se rattrapent seuls, jours manquants compris.</li>
+              <li lang="en">Then the month reads in Cash flow, and the year in the Recap.</li>
+              <li lang="fr">Ensuite, le mois se lit dans le Flux, et l'année dans le Récap.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="spotlight">
+          <figure>
+            <div class="window">
+              <img class="shot" data-shot="cashflow" src="assets/img/cashflow-en.webp" width="1440" height="901" loading="lazy" alt="Cash flow page">
+            </div>
+            <figcaption>
+              <h3><span lang="en">Cash flow: where the money went</span><span lang="fr">Flux : où est allé l'argent</span></h3>
+              <p lang="en">Income, budget, each spending category and what is left as savings, in one diagram for the month. A click on a flow lists its transactions.</p>
+              <p lang="fr">Revenus, budget, chaque catégorie de dépense et ce qui reste en épargne, en un schéma pour le mois. Un clic sur un flux liste ses mouvements.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="window">
+              <img class="shot" data-shot="recap" src="assets/img/recap-en.webp" width="1440" height="901" loading="lazy" alt="Recap page">
+            </div>
+            <figcaption>
+              <h3><span lang="en">Recap: the year on one screen</span><span lang="fr">Récap : l'année sur un écran</span></h3>
+              <p lang="en">Net worth at the start and at the end, income, spending, savings and its rate, budgets kept month by month.</p>
+              <p lang="fr">Patrimoine au début et à la fin, revenus, dépenses, épargne et son taux, budgets tenus mois par mois.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The pages, presented like the app's own sidebar. -->
+    <section class="band" id="pages" aria-labelledby="pages-title">
+      <div class="wrap">
+        <h2 id="pages-title">
+          <span lang="en">One page for each question</span>
+          <span lang="fr">Une page pour chaque question</span>
+        </h2>
+        <p class="section-intro">
+          <span lang="en">The same sidebar as in the app. Pick a page to see it, with the data of a fictitious household.</span>
+          <span lang="fr">La même barre latérale que dans l'app. Choisissez une page pour la voir, avec les données d'un foyer fictif.</span>
+        </p>
+
+        <div class="explorer">
+          <div class="explorer-nav" role="tablist" aria-orientation="vertical" aria-labelledby="pages-title">
+            <button role="tab" id="tab-home" aria-controls="panel-pages" aria-selected="true" data-page="home"><span lang="en">Home</span><span lang="fr">Accueil</span></button>
+            <button role="tab" id="tab-cashflow" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="cashflow"><span lang="en">Cash flow</span><span lang="fr">Flux</span></button>
+            <button role="tab" id="tab-recap" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="recap"><span lang="en">Recap</span><span lang="fr">Récap</span></button>
+            <button role="tab" id="tab-projection" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="projection"><span lang="en">Projection</span><span lang="fr">Projection</span></button>
+            <button role="tab" id="tab-accounts" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="accounts"><span lang="en">Accounts</span><span lang="fr">Comptes</span></button>
+            <button role="tab" id="tab-assets" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="assets"><span lang="en">Assets</span><span lang="fr">Actifs</span></button>
+            <button role="tab" id="tab-holidays" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="holidays"><span lang="en">Holidays</span><span lang="fr">Vacances</span></button>
+            <button role="tab" id="tab-recurring" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="recurring"><span lang="en">Fixed charges</span><span lang="fr">Frais fixes</span></button>
+            <button role="tab" id="tab-loan" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="loan"><span lang="en">Loans</span><span lang="fr">Emprunts</span></button>
+            <button role="tab" id="tab-transactions" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="transactions"><span lang="en">All transactions</span><span lang="fr">Tous les mouvements</span></button>
+            <button role="tab" id="tab-categorization" aria-controls="panel-pages" aria-selected="false" tabindex="-1" data-page="categorization"><span lang="en">Categorization</span><span lang="fr">Catégorisation</span></button>
+          </div>
+
+          <div class="explorer-panel" id="panel-pages" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+            <div class="window">
+              <img class="shot" data-shot="home" src="assets/img/home-en.webp" width="1440" height="901" loading="lazy" alt="">
+            </div>
+
+            <article class="page-text" data-page="home">
+              <h3><span lang="en">Home</span><span lang="fr">Accueil</span></h3>
+              <p lang="en">Net worth, gross wealth and debts as of today, for everyone or for one owner, with each owner's share of joint accounts and assets applied.</p>
+              <p lang="fr">Patrimoine net, patrimoine brut et dettes du jour, pour tout le foyer ou pour un détenteur, avec la quote-part de chacun sur les comptes et actifs communs.</p>
+              <ul lang="en"><li>Table by type of account and asset, with each one's share of the total</li><li>Debts by loan, plus cards and overdrafts</li><li>Click a line to open Accounts or Assets</li><li>Assets without a price are pointed out</li></ul>
+              <ul lang="fr"><li>Tableau par type de compte et d'actif, avec la part de chacun</li><li>Dettes par emprunt, plus cartes et découverts</li><li>Un clic sur une ligne ouvre Comptes ou Actifs</li><li>Les actifs sans cours sont signalés</li></ul>
+            </article>
+
+            <article class="page-text" data-page="cashflow" hidden>
+              <h3><span lang="en">Cash flow</span><span lang="fr">Flux</span></h3>
+              <p lang="en">One month of money in and out: income flows into the budget, then out to each spending category, with what is left as savings or the deficit.</p>
+              <p lang="fr">Un mois d'entrées et de sorties : les revenus alimentent le budget, puis chaque catégorie de dépense, avec ce qui reste en épargne ou le déficit.</p>
+              <ul lang="en"><li>Fixed charges and other spending side by side</li><li>Spending per day, coloured by level</li><li>Budget targets with their progress</li><li>Click a category, a slice, a flow or a day to list its transactions and change their category</li></ul>
+              <ul lang="fr"><li>Frais fixes et autres dépenses côte à côte</li><li>Dépenses par jour, colorées selon le niveau</li><li>Objectifs budgétaires et leur avancement</li><li>Un clic sur une catégorie, une part, un flux ou un jour liste ses mouvements et permet de changer leur catégorie</li></ul>
+            </article>
+
+            <article class="page-text" data-page="recap" hidden>
+              <h3><span lang="en">Recap</span><span lang="fr">Récap</span></h3>
+              <p lang="en">A year, or the whole period, at a glance: net worth at the start and at the end, income, current spending and savings with its rate.</p>
+              <p lang="fr">Une année, ou toute la période, d'un coup d'œil : patrimoine net au début et à la fin, revenus, dépenses courantes et épargne avec son taux.</p>
+              <ul lang="en"><li>Money put in savings categories and the principal of linked loan payments do not count as spending</li><li>Change by kind (accounts, assets, loans) and by type</li><li>Budget compliance month by month</li><li>First and last value of every account, position and loan</li></ul>
+              <ul lang="fr"><li>L'argent mis dans les catégories d'épargne et le capital des mensualités rattachées ne comptent pas comme des dépenses</li><li>Évolution par nature (comptes, actifs, emprunts) et par type</li><li>Respect des budgets mois par mois</li><li>Première et dernière valeur de chaque compte, position et emprunt</li></ul>
+            </article>
+
+            <article class="page-text" data-page="projection" hidden>
+              <h3><span lang="en">Projection</span><span lang="fr">Projection</span></h3>
+              <p lang="en">And in 10, 20 or 30 years? Your net worth projected from your real savings and your current wealth, with a range from prudent to favorable markets.</p>
+              <p lang="fr">Et dans 10, 20 ou 30 ans ? Votre patrimoine projeté à partir de votre épargne réelle et de ce que vous possédez aujourd'hui, avec une fourchette selon les marchés.</p>
+              <ul lang="en"><li>Pick any year from 1 to 30</li><li>Set a goal: Paraige tells you when you would reach it</li><li>A loan that ends turns its installment into savings</li><li>In today's euros</li></ul>
+              <ul lang="fr"><li>N'importe quelle année, de 1 à 30 ans</li><li>Un objectif : Paraige vous dit quand vous l'atteindriez</li><li>Un emprunt qui se termine : sa mensualité devient de l'épargne</li><li>En euros d'aujourd'hui</li></ul>
+            </article>
+
+            <article class="page-text" data-page="accounts" hidden>
+              <h3><span lang="en">Accounts</span><span lang="fr">Comptes</span></h3>
+              <p lang="en">Today's balance of every account, with its owners or your share, and the evolution of all balances over 1, 3 or 5 years, or since the beginning.</p>
+              <p lang="fr">Le solde du jour de chaque compte, avec ses détenteurs ou votre quote-part, et l'évolution de tous les soldes sur 1, 3 ou 5 ans, ou depuis le début.</p>
+              <ul lang="en"><li>An old balance date shows in orange</li><li>Blocked savings show their end date</li><li>Tabs by account type, owner filter</li></ul>
+              <ul lang="fr"><li>Une date de solde ancienne s'affiche en orange</li><li>L'épargne bloquée affiche sa date de fin</li><li>Onglets par type de compte, filtre par détenteur</li></ul>
+            </article>
+
+            <article class="page-text" data-page="assets" hidden>
+              <h3><span lang="en">Assets</span><span lang="fr">Actifs</span></h3>
+              <p lang="en">ETFs, stocks, crypto, gold, silver, watches, cars and property: quantity, latest price, value, amount invested and unrealized gain.</p>
+              <p lang="fr">ETF, actions, cryptos, or, argent, montres, voitures et immobilier : quantité, dernier cours, valeur, montant investi et plus-value latente.</p>
+              <ul lang="en"><li>By type or asset by asset</li><li>Daily evolution of the value</li><li>Purchases and sales, with each owner's share</li></ul>
+              <ul lang="fr"><li>Par type ou actif par actif</li><li>Évolution journalière de la valeur</li><li>Achats et ventes, avec la quote-part de chaque détenteur</li></ul>
+            </article>
+
+            <article class="page-text" data-page="holidays" hidden>
+              <h3><span lang="en">Holidays</span><span lang="fr">Vacances</span></h3>
+              <p lang="en">Each trip with what it cost against its budget. Spending from every account during the trip's dates is picked up automatically, except fixed charges, income and transfers.</p>
+              <p lang="fr">Chaque séjour avec ce qu'il a coûté face à son budget. Les dépenses de tous les comptes pendant ses dates sont reprises automatiquement, sauf frais fixes, revenus et virements.</p>
+              <ul lang="en"><li>Exclude a transaction, or add one from outside the dates</li><li>Breakdown by category</li><li>Progress bar, red over budget</li></ul>
+              <ul lang="fr"><li>Exclure un mouvement, ou en ajouter un hors des dates</li><li>Répartition par catégorie</li><li>Barre d'avancement, rouge au-delà du budget</li></ul>
+            </article>
+
+            <article class="page-text" data-page="recurring" hidden>
+              <h3><span lang="en">Fixed charges</span><span lang="fr">Frais fixes</span></h3>
+              <p lang="en">A monthly calendar of the loan, energy, insurance and subscriptions, with the total paid since January 1st for each recurring debit.</p>
+              <p lang="fr">Un calendrier du mois avec prêt, énergie, assurances et abonnements, et le cumul payé depuis le 1er janvier pour chaque prélèvement.</p>
+              <ul lang="en"><li>Debits with the same label form one series, whatever the date in the label</li><li>Summary by category: this month, last month, year to date</li><li>Choose the categories shown</li></ul>
+              <ul lang="fr"><li>Les prélèvements de même libellé forment une série, quelle que soit la date dans le libellé</li><li>Récapitulatif par catégorie : mois, mois précédent, cumul de l'année</li><li>Catégories affichées au choix</li></ul>
+            </article>
+
+            <article class="page-text" data-page="loan" hidden>
+              <h3><span lang="en">Loans</span><span lang="fr">Emprunts</span></h3>
+              <p lang="en">Principal still owed, installments and progress of every loan, with its amortization schedule and the payments actually made.</p>
+              <p lang="fr">Capital restant dû, mensualités et avancement de chaque emprunt, avec son tableau d'amortissement et les paiements réellement faits.</p>
+              <ul lang="en"><li>Already repaid, remaining, total interest and cost</li><li>Payments compared with the schedule: ahead, on time or late</li><li>Find the matching debits among your transactions and link them</li></ul>
+              <ul lang="fr"><li>Déjà remboursé, restant, intérêts et coût total</li><li>Paiements comparés à l'échéancier : en avance, à jour ou en retard</li><li>Retrouver les prélèvements correspondants parmi les mouvements et les rattacher</li></ul>
+            </article>
+
+            <article class="page-text" data-page="transactions" hidden>
+              <h3><span lang="en">All transactions</span><span lang="fr">Tous les mouvements</span></h3>
+              <p lang="en">Instant search on labels, ignoring case and accents, with filters on owner, account, dates, amounts and category.</p>
+              <p lang="fr">Recherche instantanée dans les libellés, sans tenir compte des majuscules ni des accents, avec des filtres par détenteur, compte, dates, montants et catégorie.</p>
+              <ul lang="en"><li>Count, money in, money out and balance of the selection</li><li>Select several transactions to change their category at once</li><li>Detail of a transaction, with similar ones</li></ul>
+              <ul lang="fr"><li>Nombre, entrées, sorties et solde de la sélection</li><li>Sélection multiple pour changer la catégorie d'un lot</li><li>Détail d'un mouvement, avec les mouvements similaires</li></ul>
+            </article>
+
+            <article class="page-text" data-page="categorization" hidden>
+              <h3><span lang="en">Categorization</span><span lang="fr">Catégorisation</span></h3>
+              <p lang="en">Uncategorized transactions grouped by label. Paraige proposes a category when a rule applies or when similar labels were already categorized, and saves nothing until you confirm.</p>
+              <p lang="fr">Les mouvements sans catégorie, regroupés par libellé. Paraige propose une catégorie quand une règle s'applique ou quand des libellés proches ont déjà été catégorisés, et n'enregistre rien sans votre validation.</p>
+              <ul lang="en"><li>Rules: exact label, starts with, ends with, contains</li><li>Rule builder with a live preview of the transactions it touches</li><li>Rules suggested from frequent labels</li><li>A rule never changes a category chosen by hand</li></ul>
+              <ul lang="fr"><li>Règles : libellé exact, commence par, finit par, contient</li><li>Constructeur de règle avec aperçu en direct des mouvements touchés</li><li>Règles suggérées d'après les libellés fréquents</li><li>Une règle ne change jamais une catégorie choisie à la main</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assistant: every other question, through MCP. -->
+    <section class="plain assistant" id="assistant" aria-labelledby="assistant-title">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 id="assistant-title">
+              <span lang="en">And for every other question</span>
+              <span lang="fr">Et pour toutes les autres questions</span>
+            </h2>
+            <p class="section-intro">
+              <span lang="en">Paraige's pages answer the main questions. For everything else, connect an assistant: a model running on your computer, or an online one if you wish. Paraige gives it what it needs to answer, and it can answer questions nobody thought of.</span>
+              <span lang="fr">Les pages de Paraige répondent aux questions principales. Pour tout le reste, branchez un assistant : un modèle qui tourne sur votre ordinateur, ou un service en ligne si vous le souhaitez. Paraige lui donne ce qu'il faut pour répondre, y compris aux questions auxquelles on n'aurait pas pensé.</span>
+            </p>
+          </div>
+          <ul class="facts">
+            <li lang="en">Off until you turn it on, in the settings.</li>
+            <li lang="fr">Désactivé tant que vous ne l'activez pas, dans les paramètres.</li>
+            <li lang="en">The assistant can read, never change anything.</li>
+            <li lang="fr">L'assistant peut lire, jamais rien modifier.</li>
+            <li lang="en">With a local model, nothing leaves your computer.</li>
+            <li lang="fr">Avec un modèle local, rien ne quitte votre ordinateur.</li>
+            <li lang="en">"Totals only": no transaction label is ever shared.</li>
+            <li lang="fr">« Totaux seulement » : aucun libellé de mouvement n'est partagé.</li>
+          </ul>
+        </div>
+
+        <div class="chats">
+          <figure class="chat" lang="fr">
+            <p class="ask">Peut-on s'acheter une voiture à 25 000 € cette année sans toucher à nos placements&nbsp;?</p>
+            <div class="answer">
+              <p>Oui. Vous avez <strong>158 185 €</strong> disponibles tout de suite sur vos comptes et livrets. Les 17 503 € du PER de Thomas sont bloqués jusqu'en 2054&nbsp;: je ne les compte pas.</p>
+              <p>Avec 4 317 € épargnés par mois en moyenne cette année, la somme serait reconstituée en six mois environ.</p>
+            </div>
+          </figure>
+          <figure class="chat" lang="en">
+            <p class="ask">How much did we spend on restaurants in 2025 compared with 2024?</p>
+            <div class="answer">
+              <p><strong>€1,897</strong> in 2025, against €2,196 in 2024: €299 less (−14%).</p>
+              <p>The most expensive month was February 2024 (€336); in 2025, it was August (€267).</p>
+            </div>
+          </figure>
+        </div>
+        <p class="chat-note">
+          <span lang="en">Real exchanges on the fictitious demo household: the assistant wrote these answers from what Paraige returned.</span>
+          <span lang="fr">Échanges réels sur le foyer fictif de démonstration : l'assistant a rédigé ces réponses à partir de ce que Paraige lui a renvoyé.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Statement import: a real sequence, hence the numbers. -->
+    <section class="band" id="import" aria-labelledby="import-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="import-title">
+            <span lang="en">Your statements, whatever the bank</span>
+            <span lang="fr">Vos relevés, quelle que soit la banque</span>
+          </h2>
+          <p class="section-intro">
+            <span lang="en">Paraige imports OFX and QFX statements, which many banks provide in their online space, as well as QIF.</span>
+            <span lang="fr">Paraige importe les relevés OFX et QFX, que fournissent de nombreuses banques dans leur espace client, ainsi que le QIF.</span>
+          </p>
+          <p class="section-intro">
+            <span lang="en">For banks that don't offer them, or if you prefer CSV, formats are ready for BoursoBank, CCF, Crédit Mutuel, La Banque Postale, Revolut and Spuerkeess. And Paraige is flexible enough for you to describe the CSV format of any other bank yourself, in a few minutes.</span>
+            <span lang="fr">Pour les banques qui ne les proposent pas, ou si vous préférez le CSV, des formats sont prêts pour BoursoBank, CCF, Crédit Mutuel, La Banque Postale, Revolut et Spuerkeess. Et Paraige est assez souple pour que vous décriviez vous-même, en quelques minutes, le format CSV de n'importe quelle autre banque.</span>
+          </p>
+          <p class="section-intro">
+            <span lang="en">Formats shared by other users are collected in the <a href="https://github.com/paraige/csv-formats">csv-formats</a> repository.</span>
+            <span lang="fr">Les formats partagés par d'autres utilisateurs sont réunis dans le dépôt <a href="https://github.com/paraige/csv-formats">csv-formats</a>.</span>
+          </p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3><span lang="en">Drop a statement</span><span lang="fr">Déposez un relevé</span></h3>
+            <p lang="en">CSV, OFX or QIF, from the statements folder or dragged onto the page. The format is recognized; a file already imported, even renamed, is not offered again.</p>
+            <p lang="fr">CSV, OFX ou QIF, depuis le dossier des relevés ou glissé sur la page. Le format est reconnu ; un fichier déjà importé, même renommé, n'est plus proposé.</p>
+          </li>
+          <li>
+            <h3><span lang="en">A new bank in CSV? Create its format</span><span lang="fr">Une nouvelle banque en CSV ? Créez son format</span></h3>
+            <p lang="en">A five-step assistant guesses the separator, the header, the role of each column and the date pattern from your statement, then you correct what needs it.</p>
+            <p lang="fr">Un assistant en cinq étapes devine le séparateur, l'en-tête, le rôle de chaque colonne et le motif de date depuis votre relevé, puis vous corrigez ce qui doit l'être.</p>
+          </li>
+          <li>
+            <h3><span lang="en">Test it live</span><span lang="fr">Testez-le en direct</span></h3>
+            <p lang="en">While you adjust a rule, the editor shows on your file the lines read, the lines ignored and why, and the errors of the format.</p>
+            <p lang="fr">Pendant que vous ajustez une règle, l'éditeur montre sur votre fichier les lignes lues, les lignes ignorées et pourquoi, et les erreurs du format.</p>
+          </li>
+          <li>
+            <h3><span lang="en">Check what will be imported</span><span lang="fr">Vérifiez ce qui sera importé</span></h3>
+            <p lang="en">Transactions already imported are left out, the others are categorized from your habits: you only confirm.</p>
+            <p lang="fr">Les mouvements déjà importés sont écartés, les autres sont catégorisés d'après vos habitudes : il ne reste qu'à valider.</p>
+          </li>
+          <li>
+            <h3><span lang="en">Import, and undo if needed</span><span lang="fr">Importez, et annulez si besoin</span></h3>
+            <p lang="en">Transactions and balances are saved in a single write. Undoing an import brings the database back exactly to its previous state.</p>
+            <p lang="fr">Mouvements et soldes sont enregistrés en une seule écriture. Annuler un import remet la base exactement dans son état d'avant.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Price sources. -->
+    <section class="plain" id="prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <h2 id="prices-title">
+          <span lang="en">Prices that update themselves</span>
+          <span lang="fr">Des cours qui se mettent à jour seuls</span>
+        </h2>
+        <p class="section-intro">
+          <span lang="en">The prices of your assets update on their own, even after weeks without opening Paraige. A price you entered by hand is never overwritten.</span>
+          <span lang="fr">Les cours de vos actifs se mettent à jour tout seuls, même après des semaines sans ouvrir Paraige. Un cours saisi à la main n'est jamais écrasé.</span>
+        </p>
+        <dl class="sources">
+          <div><dt>JustETF</dt><dd lang="en">ETFs, found by their ISIN.</dd><dd lang="fr">Les ETF, retrouvés par leur ISIN.</dd></div>
+          <div><dt>EODHD</dt><dd lang="en">Stocks, ETFs, funds and indices worldwide, converted to euros. Needs a free API key, created on their website.</dd><dd lang="fr">Actions, ETF, fonds et indices du monde entier, convertis en euros. Demande une clé d'API gratuite, à créer sur leur site.</dd></div>
+          <div><dt>CoinGecko</dt><dd lang="en">Crypto prices.</dd><dd lang="fr">Les cours des cryptomonnaies.</dd></div>
+          <div><dt lang="en">Spot × fine weight</dt><dt lang="fr">Spot × poids fin</dt><dd lang="en">Gold and silver coins and bars, valued from the price of the metal.</dd><dd lang="fr">Pièces et lingots d'or et d'argent, estimés d'après le cours du métal.</dd></div>
+          <div><dt lang="en">Lua scripts</dt><dt lang="fr">Scripts Lua</dt><dd lang="en">Two are provided (gold.fr, Boursorama). Write your own for anything with a price on a web page.</dd><dd lang="fr">Deux sont fournis (gold.fr, Boursorama). Écrivez les vôtres pour tout ce qui a un prix sur une page web.</dd></div>
+          <div><dt lang="en">External programs</dt><dt lang="fr">Programmes externes</dt><dd lang="en">For developers: any program that returns a price.</dd><dd lang="fr">Pour les développeurs : n'importe quel programme qui renvoie un cours.</dd></div>
+          <div><dt lang="en">Manual</dt><dt lang="fr">Manuel</dt><dd lang="en">For what has no price online: a watch, a car, a property.</dd><dd lang="fr">Pour ce qui n'a pas de cours en ligne : une montre, une voiture, un bien immobilier.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Household, alerts, budgets. -->
+    <section class="band" aria-labelledby="household-title">
+      <div class="wrap">
+        <h2 id="household-title">
+          <span lang="en">Made for a household</span>
+          <span lang="fr">Pensé pour un foyer</span>
+        </h2>
+        <div class="columns">
+          <div>
+            <h3><span lang="en">Shared ownership</span><span lang="fr">Propriété partagée</span></h3>
+            <p lang="en">A joint account can be held 50/50 or 60/40, an asset bought together, a loan taken by two borrowers. Every page can be filtered by owner, with their share applied.</p>
+            <p lang="fr">Un compte joint peut être détenu à 50/50 ou 60/40, un actif acheté à deux, un emprunt souscrit par deux emprunteurs. Chaque page se filtre par détenteur, avec sa quote-part appliquée.</p>
+          </div>
+          <div>
+            <h3><span lang="en">Budgets</span><span lang="fr">Budgets</span></h3>
+            <p lang="en">A monthly budget per category, with the average of the last twelve months to help set it, followed in Cash flow and month by month in the Recap.</p>
+            <p lang="fr">Un budget mensuel par catégorie, avec la moyenne des douze derniers mois pour aider à le fixer, suivi dans le Flux et mois par mois dans le Récap.</p>
+          </div>
+          <div>
+            <h3><span lang="en">Alerts</span><span lang="fr">Alertes</span></h3>
+            <p lang="en">What needs your attention: an asset without a price, a price or a balance getting old, uncategorized transactions, a budget overrun, statements waiting in the folder.</p>
+            <p lang="fr">Ce qui demande votre attention : un actif sans cours, un cours ou un solde qui vieillit, des mouvements non catégorisés, un budget dépassé, des relevés en attente dans le dossier.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data and privacy. -->
+    <section class="plain" id="data" aria-labelledby="data-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="data-title">
+            <span lang="en">Your data stays on your computer</span>
+            <span lang="fr">Vos données restent sur votre ordinateur</span>
+          </h2>
+          <p class="section-intro">
+            <span lang="en">No account, no server, no cloud: your accounts, transactions and wealth stay with you. Paraige only goes online to fetch the prices of your assets.</span>
+            <span lang="fr">Pas de compte, pas de serveur, pas de cloud : vos comptes, vos mouvements et votre patrimoine restent chez vous. Paraige ne va sur internet que pour récupérer les cours de vos actifs.</span>
+          </p>
+        </div>
+        <ul class="facts">
+          <li lang="en">Everything is kept in a database on your computer.</li>
+          <li lang="fr">Tout est enregistré dans une base de données sur votre ordinateur.</li>
+          <li lang="en">A backup is made every day, automatically.</li>
+          <li lang="fr">Une sauvegarde est faite chaque jour, automatiquement.</li>
+          <li lang="en">You can go back to a backup at any time.</li>
+          <li lang="fr">Vous pouvez revenir à une sauvegarde à tout moment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Themes and language. -->
+    <section class="band" aria-labelledby="themes-title">
+      <div class="wrap">
+        <h2 id="themes-title">
+          <span lang="en">Six themes, two languages</span>
+          <span lang="fr">Six thèmes, deux langues</span>
+        </h2>
+        <p class="section-intro">
+          <span lang="en">Light, Dark, System, Premium, Ocean and Sand. Gains stay green and losses red in every one. The interface is in English or French.</span>
+          <span lang="fr">Clair, Sombre, Système, Premium, Océan et Sable. Les gains restent verts et les pertes rouges dans tous. L'interface est en français ou en anglais.</span>
+        </p>
+        <div class="themes">
+          <figure>
+            <img class="shot" data-shot="home" src="assets/img/home-en.webp" width="1440" height="901" loading="lazy" alt="Premium theme">
+            <figcaption>Premium</figcaption>
+          </figure>
+          <figure>
+            <img class="shot" data-shot="theme-ocean" src="assets/img/theme-ocean-en.webp" width="720" height="451" loading="lazy" alt="Ocean theme">
+            <figcaption><span lang="en">Ocean</span><span lang="fr">Océan</span></figcaption>
+          </figure>
+          <figure>
+            <img class="shot" data-shot="theme-sand" src="assets/img/theme-sand-en.webp" width="720" height="451" loading="lazy" alt="Sand theme">
+            <figcaption><span lang="en">Sand</span><span lang="fr">Sable</span></figcaption>
+          </figure>
+          <figure>
+            <img class="shot" data-shot="theme-light" src="assets/img/theme-light-en.webp" width="720" height="451" loading="lazy" alt="Light theme">
+            <figcaption><span lang="en">Light</span><span lang="fr">Clair</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install / status. -->
+    <section class="plain" id="install" aria-labelledby="install-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="install-title">
+            <span lang="en">Install</span>
+            <span lang="fr">Installer</span>
+          </h2>
+          <p class="section-intro">
+            <span lang="en">Paraige is a native desktop app written in Rust. It is under active development: no version is published for download yet.</span>
+            <span lang="fr">Paraige est une application de bureau native écrite en Rust. Elle est en cours de développement : aucune version n'est encore publiée en téléchargement.</span>
+          </p>
+        </div>
+        <ul class="facts">
+          <li lang="en">On first launch, a guided page creates the first owner, bank and account, then leads to the first import.</li>
+          <li lang="fr">Au premier lancement, une page guidée crée le premier détenteur, la banque et le compte, puis mène au premier import.</li>
+          <li lang="en">Already using Paraige? Restore one of your backups from the same page.</li>
+          <li lang="fr">Vous utilisez déjà Paraige ? Restaurez l'une de vos sauvegardes depuis la même page.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <p lang="en">All screenshots show a fictitious household; names and amounts are invented.</p>
+      <p lang="fr">Toutes les captures montrent un foyer fictif ; noms et montants sont inventés.</p>
+    </div>
+  </footer>
+</body>
+</html>
