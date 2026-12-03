@@ -452,6 +452,28 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
 
 .facts li { color: var(--ivory); margin-bottom: 14px; }
 
+/* Optional encryption: what it is on the left, the three notions on the right. */
+.vault {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: clamp(40px, 5vw, 56px);
+  border-top: 1px solid var(--line);
+}
+.vault-title {
+  font-family: var(--display);
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-weight: 500;
+  color: var(--gold-light);
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+.vault-note { margin-top: 18px; font-size: 0.92rem; color: var(--muted); }
+.vault-modes { grid-template-columns: 1fr; margin-top: 0; }
+.vault-modes > div:first-child { border-top: 0; padding-top: 0; }
+
 /* ---------- Themes ---------- */
 
 .themes {
@@ -506,6 +528,8 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
   .spotlight { grid-template-columns: 1fr; }
   .chats { grid-template-columns: 1fr; }
   .columns { grid-template-columns: 1fr; gap: 28px; }
+  .vault { grid-template-columns: 1fr; }
+  .vault-modes > div:first-child { border-top: 1px solid var(--line); padding-top: 18px; }
   .themes { grid-template-columns: 1fr 1fr; }
   .themes figure:first-child { grid-column: 1 / -1; }
   .explorer { grid-template-columns: 1fr; gap: 18px; }

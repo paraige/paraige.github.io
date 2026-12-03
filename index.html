@@ -255,8 +255,8 @@
             </p>
           </div>
           <ul class="facts">
-            <li lang="en">Off until you turn it on, in the settings.</li>
-            <li lang="fr">Désactivé tant que vous ne l'activez pas, dans les paramètres.</li>
+            <li lang="en">Off by default, turn it on if you want it.</li>
+            <li lang="fr">Désactivé par défaut, activez-le si vous le voulez.</li>
             <li lang="en">The assistant can read, never change anything.</li>
             <li lang="fr">L'assistant peut lire, jamais rien modifier.</li>
             <li lang="en">With a local model, nothing leaves your computer.</li>
@@ -409,8 +409,45 @@
           <li lang="fr">Une sauvegarde est faite chaque jour, automatiquement.</li>
           <li lang="en">You can go back to a backup at any time.</li>
           <li lang="fr">Vous pouvez revenir à une sauvegarde à tout moment.</li>
+          <li lang="en">If you wish, everything is encrypted, backups included.</li>
+          <li lang="fr">Si vous le souhaitez, tout est chiffré, sauvegardes comprises.</li>
         </ul>
       </div>
+
+        <!-- Optional encryption (Settings › Data): what it is on the left, the three notions on the right. -->
+        <div class="vault" id="encryption">
+          <div>
+            <h3 class="vault-title">
+              <span lang="en">Encrypt your data, if you wish</span>
+              <span lang="fr">Chiffrer vos données, si vous le souhaitez</span>
+            </h3>
+            <p class="section-intro">
+              <span lang="en">Paraige encrypts the database and its backups, for maximum privacy.</span>
+              <span lang="fr">Paraige chiffre la base de données et ses sauvegardes, pour un maximum de confidentialité.</span>
+            </p>
+            <p class="vault-note">
+              <span lang="en">AES-256 encryption (SQLCipher). For full protection, also turn on disk encryption: FileVault, BitLocker or LUKS.</span>
+              <span lang="fr">Chiffrement AES-256 (SQLCipher). Pour une protection complète, activez aussi le chiffrement du disque : FileVault, BitLocker ou LUKS.</span>
+            </p>
+          </div>
+          <dl class="sources vault-modes">
+            <div>
+              <dt lang="en">Key in the keyring</dt><dt lang="fr">Clé dans le trousseau</dt>
+              <dd lang="en">Nothing to type: the key is kept in your computer's keyring (Keychain on Mac, Credential Manager on Windows, GNOME Keyring or KWallet on Linux). Paraige opens as before.</dd>
+              <dd lang="fr">Rien à saisir : la clé est rangée dans le trousseau de votre ordinateur (Trousseau sur Mac, Gestionnaire d'identifiants sur Windows, GNOME Keyring ou KWallet sous Linux). Paraige s'ouvre comme avant.</dd>
+            </div>
+            <div>
+              <dt lang="en">Password at start</dt><dt lang="fr">Mot de passe au démarrage</dt>
+              <dd lang="en">Paraige asks for your password each time it opens, and can be locked in one click: your data stays protected even if someone uses your open session. The assistant cannot read it in this mode.</dd>
+              <dd lang="fr">Paraige demande votre mot de passe à chaque ouverture et se verrouille d'un clic : vos données restent protégées même si quelqu'un utilise votre session. L'assistant ne peut pas les lire dans ce mode.</dd>
+            </div>
+            <div>
+              <dt lang="en">Recovery key</dt><dt lang="fr">Clé de secours</dt>
+              <dd lang="en">Shown when you encrypt, to write down or keep in a password manager. It opens your data if you forget your password or change computers. Without it or your password, nobody can recover your data, not even the author.</dd>
+              <dd lang="fr">Affichée quand vous chiffrez, à noter ou à ranger dans un gestionnaire de mots de passe. Elle ouvre vos données si vous oubliez le mot de passe ou changez d'ordinateur. Sans elle ni votre mot de passe, personne ne peut récupérer vos données, pas même l'auteur.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </section>
 
