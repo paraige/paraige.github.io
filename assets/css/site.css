@@ -445,6 +445,7 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
   gap: 40px;
   margin-top: 40px;
 }
+.columns.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .columns p { color: var(--muted); }
 .columns > div { border-top: 1px solid var(--gold); padding-top: 18px; }
 
@@ -561,7 +562,7 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
   .split { grid-template-columns: 1fr; }
   .spotlight { grid-template-columns: 1fr; }
   .chats { grid-template-columns: 1fr; }
-  .columns { grid-template-columns: 1fr; gap: 28px; }
+  .columns, .columns.two { grid-template-columns: 1fr; gap: 28px; }
   .vault { grid-template-columns: 1fr; }
   .vault-modes > div:first-child { border-top: 1px solid var(--line); padding-top: 18px; }
   .themes { grid-template-columns: 1fr 1fr; }
