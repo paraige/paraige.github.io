@@ -58,6 +58,18 @@
           <span lang="en">Paraige is a free app that follows a household's bank accounts, savings, investments and loans, and turns bank statements into a clear view of your money, without friction. Everything is kept in a local database, on your computer.</span>
           <span lang="fr">Paraige est une application gratuite qui permet de suivre les comptes, l'épargne, les placements et les emprunts d'un foyer, et transforme les relevés bancaires en une vue claire de votre argent, sans friction. Tout est enregistré dans une base de données locale, sur votre ordinateur.</span>
         </p>
+        <div class="cta">
+          <a class="button primary" href="https://github.com/paraige/paraige/releases/latest">
+            <span lang="en">Download</span><span lang="fr">Télécharger</span>
+          </a>
+          <a class="button" href="https://github.com/paraige/paraige">
+            <span lang="en">Source code on GitHub</span><span lang="fr">Code source sur GitHub</span>
+          </a>
+          <span class="cta-note">
+            <span lang="en">Version 0.1.0 · macOS, Windows, Linux · MIT license</span>
+            <span lang="fr">Version 0.1.0 · macOS, Windows, Linux · licence MIT</span>
+          </span>
+        </div>
 
         <div class="window">
           <img class="shot" data-shot="home" src="assets/img/home-en.webp" width="1440" height="901"
@@ -483,7 +495,7 @@
       </div>
     </section>
 
-    <!-- Install / status. -->
+    <!-- Install. -->
     <section class="plain" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <h2 id="install-title">
@@ -493,16 +505,52 @@
         <div class="split">
         <div>
           <p class="section-intro">
-            <span lang="en">Paraige is a native desktop app written in Rust. It is under active development: no version is published for download yet.</span>
-            <span lang="fr">Paraige est une application de bureau native écrite en Rust. Elle est en cours de développement : aucune version n'est encore publiée en téléchargement.</span>
+            <span lang="en">Paraige is a native desktop app written in Rust, free and open source. Download the package for your system from the latest release on GitHub.</span>
+            <span lang="fr">Paraige est une application de bureau native écrite en Rust, gratuite et open source. Téléchargez le paquet de votre système depuis la dernière version publiée sur GitHub.</span>
+          </p>
+          <div class="cta">
+            <a class="button primary" href="https://github.com/paraige/paraige/releases/latest">
+              <span lang="en">Download the latest release</span><span lang="fr">Télécharger la dernière version</span>
+            </a>
+          </div>
+          <p class="install-note">
+            <span lang="en">Checksums are in <code>SHA256SUMS</code>, next to the packages (<code>shasum -a 256 -c SHA256SUMS</code>). To build it yourself, see <a href="https://github.com/paraige/paraige#build-from-source">Build from source</a>.</span>
+            <span lang="fr">Les empreintes sont dans <code>SHA256SUMS</code>, à côté des paquets (<code>shasum -a 256 -c SHA256SUMS</code>). Pour la compiler vous-même, voir <a href="https://github.com/paraige/paraige#build-from-source">Build from source</a>.</span>
           </p>
         </div>
-        <ul class="facts">
-          <li lang="en">On first launch, a guided page creates the first owner, bank and account, then leads to the first import.</li>
-          <li lang="fr">Au premier lancement, une page guidée crée le premier détenteur, la banque et le compte, puis mène au premier import.</li>
-          <li lang="en">Already using Paraige? Restore one of your backups from the same page.</li>
-          <li lang="fr">Vous utilisez déjà Paraige ? Restaurez l'une de vos sauvegardes depuis la même page.</li>
-        </ul>
+        <div>
+          <dl class="sources platforms">
+            <div>
+              <dt>macOS</dt>
+              <dd>
+                <span lang="en">macOS 13 or later, Apple Silicon. Open <code>Paraige-X.Y.Z-macos-arm64.dmg</code> and drag Paraige to Applications.</span>
+                <span lang="fr">macOS 13 ou plus, Apple Silicon. Ouvrez <code>Paraige-X.Y.Z-macos-arm64.dmg</code> et glissez Paraige dans Applications.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Windows</dt>
+              <dd>
+                <span lang="en">Windows 10 or 11, x86_64. Extract <code>Paraige-X.Y.Z-windows-x86_64.zip</code> and run <code>paraige.exe</code>.</span>
+                <span lang="fr">Windows 10 ou 11, x86_64. Décompressez <code>Paraige-X.Y.Z-windows-x86_64.zip</code> et lancez <code>paraige.exe</code>.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Linux</dt>
+              <dd>
+                <span lang="en">x86_64, Ubuntu 20.04, Debian 11, Fedora 32 and later. Extract <code>Paraige-X.Y.Z-linux-x86_64.tar.gz</code> and run <code>./paraige</code>. A <code>.desktop</code> file and an icon are included for the application menu.</span>
+                <span lang="fr">x86_64, Ubuntu 20.04, Debian 11, Fedora 32 et plus. Décompressez <code>Paraige-X.Y.Z-linux-x86_64.tar.gz</code> et lancez <code>./paraige</code>. Un fichier <code>.desktop</code> et une icône sont fournis pour le menu des applications.</span>
+              </dd>
+            </div>
+          </dl>
+          <ul class="facts install-facts">
+            <li lang="en">The app is not signed with a paid developer certificate, so the system warns you the first time. On macOS: right-click Paraige › Open, then Open again (on macOS 15+, if the button is missing: System Settings › Privacy &amp; Security › Open Anyway). On Windows: SmartScreen › More info › Run anyway.</li>
+            <li lang="fr">L'application n'est pas signée avec un certificat de développeur payant : le système vous avertit la première fois. Sur macOS : clic droit sur Paraige › Ouvrir, puis Ouvrir à nouveau (sur macOS 15+, si le bouton manque : Réglages Système › Confidentialité et sécurité › Ouvrir quand même). Sur Windows : SmartScreen › Informations complémentaires › Exécuter quand même.</li>
+            <li lang="en">On first launch, a guided page creates the first owner, bank and account, then leads to the first import.</li>
+            <li lang="fr">Au premier lancement, une page guidée crée le premier détenteur, la banque et le compte, puis mène au premier import.</li>
+            <li lang="en">Already using Paraige? Restore one of your backups from the same page.</li>
+            <li lang="fr">Vous utilisez déjà Paraige ? Restaurez l'une de vos sauvegardes depuis la même page.</li>
+          </ul>
+        </div>
       </div>
       </div>
     </section>
