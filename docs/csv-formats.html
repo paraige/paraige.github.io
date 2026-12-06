@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="CSV formats — Paraige documentation" data-title-fr="Formats CSV — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV formats — Paraige documentation</title>
+  <meta name="description" content="Bank formats already known, the wizard to describe a new one, the editor and sharing.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="csv-formats">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">CSV formats</span><span lang="fr">Formats CSV</span></h1>
+      <p class="lede"><span lang="en">Bank formats already known, the wizard to describe a new one, the editor and sharing.</span><span lang="fr">Les formats de banques déjà connus, l'assistant pour décrire un nouveau format, l'éditeur et le partage.</span></p>
+      <p lang="en">A CSV file has no standard: every bank picks its columns, its separator, its way of writing dates and amounts. A <strong>format</strong> tells Paraige how to read the exports of one bank. You describe it once; after that, the bank's statements are recognized and read on their own.</p>
+      <p lang="fr">Un fichier CSV n'a pas de norme : chaque banque choisit ses colonnes, son séparateur, sa façon d'écrire les dates et les montants. Un <strong>format</strong> dit à Paraige comment lire les exports d'une banque. Vous le décrivez une fois ; ensuite, les relevés de cette banque sont reconnus et lus tout seuls.</p>
+      <p lang="en">OFX and QIF files need no format. If your bank offers one of them, <a href="import.html#ofx-qif">use it</a>.</p>
+      <p lang="fr">Les fichiers OFX et QIF n'ont pas besoin de format. Si votre banque en propose un, <a href="import.html#ofx-qif">utilisez-le</a>.</p>
+
+      <h2 id="known"><span lang="en">Formats already known</span><span lang="fr">Les formats déjà connus</span></h2>
+      <p lang="en">The <a href="https://github.com/paraige/csv-formats">csv-formats</a> repository gathers formats checked on real exports, each with an example file with invented transactions:</p>
+      <p lang="fr">Le dépôt <a href="https://github.com/paraige/csv-formats">csv-formats</a> rassemble des formats vérifiés sur de vrais exports, chacun avec un fichier d'exemple aux mouvements inventés :</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Bank</span><span lang="fr">Banque</span></th><th><span lang="en">Country</span><span lang="fr">Pays</span></th><th><span lang="en">Statement</span><span lang="fr">Relevé</span></th></tr></thead>
+          <tbody>
+            <tr><td>BoursoBank</td><td>France</td><td><span lang="en">Current account</span><span lang="fr">Compte courant</span></td></tr>
+            <tr><td>CCF</td><td>France</td><td><span lang="en">Current account (debit and credit columns)</span><span lang="fr">Compte courant (colonnes débit et crédit)</span></td></tr>
+            <tr><td>Crédit Mutuel</td><td>France</td><td><span lang="en">Account, one amount column</span><span lang="fr">Compte, une colonne montant</span></td></tr>
+            <tr><td>Crédit Mutuel</td><td>France</td><td><span lang="en">Account, debit and credit columns</span><span lang="fr">Compte, colonnes débit et crédit</span></td></tr>
+            <tr><td>La Banque Postale</td><td>France</td><td><span lang="en">Current account</span><span lang="fr">Compte courant</span></td></tr>
+            <tr><td>Revolut</td><td><span lang="en">International</span><span lang="fr">International</span></td><td><span lang="en">Account (currency column)</span><span lang="fr">Compte (colonne devise)</span></td></tr>
+            <tr><td>Spuerkeess</td><td>Luxembourg</td><td><span lang="en">Current account</span><span lang="fr">Compte courant</span></td></tr>
+            <tr><td>Spuerkeess</td><td>Luxembourg</td><td><span lang="en">Card statement</span><span lang="fr">Relevé de carte</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">These formats are not built into the application: add the one of your bank.</p>
+      <p lang="fr">Ces formats ne sont pas intégrés à l'application : ajoutez celui de votre banque.</p>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">Copy the format</span><span lang="fr">Copier le format</span></h3>
+          <p lang="en">In the repository, open the format's <code>.json</code> file in <code>formats/</code> and copy its content.</p>
+          <p lang="fr">Dans le dépôt, ouvrez le fichier <code>.json</code> du format dans <code>formats/</code> et copiez son contenu.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Open your bank</span><span lang="fr">Ouvrir votre banque</span></h3>
+          <p lang="en">In Paraige, Administration › <span class="ui">“Banks &amp; CSV formats”</span>, open your bank (create it if needed).</p>
+          <p lang="fr">Dans Paraige, Administration › <span class="ui">« Banques &amp; formats CSV »</span>, ouvrez votre banque (créez-la au besoin).</p>
+        </li>
+        <li>
+          <h3><span lang="en">Import the JSON</span><span lang="fr">Importer le JSON</span></h3>
+          <p lang="en"><span class="ui">“Import a JSON…”</span>, paste, then <span class="ui">“Import”</span>. The format is checked, then added to the bank, enabled.</p>
+          <p lang="fr"><span class="ui">« Importer un JSON… »</span>, collez, puis <span class="ui">« Importer »</span>. Le format est vérifié, puis ajouté à la banque, actif.</p>
+        </li>
+      </ol>
+      <p lang="en">The format's identifier must be unique: if you already have one with the same identifier, rename or delete it first.</p>
+      <p lang="fr">L'identifiant du format doit être unique : si vous en avez déjà un avec le même identifiant, renommez-le ou supprimez-le d'abord.</p>
+
+      <h2 id="recognition"><span lang="en">How a file is recognized</span><span lang="fr">Comment un fichier est reconnu</span></h2>
+      <p lang="en">On import, Paraige tries the <strong>enabled</strong> formats of every bank:</p>
+      <p lang="fr">À l'import, Paraige essaie les formats <strong>actifs</strong> de toutes les banques :</p>
+      <ul>
+        <li lang="en">the encoding is detected (UTF-8, or the older Windows encoding many banks still use);</li>
+        <li lang="fr">l'encodage est détecté (UTF-8, ou l'ancien encodage Windows que beaucoup de banques utilisent encore) ;</li>
+        <li lang="en">the format whose <span class="ui">“Characteristic column names”</span> are the most present in the file's header wins, provided it really reads the file; on a tie, the one that reads the most rows;</li>
+        <li lang="fr">le format dont les <span class="ui">« Noms de colonnes caractéristiques »</span> sont les plus présents dans l'en-tête du fichier l'emporte, à condition qu'il lise vraiment le fichier ; à égalité, celui qui lit le plus de lignes ;</li>
+        <li lang="en">the minimum and maximum number of columns, when set, rule out the formats that cannot match.</li>
+        <li lang="fr">le nombre minimum et maximum de colonnes, quand il est réglé, écarte les formats qui ne peuvent pas convenir.</li>
+      </ul>
+      <p lang="en">When no format reads the file, the preview says so: <span class="ui">“No bank format reads this file. Choose the bank and the format, or create a format.”</span>. Choose the statement's bank, then <span class="ui">“Create a format for this file (wizard)”</span>: the wizard opens with this file as its sample.</p>
+      <p lang="fr">Quand aucun format ne lit le fichier, l'aperçu l'indique : <span class="ui">« Aucun format de banque ne lit ce fichier. Choisissez la banque et le format, ou créez un format. »</span>. Choisissez la banque du relevé, puis <span class="ui">« Créer un format pour ce fichier (assistant) »</span> : l'assistant s'ouvre avec ce fichier comme exemple.</p>
+
+      <h2 id="bank"><span lang="en">The formats of a bank</span><span lang="fr">Les formats d'une banque</span></h2>
+      <p lang="en">Administration › <span class="ui">“Banks &amp; CSV formats”</span> shows how many formats each bank has; on a bank's page, the <span class="ui">“CSV formats”</span> card lists them. For each one:</p>
+      <p lang="fr">Administration › <span class="ui">« Banques &amp; formats CSV »</span> montre combien de formats a chaque banque ; sur la page d'une banque, la carte <span class="ui">« Formats CSV »</span> les liste. Pour chacun :</p>
+      <ul>
+        <li lang="en"><span class="ui">“On”</span>: only enabled formats are used to recognize a file;</li>
+        <li lang="fr"><span class="ui">« Actif »</span> : seuls les formats actifs servent à reconnaître un fichier ;</li>
+        <li lang="en"><span class="ui">“Test”</span>: reads a file with this format and shows the rows, without saving anything;</li>
+        <li lang="fr"><span class="ui">« Tester »</span> : lit un fichier avec ce format et montre les lignes, sans rien enregistrer ;</li>
+        <li lang="en"><span class="ui">“Edit”</span> opens the <a href="#editor">editor</a>; <span class="ui">“Duplicate”</span> makes a disabled copy, to try a change without breaking what works;</li>
+        <li lang="fr"><span class="ui">« Modifier »</span> ouvre l'<a href="#editor">éditeur</a> ; <span class="ui">« Dupliquer »</span> crée une copie inactive, pour essayer un changement sans casser ce qui marche ;</li>
+        <li lang="en"><span class="ui">“Export”</span> copies the format's JSON, to keep or <a href="#share">share</a>;</li>
+        <li lang="fr"><span class="ui">« Exporter »</span> copie le JSON du format, pour le garder ou le <a href="#share">partager</a> ;</li>
+        <li lang="en">deleting a format keeps the imports made with it and their transactions.</li>
+        <li lang="fr">supprimer un format garde les imports faits avec lui et leurs mouvements.</li>
+      </ul>
+
+      <h2 id="wizard"><span lang="en">The wizard</span><span lang="fr">L'assistant</span></h2>
+      <p lang="en">On the bank's page, <span class="ui">“New format (wizard)”</span>. Five steps; from the second one, a preview shows the rows read and those skipped, with the reason.</p>
+      <p lang="fr">Sur la page de la banque, <span class="ui">« Nouveau format (assistant) »</span>. Cinq étapes ; dès la deuxième, un aperçu montre les lignes lues et celles écartées, avec la raison.</p>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">“File”</span><span lang="fr">« Fichier »</span></h3>
+          <p lang="en">Choose or drop a statement of this bank. The separator, header, columns, dates and amounts are guessed. Check the <span class="ui">“File reading”</span> options against the raw file: <span class="ui">“Column delimiter”</span>, <span class="ui">“The first line holds the column names”</span>, <span class="ui">“Lines to skip at the start”</span> (account details some banks write above the header)…</p>
+          <p lang="fr">Choisissez ou déposez un relevé de cette banque. Séparateur, en-tête, colonnes, dates et montants sont devinés. Vérifiez les options de <span class="ui">« Lecture du fichier »</span> en regard du fichier brut : <span class="ui">« Séparateur de colonnes »</span>, <span class="ui">« La première ligne contient les noms de colonnes »</span>, <span class="ui">« Lignes à ignorer au début »</span> (les informations de compte que certaines banques écrivent au-dessus de l'en-tête)…</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Columns”</span><span lang="fr">« Colonnes »</span></h3>
+          <p lang="en">The role of each column: <span class="ui">“Booking date”</span> and <span class="ui">“Label”</span> (required), <span class="ui">“Amount”</span> or <span class="ui">“Debit”</span> and <span class="ui">“Credit”</span>, <span class="ui">“Value date”</span>, <span class="ui">“Balance”</span>, <span class="ui">“Currency”</span>, <span class="ui">“Operation type”</span>, or <span class="ui">“Ignored”</span>.</p>
+          <p lang="fr">Le rôle de chaque colonne : <span class="ui">« Date d'opération »</span> et <span class="ui">« Libellé »</span> (obligatoires), <span class="ui">« Montant »</span> ou bien <span class="ui">« Débit »</span> et <span class="ui">« Crédit »</span>, <span class="ui">« Date de valeur »</span>, <span class="ui">« Solde »</span>, <span class="ui">« Devise »</span>, <span class="ui">« Type d'opération »</span>, ou <span class="ui">« Ignorée »</span>.</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Rules”</span><span lang="fr">« Règles »</span></h3>
+          <p lang="en">How to read the dates, the amounts and the label (see <a href="#options">the options</a>).</p>
+          <p lang="fr">Comment lire les dates, les montants et le libellé (voir <a href="#options">les options</a>).</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Filters”</span><span lang="fr">« Filtres »</span></h3>
+          <p lang="en">Rows to leave out, and changes to the label. Often nothing to do: <span class="ui">“Skip”</span>.</p>
+          <p lang="fr">Les lignes à écarter, et les retouches du libellé. Souvent rien à faire : <span class="ui">« Passer »</span>.</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Save”</span><span lang="fr">« Enregistrer »</span></h3>
+          <p lang="en">The <span class="ui">“Identifier”</span>, the <span class="ui">“Default currency”</span>, the <span class="ui">“Balance”</span> mode, and the <span class="ui">“Automatic detection”</span>: <span class="ui">“Fill from the sample's header”</span> fills in the characteristic column names.</p>
+          <p lang="fr">L'<span class="ui">« Identifiant »</span>, la <span class="ui">« Devise par défaut »</span>, le mode de <span class="ui">« Solde »</span>, et la <span class="ui">« Détection automatique »</span> : <span class="ui">« Remplir depuis l'en-tête de l'exemple »</span> remplit les noms de colonnes caractéristiques.</p>
+        </li>
+      </ol>
+      <p lang="en">Then import the statement as usual: the new format recognizes it.</p>
+      <p lang="fr">Importez ensuite le relevé comme d'habitude : le nouveau format le reconnaît.</p>
+
+      <h2 id="editor"><span lang="en">The editor</span><span lang="fr">L'éditeur</span></h2>
+      <p lang="en"><span class="ui">“New format (editor)”</span>, or <span class="ui">“Edit”</span> on an existing format: every option on one page, with the preview of a sample file updated on every change. <span class="ui">“View JSON”</span> shows the definition as it will be saved.</p>
+      <p lang="fr"><span class="ui">« Nouveau format (éditeur) »</span>, ou <span class="ui">« Modifier »</span> sur un format existant : toutes les options sur une page, avec l'aperçu d'un fichier d'exemple mis à jour à chaque modification. <span class="ui">« Voir le JSON »</span> montre la définition telle qu'elle sera enregistrée.</p>
+
+      <h3 id="options"><span lang="en">The options</span><span lang="fr">Les options</span></h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Section</span><span lang="fr">Section</span></th><th><span lang="en">What it sets</span><span lang="fr">Ce qu'elle règle</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui" lang="en">“Dates”</span><span class="ui" lang="fr">« Dates »</span></td><td><span lang="en">Date patterns tried in order: <code>dd</code> day, <code>MM</code> month, <code>yyyy</code> or <code>yy</code> year, <code>HH:mm:ss</code> time (ignored). E.g. <code>dd/MM/yyyy</code>, <code>yyyy-MM-dd</code>. Without a value date, the booking date can be used.</span><span lang="fr">Les motifs de date, essayés dans l'ordre : <code>dd</code> jour, <code>MM</code> mois, <code>yyyy</code> ou <code>yy</code> année, <code>HH:mm:ss</code> heure (ignorée). Ex. <code>dd/MM/yyyy</code>, <code>yyyy-MM-dd</code>. Sans date de valeur, la date d'opération peut être reprise.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Amounts”</span><span class="ui" lang="fr">« Montants »</span></td><td><span lang="en">Decimal and thousands separators (<code>1 234,56</code> or <code>1,234.56</code>). With one column, the <span class="ui">“Sign”</span>: as is, negative in parentheses, or inverted. With debit and credit columns, how their signs are written.</span><span lang="fr">Les séparateurs décimal et de milliers (<code>1 234,56</code> ou <code>1,234.56</code>). Avec une colonne, le <span class="ui">« Signe »</span> : tel quel, négatif entre parenthèses, ou inversé. Avec des colonnes débit et crédit, la façon dont leurs signes sont écrits.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Label”</span><span class="ui" lang="fr">« Libellé »</span></td><td><span lang="en">The clean-up of the label (trim, collapse spaces, regular expression), and the <span class="ui">“Booking date read in the label”</span>, for a bank that books card payments days later: “CB BAKERY 30.12”, expression <code>(\d{2}\.\d{2})$</code>, pattern <code>dd.MM</code>.</span><span lang="fr">Le nettoyage du libellé (espaces aux bords, espaces multiples, expression régulière), et la <span class="ui">« Date d'opération lue dans le libellé »</span>, pour une banque qui débite les paiements par carte quelques jours plus tard : « CB BOULANGERIE 30.12 », expression <code>(\d{2}\.\d{2})$</code>, motif <code>dd.MM</code>.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Filters”</span><span class="ui" lang="fr">« Filtres »</span></td><td><span lang="en">A row is kept only if it passes every filter: amount present, operation types kept or excluded (e.g. <code>DOM, ARR</code>), labels excluded by an expression.</span><span lang="fr">Une ligne n'est gardée que si elle passe tous les filtres : montant présent, types d'opération gardés ou exclus (ex. <code>DOM, ARR</code>), libellés exclus par une expression.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Label transformations”</span><span class="ui" lang="fr">« Transformations du libellé »</span></td><td><span lang="en">Applied in order to the label: collapse spaces, replace with an expression (<code>$1</code> is group 1).</span><span lang="fr">Appliquées dans l'ordre au libellé : réduire les espaces, remplacer par une expression (<code>$1</code> reprend le groupe 1).</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Changing the label of an existing format</span><span lang="fr">Changer le libellé d'un format existant</span></p>
+        <p lang="en">A transaction already imported is recognized by its cleaned label. If you change the clean-up or the transformations of a format already used, the old transactions are written differently: on the next import of an overlapping period, they come back as <a href="import.html#duplicates">probable duplicates</a> (left out by default). Better to duplicate the format, adjust the copy, and only use it for new statements.</p>
+        <p lang="fr">Un mouvement déjà importé est reconnu à son libellé nettoyé. Si vous changez le nettoyage ou les transformations d'un format déjà utilisé, les anciens mouvements s'écrivent autrement : au prochain import d'une période qui chevauche, ils reviennent en <a href="import.html#duplicates">doublons probables</a> (écartés par défaut). Mieux vaut dupliquer le format, ajuster la copie, et ne l'utiliser que pour les nouveaux relevés.</p>
+      </aside>
+
+      <h3 id="balance-mode"><span lang="en">The balance column</span><span lang="fr">La colonne solde</span></h3>
+      <ul>
+        <li lang="en"><span class="ui">“Per row”</span>: one balance per day, the end-of-day balance.</li>
+        <li lang="fr"><span class="ui">« Par ligne »</span> : un solde par jour, celui de fin de journée.</li>
+        <li lang="en"><span class="ui">“Latest only”</span>: one balance, at the latest date of the file.</li>
+        <li lang="fr"><span class="ui">« Dernier seulement »</span> : un seul solde, à la date la plus récente du fichier.</li>
+        <li lang="en"><span class="ui">“Auto”</span>: if every row has the same balance, it is the balance of the export day, and a single point is created (the BoursoBank case); otherwise, one per day.</li>
+        <li lang="fr"><span class="ui">« Auto »</span> : si toutes les lignes ont le même solde, c'est le solde du jour de l'export, et un seul point est créé (le cas de BoursoBank) ; sinon, un par jour.</li>
+      </ul>
+      <p lang="en">The <span class="ui">“Default currency”</span> is used when the file has no currency column; leave it empty to use the currency of the account imported into.</p>
+      <p lang="fr">La <span class="ui">« Devise par défaut »</span> sert quand le fichier n'a pas de colonne devise ; laissez-la vide pour prendre la devise du compte dans lequel on importe.</p>
+
+      <h2 id="share"><span lang="en">Share a format</span><span lang="fr">Partager un format</span></h2>
+      <p lang="en">Your bank is not listed and your format works? Share it, so that the next customer of your bank does not have to describe it. Open a pull request on <a href="https://github.com/paraige/csv-formats">csv-formats</a> with:</p>
+      <p lang="fr">Votre banque n'est pas dans la liste et votre format marche ? Partagez-le, pour que le prochain client de votre banque n'ait pas à le décrire. Ouvrez une pull request sur <a href="https://github.com/paraige/csv-formats">csv-formats</a> avec :</p>
+      <ul>
+        <li lang="en"><code>formats/&lt;bank&gt;_&lt;statement&gt;_v1.json</code>: the JSON given by <span class="ui">“Export”</span>, its identifier in upper case (<code>MYBANK_ACCOUNT_V1</code>), and the column names of the header in the detection hints;</li>
+        <li lang="fr"><code>formats/&lt;banque&gt;_&lt;relevé&gt;_v1.json</code> : le JSON donné par <span class="ui">« Exporter »</span>, son identifiant en majuscules (<code>MABANQUE_COMPTE_V1</code>), et les noms de colonnes de l'en-tête dans les indices de détection ;</li>
+        <li lang="en"><code>examples/&lt;bank&gt;_&lt;statement&gt;_v1.csv</code>: a few rows <strong>with invented data</strong>, in the bank's exact layout (header, separator, dates, amounts, encoding);</li>
+        <li lang="fr"><code>examples/&lt;banque&gt;_&lt;relevé&gt;_v1.csv</code> : quelques lignes <strong>aux données inventées</strong>, dans la présentation exacte de la banque (en-tête, séparateur, dates, montants, encodage) ;</li>
+        <li lang="en">a line in the table of the README.</li>
+        <li lang="fr">une ligne dans le tableau du README.</li>
+      </ul>
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">Never a real statement</span><span lang="fr">Jamais un vrai relevé</span></p>
+        <p lang="en">The example file is public: no real account number, IBAN, name, address, card number or amount. Write the rows yourself.</p>
+        <p lang="fr">Le fichier d'exemple est public : aucun vrai numéro de compte, IBAN, nom, adresse, numéro de carte ou montant. Écrivez les lignes vous-même.</p>
+      </aside>
+      <p lang="en">When a bank changes its export, a new <code>_v2</code> format is added rather than changing <code>_v1</code>: older statements still need it.</p>
+      <p lang="fr">Quand une banque change son export, on ajoute un nouveau format <code>_v2</code> plutôt que de modifier <code>_v1</code> : les relevés plus anciens en ont encore besoin.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

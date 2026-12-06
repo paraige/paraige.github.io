@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Budget targets — Paraige documentation" data-title-fr="Objectifs budgétaires — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budget targets — Paraige documentation</title>
+  <meta name="description" content="Set a monthly target per category and follow it in Cash flow.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="budgets">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Budget targets</span><span lang="fr">Objectifs budgétaires</span></h1>
+      <p class="lede"><span lang="en">Set a monthly target per category and follow it in Cash flow.</span><span lang="fr">Fixer un objectif mensuel par catégorie et le suivre dans Flux.</span></p>
+      <p lang="en">A budget target is an amount not to exceed each month in one category: €750 of groceries, €200 of shopping. You only set targets where they help; the other categories are not affected.</p>
+      <p lang="fr">Un objectif budgétaire est un montant à ne pas dépasser chaque mois dans une catégorie : 750 € de courses, 200 € de shopping. Vous ne fixez d'objectifs que là où ils aident ; les autres catégories ne sont pas concernées.</p>
+
+      <h2 id="set"><span lang="en">Set a target</span><span lang="fr">Fixer un objectif</span></h2>
+      <p lang="en">Administration › <span class="ui">“Budget targets”</span>, then <span class="ui">“New target”</span>: choose the <span class="ui">“Category”</span> (among those without a target) and the <span class="ui">“Monthly budget”</span>. To help you pick a realistic amount, the form shows the <span class="ui">“Average spend over 12 months”</span> of the category, refunds deducted.</p>
+      <p lang="fr">Administration › <span class="ui">« Objectifs budgétaires »</span>, puis <span class="ui">« Nouvel objectif »</span> : choisissez la <span class="ui">« Catégorie »</span> (parmi celles qui n'en ont pas) et le <span class="ui">« Budget mensuel »</span>. Pour vous aider à choisir un montant réaliste, le formulaire montre la <span class="ui">« Dépense moyenne sur 12 mois »</span> de la catégorie, remboursements déduits.</p>
+      <p lang="en">The page lists the targets with what was <span class="ui">“Spent this month”</span> and the progress. The pencil edits a target, the cross deletes it (the category and its transactions stay). The monthly budget of each category also appears in Administration › Categories.</p>
+      <p lang="fr">La page liste les objectifs avec ce qui a été <span class="ui">« Dépensé ce mois »</span> et l'avancement. Le crayon modifie un objectif, la croix le supprime (la catégorie et ses mouvements restent). Le budget mensuel de chaque catégorie apparaît aussi dans Administration › Catégories.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/budgets-admin" src="../assets/img/docs/budgets-admin-en.webp" width="1440" height="901" loading="lazy" alt="Administration, Budget targets: four categories with their monthly budget, the amount spent this month and a progress bar"></div>
+        <figcaption><span lang="en">Four targets, early in the month.</span><span lang="fr">Quatre objectifs, en début de mois.</span></figcaption>
+      </figure>
+
+      <h2 id="spent"><span lang="en">What counts as spent</span><span lang="fr">Ce qui compte comme dépensé</span></h2>
+      <ul>
+        <li lang="en">The net spending of the category in the month: the outflows, minus the refunds of the same category. A month can never go below zero.</li>
+        <li lang="fr">La dépense nette de la catégorie dans le mois : les sorties, moins les remboursements de la même catégorie. Un mois ne descend jamais sous zéro.</li>
+        <li lang="en">The month of a transaction is that of its booking date.</li>
+        <li lang="fr">Le mois d'un mouvement est celui de sa date de comptabilisation.</li>
+        <li lang="en">Only categorized transactions count: a purchase left <a href="categorization.html">uncategorized</a> is in no budget yet.</li>
+        <li lang="fr">Seuls les mouvements catégorisés comptent : un achat resté <a href="categorization.html">non catégorisé</a> n'est encore dans aucun budget.</li>
+        <li lang="en">Amounts in another currency are converted into your reference currency, like everywhere else.</li>
+        <li lang="fr">Les montants dans une autre devise sont convertis dans votre devise de référence, comme partout ailleurs.</li>
+      </ul>
+
+      <h2 id="cashflow"><span lang="en">Follow them in Cash flow</span><span lang="fr">Les suivre dans Flux</span></h2>
+      <p lang="en">The <a href="cashflow.html">Cash flow</a> page has a <span class="ui">“Budget targets”</span> section for the month shown: <span class="ui">“Spent”</span>, <span class="ui">“Budget”</span>, <span class="ui">“Difference”</span> (positive: what is left) and <span class="ui">“Progress”</span>, in red beyond 100 %. Go back a month with the arrows to see how the previous ones went. <span class="ui">“Manage ›”</span> opens the targets.</p>
+      <p lang="fr">La page <a href="cashflow.html">Flux</a> a une section <span class="ui">« Objectifs budgétaires »</span> pour le mois affiché : <span class="ui">« Réalisé »</span>, <span class="ui">« Budget »</span>, <span class="ui">« Écart »</span> (positif : ce qui reste) et <span class="ui">« Avancement »</span>, en rouge au-delà de 100 %. Reculez d'un mois avec les flèches pour voir comment se sont passés les précédents. <span class="ui">« Gérer › »</span> ouvre les objectifs.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/cashflow-budgets" src="../assets/img/docs/cashflow-budgets-en.webp" width="1440" height="901" loading="lazy" alt="Cash flow for November 2026, scrolled down: spending per day, then the Budget targets section with shopping over budget, in red at 170 %"></div>
+        <figcaption><span lang="en">Last month in Cash flow: shopping went over its target.</span><span lang="fr">Le mois dernier dans Flux : le shopping a dépassé son objectif.</span></figcaption>
+      </figure>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Household targets</span><span lang="fr">Des objectifs du foyer</span></p>
+        <p lang="en">Targets are set for the whole household. When Cash flow shows one owner, “Spent” is only that person's share of the spending, compared with the household's budget.</p>
+        <p lang="fr">Les objectifs valent pour tout le foyer. Quand Flux montre un seul détenteur, le « Réalisé » n'est que la part de cette personne dans les dépenses, comparée au budget du foyer.</p>
+      </aside>
+      <p lang="en">The <a href="recap.html">Recap</a> sums them up over a year: <span class="ui">“Budget compliance”</span>, with for each category the number of months under budget (<span class="ui">“9/12 months under budget”</span>).</p>
+      <p lang="fr">Le <a href="recap.html">Récap</a> en fait le bilan sur une année : <span class="ui">« Respect des budgets »</span>, avec pour chaque catégorie le nombre de mois sous le budget (<span class="ui">« 9/12 mois sous le budget »</span>).</p>
+
+      <h2 id="alert"><span lang="en">When a budget is exceeded</span><span lang="fr">Quand un budget est dépassé</span></h2>
+      <p lang="en">As soon as the spending of the current month goes over a target, an <a href="alerts.html">alert</a> says so: <span class="ui">“Shopping budget exceeded in December 2026: €268.37 / €200.00”</span>. <span class="ui">“Open”</span> shows the month in Cash flow. <span class="ui">“Ignore”</span> only ignores it for that month: the alert comes back if the budget is exceeded again the next month.</p>
+      <p lang="fr">Dès que la dépense du mois en cours dépasse un objectif, une <a href="alerts.html">alerte</a> le signale : <span class="ui">« Budget Shopping dépassé en décembre 2026 : 268,37 € / 200,00 € »</span>. <span class="ui">« Ouvrir »</span> montre le mois dans Flux. <span class="ui">« Ignorer »</span> ne l'ignore que pour ce mois : l'alerte revient si le budget est de nouveau dépassé le mois suivant.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

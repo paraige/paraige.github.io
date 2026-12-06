@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="FAQ — Paraige documentation" data-title-fr="Questions fréquentes — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ — Paraige documentation</title>
+  <meta name="description" content="Questions that come up, and what to do when something goes wrong.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="faq">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Settings and help</span><span lang="fr">Réglages et aide</span></p>
+      <h1><span lang="en">Frequently asked questions</span><span lang="fr">Questions fréquentes</span></h1>
+      <p class="lede"><span lang="en">Short answers, and where to read more.</span><span lang="fr">Des réponses courtes, et où en lire plus.</span></p>
+
+      <h2 id="data-privacy"><span lang="en">Your data</span><span lang="fr">Vos données</span></h2>
+      <h3 id="data"><span lang="en">Does my data go anywhere?</span><span lang="fr">Mes données partent-elles quelque part ?</span></h3>
+      <p lang="en">No. It stays in a file on your computer: no account, no Paraige server, no statistics. Paraige only contacts a service to fetch something for you (a price, an exchange rate, your bank's transactions if you turn on bank sync, the latest version number), and you can turn each one off. <a href="privacy.html#services">Service by service</a></p>
+      <p lang="fr">Non. Elles restent dans un fichier de votre ordinateur : pas de compte, pas de serveur Paraige, pas de statistiques. Paraige ne contacte un service que pour aller chercher quelque chose pour vous (un cours, un taux de change, les mouvements de votre banque si vous activez la synchronisation, le numéro de la dernière version), et chacun se coupe. <a href="privacy.html#services">Service par service</a></p>
+      <h3 id="two-computers"><span lang="en">Can I use Paraige on two computers?</span><span lang="fr">Puis-je utiliser Paraige sur deux ordinateurs ?</span></h3>
+      <p lang="en">Not at the same time: Paraige does not synchronise between computers, and a data folder in iCloud Drive, Dropbox or OneDrive ends up damaged or overwritten. Keep one main computer; to change, copy the whole data folder to the new one. <a href="backups.html#move">Move to another computer</a></p>
+      <p lang="fr">Pas en même temps : Paraige ne synchronise pas entre ordinateurs, et un dossier de données dans iCloud Drive, Dropbox ou OneDrive finit abîmé ou écrasé. Gardez un ordinateur principal ; pour en changer, copiez le dossier de données entier sur le nouveau. <a href="backups.html#move">Changer d'ordinateur</a></p>
+      <h3 id="free"><span lang="en">Does Paraige cost anything?</span><span lang="fr">Faut-il payer Paraige ?</span></h3>
+      <p lang="en">No: downloading and using it is free, its source code is public, and the application is provided as is, without any warranty. Enable Banking, for bank sync, is free for personal use with your own application. <a href="../legal.html">Legal notice</a></p>
+      <p lang="fr">Non : le téléchargement et l'usage sont gratuits, le code source est public, et l'application est fournie telle quelle, sans garantie. Enable Banking, pour la synchronisation bancaire, est gratuit pour un usage personnel avec votre propre application. <a href="../legal.html">Mentions légales</a></p>
+
+      <h2 id="import-balances"><span lang="en">Import and balances</span><span lang="fr">Import et soldes</span></h2>
+      <h3 id="bank"><span lang="en">My bank is not recognised</span><span lang="fr">Ma banque n'est pas reconnue</span></h3>
+      <p lang="en">Describe its CSV once with the wizard, on the bank's page: <span class="ui">“New format (wizard)”</span>. Paraige guesses most of it from a statement, and shows the rows read and those set aside. Once it works, you can share it for the next customers of your bank. <a href="csv-formats.html#wizard">The format wizard</a></p>
+      <p lang="fr">Décrivez son CSV une fois avec l'assistant, sur la page de la banque : <span class="ui">« Nouveau format (assistant) »</span>. Paraige en devine l'essentiel à partir d'un relevé, et montre les lignes lues et celles écartées. Une fois qu'il marche, vous pouvez le partager pour les prochains clients de votre banque. <a href="csv-formats.html#wizard">L'assistant de format</a></p>
+      <h3 id="balance"><span lang="en">The balance is not the bank's</span><span lang="fr">Le solde ne correspond pas à celui de la banque</span></h3>
+      <p lang="en">Paraige keeps the balance given by the bank, by a statement or by sync: it never computes it by adding up transactions. When the two do not match, it shows the gap; most often, transactions are missing (a statement starting too late, a skipped period), and importing that period fills the gap. <a href="balances.html#gap">The gap check</a></p>
+      <p lang="fr">Paraige retient le solde donné par la banque, par un relevé ou par la synchronisation : il ne le calcule jamais en additionnant les mouvements. Quand les deux ne collent pas, il montre l'écart ; le plus souvent, des mouvements manquent (un relevé qui commence trop tard, une période sautée), et importer cette période le comble. <a href="balances.html#gap">Le contrôle des écarts</a></p>
+      <h3 id="twice"><span lang="en">I imported the same statement twice</span><span lang="fr">J'ai importé deux fois le même relevé</span></h3>
+      <p lang="en">Nothing to do: transactions already in the database are not imported again, and overlapping statements are fine. Imported into the wrong account? <span class="ui">“Undo the import”</span>, in <span class="ui">“Already imported”</span>, removes exactly what that file brought. <a href="import.html#undo">Undo an import</a></p>
+      <p lang="fr">Rien à faire : les mouvements déjà présents ne sont pas importés à nouveau, et des relevés qui se chevauchent ne posent pas de problème. Importé dans le mauvais compte ? <span class="ui">« Annuler l'import »</span>, dans <span class="ui">« Déjà importés »</span>, retire exactement ce que ce fichier a apporté. <a href="import.html#undo">Annuler un import</a></p>
+      <h3 id="price"><span lang="en">An asset has no price, or an old one</span><span lang="fr">Un actif n'a pas de cours, ou un cours ancien</span></h3>
+      <p lang="en">Open the asset's form and click <span class="ui">“Test”</span>: the source's answer says whether the code is wrong, a key is missing, or the source refuses for now. <a href="prices.html#problems">Price problems</a></p>
+      <p lang="fr">Ouvrez le formulaire de l'actif et cliquez sur <span class="ui">« Tester »</span> : la réponse de la source dit si le code est faux, s'il manque une clé, ou si la source refuse pour l'instant. <a href="prices.html#problems">Problèmes de cours</a></p>
+
+      <h2 id="security-access"><span lang="en">Security and access</span><span lang="fr">Sécurité et accès</span></h2>
+      <h3 id="password"><span lang="en">I forgot the password of the database</span><span lang="fr">J'ai oublié le mot de passe de la base</span></h3>
+      <p lang="en">On the unlock screen, <span class="ui">“I lost my password”</span>, then enter the recovery key noted when you encrypted the database. Without the password and without the recovery key, nobody can open it: neither Paraige nor its author. <a href="security.html#recovery">The recovery key</a></p>
+      <p lang="fr">Sur l'écran de déverrouillage, <span class="ui">« J'ai perdu mon mot de passe »</span>, puis saisissez la clé de secours notée quand vous avez chiffré la base. Sans le mot de passe et sans la clé de secours, personne ne peut l'ouvrir : ni Paraige, ni son auteur. <a href="security.html#recovery">La clé de secours</a></p>
+      <h3 id="keychain"><span lang="en">macOS asks for the keychain after an update</span><span lang="fr">macOS demande l'accès au trousseau après une mise à jour</span></h3>
+      <p lang="en">The application is not signed with a paid Apple certificate, so macOS sees each new version as a new application, and asks whether it can use what the previous one stored in the keychain. Answer <strong>Always Allow</strong>. If you clicked Deny, quit Paraige and open it again: macOS asks again. The assistant program, <code>paraige-mcp</code>, can ask the same. <a href="security.html#secrets">Secret keys</a></p>
+      <p lang="fr">L'application n'est pas signée avec un certificat Apple payant : macOS voit donc chaque nouvelle version comme une nouvelle application, et demande si elle peut utiliser ce que la précédente a rangé dans le trousseau. Répondez <strong>Toujours autoriser</strong>. Si vous avez cliqué sur Refuser, quittez Paraige et rouvrez-le : macOS repose la question. Le programme de l'assistant, <code>paraige-mcp</code>, peut demander la même chose. <a href="security.html#secrets">Clés secrètes</a></p>
+      <h3 id="open"><span lang="en">My system will not open Paraige</span><span lang="fr">Mon système refuse d'ouvrir Paraige</span></h3>
+      <p lang="en">For the same reason, macOS and Windows ask you to confirm at the first launch. <a href="install.html#first-launch">First launch</a></p>
+      <p lang="fr">Pour la même raison, macOS et Windows demandent de confirmer au premier lancement. <a href="install.html#first-launch">Premier lancement</a></p>
+
+      <h2 id="sync"><span lang="en">Bank sync</span><span lang="fr">Synchronisation bancaire</span></h2>
+      <h3 id="enable-banking"><span lang="en">Enable Banking shows an error</span><span lang="fr">Enable Banking affiche une erreur</span></h3>
+      <p lang="en">The troubleshooting table lists the usual messages, their cause and what to do: a redirect address that differs, an account not linked in the Control Panel, an expired authorisation… <a href="enable-banking.html#troubleshooting">Troubleshooting</a></p>
+      <p lang="fr">Le tableau de dépannage liste les messages habituels, leur cause et que faire : une adresse de redirection différente, un compte non relié dans le Control Panel, une autorisation échue… <a href="enable-banking.html#troubleshooting">Dépannage</a></p>
+      <h3 id="renew"><span lang="en">Sync asks me to renew the authorisation</span><span lang="fr">La synchronisation demande de renouveler l'autorisation</span></h3>
+      <p lang="en">Banks give access for a limited time. An alert warns you before the end; <span class="ui">“Renew the authorisation”</span>, on the page of one of the bank's accounts, asks your bank again, and the linked accounts stay linked. <a href="enable-banking.html#renew">Renew the authorisation</a></p>
+      <p lang="fr">Les banques donnent un accès pour une durée limitée. Une alerte prévient avant l'échéance ; <span class="ui">« Renouveler l'autorisation »</span>, sur la page d'un des comptes de la banque, redemande à votre banque, et les comptes reliés le restent. <a href="enable-banking.html#renew">Renouveler l'autorisation</a></p>
+
+      <h2 id="report"><span lang="en">Report a problem</span><span lang="fr">Signaler un problème</span></h2>
+      <p lang="en">Open an issue on <a href="https://github.com/paraige/paraige/issues">GitHub</a> (from Paraige: Settings › Help › <span class="ui">“Report a problem”</span>), in English or French (a free GitHub account is needed), with:</p>
+      <p lang="fr">Ouvrez une demande sur <a href="https://github.com/paraige/paraige/issues">GitHub</a> (depuis Paraige : Paramètres › Aide › <span class="ui">« Signaler un problème »</span>), en français ou en anglais (il faut un compte GitHub, gratuit), avec :</p>
+      <ul>
+        <li lang="en">the version of Paraige (Settings › About) and your system;</li>
+        <li lang="fr">la version de Paraige (Paramètres › À propos) et votre système ;</li>
+        <li lang="en">what you did, what you expected, and what happened instead;</li>
+        <li lang="fr">ce que vous avez fait, ce que vous attendiez, et ce qui s'est passé à la place ;</li>
+        <li lang="en">if useful, the end of the log: Settings › About › <span class="ui">“Logs”</span> › <span class="ui">“Open”</span>, file <code>paraige.log</code>.</li>
+        <li lang="fr">si c'est utile, la fin du journal : Paramètres › À propos › <span class="ui">« Journaux »</span> › <span class="ui">« Ouvrir »</span>, fichier <code>paraige.log</code>.</li>
+      </ul>
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">An issue is public</span><span lang="fr">Une demande est publique</span></p>
+        <p lang="en">The log holds no amount and no label, but read what you paste. Never attach your database, <code>local.json</code>, <code>paraige.key</code>, your recovery key, or a real statement: for a CSV, a few lines with made-up figures, in the bank's exact layout, are enough.</p>
+        <p lang="fr">Le journal ne contient ni montant ni libellé, mais relisez ce que vous collez. Ne joignez jamais votre base, <code>local.json</code>, <code>paraige.key</code>, votre clé de secours ni un vrai relevé : pour un CSV, quelques lignes aux chiffres inventés, dans la présentation exacte de la banque, suffisent.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 6 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 6 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

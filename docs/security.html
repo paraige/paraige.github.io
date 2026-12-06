@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Security — Paraige documentation" data-title-fr="Sécurité — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security — Paraige documentation</title>
+  <meta name="description" content="What Paraige does to protect your data: database encryption, keyring, secret keys.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="security">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></p>
+      <h1><span lang="en">Security</span><span lang="fr">Sécurité</span></h1>
+      <p class="lede"><span lang="en">What Paraige does to protect your data: database encryption, keyring, secret keys.</span><span lang="fr">Ce que Paraige fait pour protéger vos données : chiffrement de la base, trousseau, clés secrètes.</span></p>
+
+      <h2 id="local"><span lang="en">Everything stays on your computer</span><span lang="fr">Tout reste sur votre ordinateur</span></h2>
+      <p lang="en">Paraige has no account and no server: your data is in a file of your user account, nowhere else. What already protects it:</p>
+      <p lang="fr">Paraige n'a ni compte ni serveur : vos données sont dans un fichier de votre compte utilisateur, nulle part ailleurs. Ce qui les protège déjà :</p>
+      <ul>
+        <li lang="en">your user account: the other users of the computer do not normally have access to your files (an administrator does);</li>
+        <li lang="fr">votre compte utilisateur : les autres utilisateurs de l'ordinateur n'ont normalement pas accès à vos fichiers (un administrateur, si) ;</li>
+        <li lang="en">disk encryption, if it is on (FileVault on Mac, BitLocker on Windows, LUKS on Linux): a computer stolen while off reveals nothing. Turn it on, it is the first protection.</li>
+        <li lang="fr">le chiffrement du disque, s'il est actif (FileVault sur Mac, BitLocker sur Windows, LUKS sous Linux) : un ordinateur volé éteint ne livre rien. Activez-le, c'est la première protection.</li>
+      </ul>
+      <p lang="en">But a copy of the database is readable by whoever gets it: a backup on a USB drive, in the cloud, on an unencrypted backup disk. Encrypting the database closes that door. <a href="backups.html">Backups and data</a></p>
+      <p lang="fr">Mais une copie de la base est lisible par qui la récupère : une sauvegarde sur une clé USB, dans un nuage, sur un disque de sauvegarde non chiffré. Chiffrer la base ferme cette porte. <a href="backups.html">Sauvegardes et données</a></p>
+
+      <h2 id="encryption"><span lang="en">Encrypt the database</span><span lang="fr">Chiffrer la base</span></h2>
+      <ol class="steps">
+        <li><h3><span lang="en">Start</span><span lang="fr">Commencer</span></h3><p lang="en">Settings › <span class="ui">“Data”</span> › <span class="ui">“Encrypt the database…”</span>.</p><p lang="fr">Paramètres › <span class="ui">« Données »</span> › <span class="ui">« Chiffrer la base… »</span>.</p></li>
+        <li><h3><span lang="en">Choose how the key is protected</span><span lang="fr">Choisir comment la clé est protégée</span></h3><p lang="en"><span class="ui">“This computer's keyring”</span>: nothing to type, Paraige opens as before. <span class="ui">“Password at start”</span>: a password of 8 characters at least, asked at each start.</p><p lang="fr"><span class="ui">« Trousseau de cet ordinateur »</span> : rien à saisir, Paraige s'ouvre comme avant. <span class="ui">« Mot de passe au démarrage »</span> : un mot de passe de 8 caractères au moins, demandé à chaque démarrage.</p></li>
+        <li><h3><span lang="en">Note the recovery key</span><span lang="fr">Noter la clé de secours</span></h3><p lang="en">Paraige shows it: copy it into a password manager or write it down, then tick <span class="ui">“I noted my recovery key”</span>. <a href="#recovery">The recovery key</a></p><p lang="fr">Paraige l'affiche : copiez-la dans un gestionnaire de mots de passe ou notez-la, puis cochez <span class="ui">« J'ai noté ma clé de secours »</span>. <a href="#recovery">La clé de secours</a></p></li>
+        <li><h3><span lang="en">Encrypt and restart</span><span lang="fr">Chiffrer et redémarrer</span></h3><p lang="en"><span class="ui">“Encrypt and restart”</span>. With <span class="ui">“Also encrypt the existing backups”</span> ticked, the backups are encrypted too; otherwise they stay readable. The plain file is kept until the encrypted database opens, then deleted.</p><p lang="fr"><span class="ui">« Chiffrer et redémarrer »</span>. Avec <span class="ui">« Chiffrer aussi les sauvegardes existantes »</span> coché, les sauvegardes sont chiffrées elles aussi ; sinon elles restent lisibles. Le fichier en clair est gardé jusqu'à ce que la base chiffrée s'ouvre, puis supprimé.</p></li>
+      </ol>
+      <p lang="en">The database is encrypted with AES-256 (SQLCipher) and a random key; so are the new backups. Nothing else changes in Paraige: same pages, same speed.</p>
+      <p lang="fr">La base est chiffrée en AES-256 (SQLCipher) avec une clé tirée au hasard ; les nouvelles sauvegardes aussi. Rien d'autre ne change dans Paraige : mêmes pages, même vitesse.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/security-encryption" src="../assets/img/docs/security-encryption-en.webp" width="1440" height="901" loading="lazy" alt="Settings, Data tab: the Encryption card says Database encrypted, password asked at start, with the buttons Lock, Change the password, Stop asking for a password, Show the recovery key and Decrypt; below, the Secret keys card"></div>
+        <figcaption><span lang="en">An encrypted database, password mode.</span><span lang="fr">Une base chiffrée, en mode mot de passe.</span></figcaption>
+      </figure>
+
+      <h2 id="modes"><span lang="en">Keyring or password?</span><span lang="fr">Trousseau ou mot de passe ?</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Situation</span><span lang="fr">Situation</span></th><th><span lang="en">Not encrypted</span><span lang="fr">Non chiffrée</span></th><th><span lang="en">Keyring</span><span lang="fr">Trousseau</span></th><th><span lang="en">Password</span><span lang="fr">Mot de passe</span></th></tr></thead>
+          <tbody>
+            <tr><td><span lang="en">A backup copied elsewhere (USB drive, cloud, backup disk)</span><span lang="fr">Une sauvegarde copiée ailleurs (clé USB, nuage, disque de sauvegarde)</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">protected</span><span lang="fr">protégée</span></td><td><span lang="en">protected</span><span lang="fr">protégée</span></td></tr>
+            <tr><td><span lang="en">Computer stolen while off, disk not encrypted</span><span lang="fr">Ordinateur volé éteint, disque non chiffré</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">protected</span><span lang="fr">protégé</span></td><td><span lang="en">protected</span><span lang="fr">protégé</span></td></tr>
+            <tr><td><span lang="en">Another user account of the computer, administrator included</span><span lang="fr">Un autre compte de l'ordinateur, administrateur compris</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">protected</span><span lang="fr">protégé</span></td><td><span lang="en">protected</span><span lang="fr">protégé</span></td></tr>
+            <tr><td><span lang="en">Someone on your open session</span><span lang="fr">Quelqu'un sur votre session ouverte</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">readable: Paraige opens</span><span lang="fr">lisible : Paraige s'ouvre</span></td><td><span lang="en">protected while Paraige is locked</span><span lang="fr">protégé tant que Paraige est verrouillé</span></td></tr>
+            <tr><td><span lang="en">Malicious software in your session while Paraige runs</span><span lang="fr">Logiciel malveillant dans votre session pendant que Paraige tourne</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td><td><span lang="en">readable</span><span lang="fr">lisible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">The keyring suits most people: nothing to type, and copies are protected. Choose the password if other people use your session, knowing that the assistant (MCP) cannot read a database protected this way. <a href="assistant.html">Assistant (MCP)</a></p>
+      <p lang="fr">Le trousseau convient à la plupart : rien à saisir, et les copies sont protégées. Choisissez le mot de passe si d'autres personnes utilisent votre session, en sachant que l'assistant (MCP) ne peut pas lire une base protégée ainsi. <a href="assistant.html">Assistant (MCP)</a></p>
+
+      <h2 id="password"><span lang="en">Password mode</span><span lang="fr">Le mode mot de passe</span></h2>
+      <figure class="small">
+        <div class="window"><img data-shot="docs/security-unlock" src="../assets/img/docs/security-unlock-en.webp" width="520" height="461" loading="lazy" alt="Paraige is locked: Your data is encrypted. Enter your password to open it. A password field, the Unlock button and the link I lost my password"></div>
+        <figcaption><span lang="en">At each start.</span><span lang="fr">À chaque démarrage.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><span class="ui">“Lock”</span> (Settings › Data) closes your data and asks for the password again: before leaving the computer.</li>
+        <li lang="fr"><span class="ui">« Verrouiller »</span> (Paramètres › Données) ferme vos données et redemande le mot de passe : avant de quitter l'ordinateur.</li>
+        <li lang="en"><span class="ui">“Change the password…”</span> is instant: the database itself does not change.</li>
+        <li lang="fr"><span class="ui">« Changer le mot de passe… »</span> est instantané : la base elle-même ne change pas.</li>
+        <li lang="en"><span class="ui">“Stop asking for a password…”</span> moves the key to the keyring; in keyring mode, <span class="ui">“Ask for a password…”</span> does the reverse.</li>
+        <li lang="fr"><span class="ui">« Ne plus demander de mot de passe… »</span> range la clé dans le trousseau ; en mode trousseau, <span class="ui">« Demander un mot de passe… »</span> fait l'inverse.</li>
+        <li lang="en"><span class="ui">“Decrypt…”</span> makes the database and its backups plain again, after a restart.</li>
+        <li lang="fr"><span class="ui">« Déchiffrer… »</span> remet la base et ses sauvegardes en clair, après un redémarrage.</li>
+      </ul>
+
+      <h2 id="recovery"><span lang="en">The recovery key</span><span lang="fr">La clé de secours</span></h2>
+      <p lang="en">It is the key of the database itself, written in groups of letters. It opens the database without the password and without the keyring: <span class="ui">“I lost my password”</span> on the unlock screen, or a new computer whose keyring does not have the key. <span class="ui">“Show the recovery key…”</span> shows it again (after the password, in password mode).</p>
+      <p lang="fr">C'est la clé de la base elle-même, écrite en groupes de lettres. Elle ouvre la base sans le mot de passe et sans le trousseau : <span class="ui">« J'ai perdu mon mot de passe »</span> sur l'écran de déverrouillage, ou un nouvel ordinateur dont le trousseau n'a pas la clé. <span class="ui">« Afficher la clé de secours… »</span> l'affiche à nouveau (après le mot de passe, en mode mot de passe).</p>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Without the password and the recovery key, the data is lost</span><span lang="fr">Sans le mot de passe ni la clé de secours, les données sont perdues</span></p>
+        <p lang="en">Nobody can recover them: not Paraige, not its author. Keep the recovery key somewhere else than on this computer: a password manager, or on paper.</p>
+        <p lang="fr">Personne ne peut les récupérer : ni Paraige, ni son auteur. Gardez la clé de secours ailleurs que sur cet ordinateur : un gestionnaire de mots de passe, ou sur papier.</p>
+      </aside>
+
+      <h2 id="secrets"><span lang="en">Secret keys</span><span lang="fr">Clés secrètes</span></h2>
+      <p lang="en">The API keys of the prices (EODHD, CoinGecko) and the private key of your Enable Banking application are kept in the system keyring: macOS Keychain, Windows Credential Manager, GNOME Keyring or KWallet on Linux (<span class="ui">“Keep the keys in the system keyring (recommended)”</span>, in Settings › Data). <code>local.json</code> only keeps them sealed: a copy of the folder (a backup, a synchronized folder, a file sent) lets nothing be read. On another computer, enter them again.</p>
+      <p lang="fr">Les clés d'API des cours (EODHD, CoinGecko) et la clé privée de votre application Enable Banking sont rangées dans le trousseau du système : Trousseau d'accès sur macOS, Gestionnaire d'identifiants sur Windows, GNOME Keyring ou KWallet sous Linux (<span class="ui">« Ranger les clés dans le trousseau du système (recommandé) »</span>, dans Paramètres › Données). <code>local.json</code> n'en garde qu'une version scellée : une copie du dossier (une sauvegarde, un dossier synchronisé, un fichier envoyé) ne laisse rien lire. Sur un autre ordinateur, saisissez-les à nouveau.</p>
+      <p lang="en">On macOS, after an update, the system may ask whether Paraige can use the keychain: answer <strong>Always Allow</strong>. Without a keyring (Linux without GNOME Keyring or KWallet), the keys stay in <code>local.json</code>, readable by your account only.</p>
+      <p lang="fr">Sur macOS, après une mise à jour, le système peut demander si Paraige peut utiliser le trousseau : répondez <strong>Toujours autoriser</strong>. Sans trousseau (Linux sans GNOME Keyring ni KWallet), les clés restent dans <code>local.json</code>, lisible par votre compte seulement.</p>
+
+      <h2 id="pem"><span lang="en">The Enable Banking <code>.pem</code> file</span><span lang="fr">Le fichier <code>.pem</code> d'Enable Banking</span></h2>
+      <p lang="en">Once the private key of your Enable Banking application is saved, Paraige no longer needs the downloaded <code>.pem</code> file, and offers <span class="ui">“Delete the file”</span>: with it and your current authorisation, one could read your accounts. Delete it, after keeping a copy in a password manager if you want to import it again on another computer; otherwise, a new key is generated in the Enable Banking Control Panel. <a href="enable-banking.html#setup">Set up bank sync</a></p>
+      <p lang="fr">Une fois la clé privée de votre application Enable Banking enregistrée, Paraige n'a plus besoin du fichier <code>.pem</code> téléchargé, et propose <span class="ui">« Supprimer le fichier »</span> : avec lui et votre autorisation en cours, on pourrait lire vos comptes. Supprimez-le, après en avoir rangé une copie dans un gestionnaire de mots de passe si vous voulez la réimporter sur un autre ordinateur ; sinon, une nouvelle clé se génère dans le Control Panel d'Enable Banking. <a href="enable-banking.html#setup">Mettre en place la synchronisation</a></p>
+
+      <h2 id="never"><span lang="en">What Paraige never does</span><span lang="fr">Ce que Paraige ne fait jamais</span></h2>
+      <ul>
+        <li lang="en">Send your data to its author, or anywhere else: no account, no statistics, no tracking. <a href="privacy.html">Privacy</a></li>
+        <li lang="fr">Envoyer vos données à son auteur, ni ailleurs : pas de compte, pas de statistiques, pas de suivi. <a href="privacy.html">Confidentialité</a></li>
+        <li lang="en">See your bank credentials: with bank sync, you log in on your bank's own site, and Paraige only receives an authorisation to read.</li>
+        <li lang="fr">Voir vos identifiants bancaires : avec la synchronisation, vous vous connectez sur le site de votre banque, et Paraige ne reçoit qu'une autorisation de lecture.</li>
+        <li lang="en">Run a program described in a database: price programs are declared in <code>local.json</code> only, so a database you open or restore cannot run anything; Lua scripts have no access to your files. <a href="prices.html#programs">Price programs</a></li>
+        <li lang="fr">Lancer un programme décrit dans une base : les programmes de cours se déclarent dans <code>local.json</code> seulement, une base que vous ouvrez ou restaurez ne peut donc rien lancer ; les scripts Lua n'ont pas accès à vos fichiers. <a href="prices.html#programs">Programmes de cours</a></li>
+        <li lang="en">Let the assistant change your data: it reads, and only when you have turned it on. <a href="assistant.html">Assistant (MCP)</a></li>
+        <li lang="fr">Laisser l'assistant modifier vos données : il lit, et seulement si vous l'avez activé. <a href="assistant.html">Assistant (MCP)</a></li>
+        <li lang="en">Write a key, a password or the recovery key in its logs.</li>
+        <li lang="fr">Écrire une clé, un mot de passe ou la clé de secours dans ses journaux.</li>
+      </ul>
+
+      <h2 id="limits"><span lang="en">Limits</span><span lang="fr">Limites</span></h2>
+      <ul>
+        <li lang="en">While Paraige is open, its key is in memory: malicious software running in your session could read your data. Keep your system up to date.</li>
+        <li lang="fr">Pendant que Paraige est ouvert, sa clé est en mémoire : un logiciel malveillant qui tourne dans votre session pourrait lire vos données. Tenez votre système à jour.</li>
+        <li lang="en">In keyring mode, anyone using your open session opens Paraige: lock your session when you leave.</li>
+        <li lang="fr">En mode trousseau, quiconque utilise votre session ouverte ouvre Paraige : verrouillez votre session quand vous vous absentez.</li>
+        <li lang="en">The plain file deleted after encryption may stay readable on a disk that is not encrypted: disk encryption covers that.</li>
+        <li lang="fr">Le fichier en clair supprimé après le chiffrement peut rester lisible sur un disque non chiffré : le chiffrement du disque couvre ce cas.</li>
+      </ul>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Balances — Paraige documentation" data-title-fr="Soldes — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balances — Paraige documentation</title>
+  <meta name="description" content="Why Paraige relies on the balances given by the bank, how to enter them, and the gap check.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="balances">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Balances</span><span lang="fr">Soldes</span></h1>
+      <p class="lede"><span lang="en">Why Paraige relies on the balances given by the bank, how to enter them, and the gap check.</span><span lang="fr">Pourquoi Paraige s'appuie sur les soldes donnés par la banque, comment les saisir, et le contrôle d'écart.</span></p>
+
+      <h2 id="principle"><span lang="en">The balance prevails</span><span lang="fr">Le solde fait foi</span></h2>
+      <p lang="en">The value of an account on a given day is its <strong>last known balance</strong> on or before that day. Paraige never works it out by adding up the transactions: a transaction not imported, a fee, an interest payment would be enough to make it wrong, month after month. Your bank knows the balance better than Paraige does.</p>
+      <p lang="fr">La valeur d'un compte un jour donné est son <strong>dernier solde connu</strong> à cette date ou avant. Paraige ne la calcule jamais en additionnant les mouvements : un mouvement pas importé, des frais, des intérêts suffiraient à la fausser, mois après mois. Votre banque connaît le solde mieux que Paraige.</p>
+      <p lang="en">Between two balances, the account keeps the value of the earlier one. An account without any balance counts for nothing. The transactions are used for everything else: cash flow, categories, budgets, holidays.</p>
+      <p lang="fr">Entre deux soldes, le compte garde la valeur du précédent. Un compte sans aucun solde compte pour rien. Les mouvements servent à tout le reste : flux, catégories, budgets, vacances.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">One exception: accounts holding assets</span><span lang="fr">Une exception : les comptes qui détiennent des actifs</span></p>
+        <p lang="en">A brokerage account with assets attached is worth the value of those assets. Its balance from the bank is then only compared with them. <a href="accounts.html#held-assets">An account holding assets</a></p>
+        <p lang="fr">Un PEA ou un compte titres auquel des actifs sont rattachés vaut la valeur de ces actifs. Son solde de banque ne sert alors qu'à comparer. <a href="accounts.html#held-assets">Un compte qui détient des actifs</a></p>
+      </aside>
+
+      <h2 id="sources"><span lang="en">Where balances come from</span><span lang="fr">D'où viennent les soldes</span></h2>
+      <p lang="en">The <span class="ui">“Source”</span> column of an account's balance history says where each balance comes from:</p>
+      <p lang="fr">La colonne <span class="ui">« Source »</span> de l'historique des soldes d'un compte dit d'où vient chaque solde :</p>
+      <ul>
+        <li lang="en"><span class="ui">“CSV import”</span>, <span class="ui">“OFX import”</span>, <span class="ui">“QIF import”</span>: a statement that gives one. Some CSV statements have a balance on each row (one balance a day), others a single balance on the export date. <a href="import.html">Import statements</a></li>
+        <li lang="fr"><span class="ui">« Import CSV »</span>, <span class="ui">« Import OFX »</span>, <span class="ui">« Import QIF »</span> : un relevé qui en donne un. Certains relevés CSV ont un solde sur chaque ligne (un solde par jour), d'autres un seul solde, à la date d'export. <a href="import.html">Importer des relevés</a></li>
+        <li lang="en"><span class="ui">“Enable Banking”</span>: each sync fetches the balance of the connected accounts. <a href="enable-banking.html">Bank sync</a></li>
+        <li lang="fr"><span class="ui">« Enable Banking »</span> : chaque synchronisation fait venir le solde des comptes connectés. <a href="enable-banking.html">Synchronisation bancaire</a></li>
+        <li lang="en"><span class="ui">“Manual entry”</span>: a balance you added yourself, for statements without a balance and for savings accounts.</li>
+        <li lang="fr"><span class="ui">« Saisie manuelle »</span> : un solde ajouté par vous, pour les relevés sans solde et pour les livrets.</li>
+        <li lang="en"><span class="ui">“Migration”</span>: brought over from an earlier version of Paraige.</li>
+        <li lang="fr"><span class="ui">« Migration »</span> : repris d'une version précédente de Paraige.</li>
+      </ul>
+      <p lang="en">One balance per account and per day: a new balance on a day that already has one replaces it.</p>
+      <p lang="fr">Un solde par compte et par jour : un nouveau solde un jour qui en a déjà un le remplace.</p>
+
+      <h2 id="add"><span lang="en">Add a balance by hand</span><span lang="fr">Ajouter un solde à la main</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">Open the account's page</span><span lang="fr">Ouvrir la page du compte</span></h3>
+          <p lang="en">Administration › Accounts, then click the account.</p>
+          <p lang="fr">Administration › Comptes, puis cliquez sur le compte.</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Add a balance”</span><span lang="fr">« Ajouter un solde »</span></h3>
+          <p lang="en">The date (today by default) and the amount, in the account's currency, negative for an overdraft: <code>-120.50</code>. If a balance already exists that day, Paraige says so: <span class="ui">“A balance already exists on 2026-12-05: it will be replaced.”</span></p>
+          <p lang="fr">La date (aujourd'hui par défaut) et le montant, dans la devise du compte, négatif pour un découvert : <code>-120,50</code>. Si un solde existe déjà ce jour-là, Paraige le signale : <span class="ui">« Un solde existe déjà au 05/12/2026 : il sera remplacé. »</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">“Save”</span><span lang="fr">« Enregistrer »</span></h3>
+          <p lang="en">The balance appears in the history and the chart, and your wealth is updated.</p>
+          <p lang="fr">Le solde apparaît dans l'historique et le graphique, et le patrimoine est mis à jour.</p>
+        </li>
+      </ol>
+      <p lang="en">For a savings account with few transactions, one balance a month is plenty: the one on your statement, or the one shown by your bank's app.</p>
+      <p lang="fr">Pour un livret qui a peu de mouvements, un solde par mois suffit largement : celui du relevé, ou celui qu'affiche l'application de votre banque.</p>
+
+      <h2 id="gap"><span lang="en">When the balance and the transactions disagree</span><span lang="fr">Quand le solde et les mouvements ne collent pas</span></h2>
+      <p lang="en">When a statement or a sync brings a balance, Paraige checks it: the previous balance plus the transactions since then should give the new one. If not, it shows the gap, for example during an import:</p>
+      <p lang="fr">Quand un relevé ou une synchronisation apporte un solde, Paraige le vérifie : le solde précédent plus les mouvements depuis devrait donner le nouveau. Sinon, il montre l'écart, par exemple pendant un import :</p>
+      <p lang="en"><span class="ui">“Gap of -€5.69 between the file's balance and the transactions since the balance of 2026-11-20: the file's balance will be kept, some transactions may be missing.”</span></p>
+      <p lang="fr"><span class="ui">« Écart de -5,69 € entre le solde du fichier et les mouvements depuis le solde du 20/11/2026 : le solde du fichier sera retenu, des mouvements manquent peut-être. »</span></p>
+      <figure>
+        <div class="window"><img data-shot="docs/balances-gap" src="../assets/img/docs/balances-gap-en.webp" width="1178" height="300" loading="lazy" alt="Top of an import preview: bank, format and account, then the summary, with the gap between the file's balance and the transactions in orange"></div>
+        <figcaption><span lang="en">The gap, under the summary of an import preview.</span><span lang="fr">L'écart, sous le résumé de l'aperçu d'un import.</span></figcaption>
+      </figure>
+      <p lang="en">This check is for information only and never blocks anything: the bank's balance is kept. A gap usually means that some transactions were not imported (a statement that starts too late, a period skipped), sometimes that a balance was entered on the wrong day. It changes nothing in your wealth, but your cash flow may lack those transactions: import the missing period.</p>
+      <p lang="fr">Ce contrôle est informatif et ne bloque jamais rien : le solde de la banque est retenu. Un écart veut le plus souvent dire que des mouvements n'ont pas été importés (un relevé qui commence trop tard, une période sautée), parfois qu'un solde a été saisi au mauvais jour. Il ne change rien au patrimoine, mais vos flux manquent peut-être de ces mouvements : importez la période qui manque.</p>
+
+      <h2 id="history"><span lang="en">The balance history</span><span lang="fr">L'historique des soldes</span></h2>
+      <p lang="en">On the account's page, <span class="ui">“Balance history”</span> lists every balance with its date, amount, source and, for an import, the file it came from (<span class="ui">“Import batch”</span>). The <span class="ui">“Balances”</span> chart next to it draws them.</p>
+      <p lang="fr">Sur la page du compte, <span class="ui">« Historique des soldes »</span> liste chaque solde avec sa date, son montant, sa source et, pour un import, le fichier d'où il vient (<span class="ui">« Lot d'import »</span>). Le graphique <span class="ui">« Soldes »</span> à côté les dessine.</p>
+      <ul>
+        <li lang="en">Click, <kbd>⌘</kbd>-click or <kbd>⇧</kbd>-click to select balances, then <span class="ui">“Delete the selection (3)”</span>.</li>
+        <li lang="fr">Clic, <kbd>⌘</kbd>-clic ou <kbd>⇧</kbd>-clic pour sélectionner des soldes, puis <span class="ui">« Supprimer la sélection (3) »</span>.</li>
+        <li lang="en"><span class="ui">“Select consecutive duplicates”</span> selects the balances equal to the one before. They often come from older BoursoBank imports, which wrote the same balance again day after day. Deleting them changes no value, since the previous balance, the same, still applies; check all the same before deleting.</li>
+        <li lang="fr"><span class="ui">« Sélectionner les doublons consécutifs »</span> sélectionne les soldes égaux au précédent. Ils viennent souvent d'anciens imports BoursoBank, qui réécrivaient le même solde jour après jour. Les supprimer ne change aucune valeur, puisque le solde précédent, identique, reste valable ; vérifiez tout de même avant de supprimer.</li>
+        <li lang="en">Undoing an import also deletes the balances it brought. <a href="import.html">Import statements</a></li>
+        <li lang="fr">Annuler un import supprime aussi les soldes qu'il a apportés. <a href="import.html">Importer des relevés</a></li>
+      </ul>
+
+      <h2 id="alert"><span lang="en">“Account balance not updated”</span><span lang="fr">« Solde de compte pas mis à jour »</span></h2>
+      <p lang="en">If the last balance of an open checking account, savings account or card is too old, an <a href="alerts.html">alert</a> says so: <span class="ui">“Livret A - BoursoBank: last balance on 2026-09-15”</span>. “Too old” means 45 days by default, a delay set in Settings (<span class="ui">“Balance old after”</span>). On the Accounts page, a balance older than 45 days shows its date in orange.</p>
+      <p lang="fr">Si le dernier solde d'un compte courant, d'un livret ou d'une carte ouverts est trop ancien, une <a href="alerts.html">alerte</a> le signale : <span class="ui">« Livret A - BoursoBank : dernier solde le 15/09/2026 »</span>. « Trop ancien », c'est 45 jours par défaut, un délai réglable dans les Paramètres (<span class="ui">« Solde ancien après »</span>). Sur la page Comptes, un solde de plus de 45 jours affiche sa date en orange.</p>
+      <p lang="en">Brokerage accounts holding assets never get this alert: their value comes from prices.</p>
+      <p lang="fr">Les comptes titres qui détiennent des actifs n'ont jamais cette alerte : leur valeur vient des cours.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 6 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 6 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

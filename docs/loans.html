@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Loans — Paraige documentation" data-title-fr="Emprunts — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loans — Paraige documentation</title>
+  <meta name="description" content="Describe a loan, its schedule, match the payments and follow the outstanding capital.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="loans">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Loans</span><span lang="fr">Emprunts</span></h1>
+      <p class="lede"><span lang="en">Describe a loan, its schedule, match the payments and follow the outstanding capital.</span><span lang="fr">Décrire un prêt, son tableau d'amortissement, rattacher les paiements et suivre le capital restant dû.</span></p>
+      <p lang="en">A loan is described by a few figures: amount, rate, length, date of the first installment. Paraige rebuilds its <strong>amortization schedule</strong> from them, and knows at any date the principal still owed: a <strong>debt</strong>, subtracted from your gross wealth to give your net worth.</p>
+      <p lang="fr">Un emprunt se décrit en quelques chiffres : montant, taux, durée, date de la première échéance. Paraige en refait le <strong>tableau d'amortissement</strong>, et connaît à toute date le capital restant dû : une <strong>dette</strong>, retranchée du patrimoine brut pour donner le patrimoine net.</p>
+
+      <h2 id="create"><span lang="en">Create a loan</span><span lang="fr">Créer un emprunt</span></h2>
+      <p lang="en">Administration › Loans › <span class="ui">“New loan”</span>:</p>
+      <p lang="fr">Administration › Emprunts › <span class="ui">« Nouvel emprunt »</span> :</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="en">Field</span><span lang="fr">Champ</span></th>
+              <th><span lang="en">What to enter</span><span lang="fr">Ce qu'on y met</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ui"><span lang="en">Name</span><span lang="fr">Nom</span></span></td>
+              <td><span lang="en">“Mortgage”, “Car loan”…</span><span lang="fr">« Prêt immobilier », « Prêt auto »…</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Borrowers</span><span lang="fr">Emprunteurs</span></span></td>
+              <td><span lang="en">Who owes it, and in what share. <a href="owners.html#shares">Give the shares</a></span><span lang="fr">Qui le doit, et pour quelle part. <a href="owners.html#shares">Donner les quotes-parts</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Lender</span><span lang="fr">Prêteur</span></span></td>
+              <td><span lang="en">The bank that lent, for your reference. Optional.</span><span lang="fr">La banque qui a prêté, pour mémoire. Facultatif.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Linked account</span><span lang="fr">Compte lié</span></span></td>
+              <td><span lang="en">The account the installments are debited from: needed to find them among the transactions.</span><span lang="fr">Le compte où les mensualités sont prélevées : nécessaire pour les retrouver parmi les mouvements.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Principal</span><span lang="fr">Capital</span></span>, <span class="ui"><span lang="en">Currency</span><span lang="fr">Devise</span></span></td>
+              <td><span lang="en">The amount borrowed.</span><span lang="fr">Le montant emprunté.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Yearly rate (%)</span><span lang="fr">Taux annuel (%)</span></span></td>
+              <td><span lang="en">The nominal rate of the loan, between 0 and 30 %: <code>1.6</code>.</span><span lang="fr">Le taux nominal du prêt, entre 0 et 30 % : <code>1,6</code>.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Term (months)</span><span lang="fr">Durée (mois)</span></span></td>
+              <td><span lang="en">Between 1 and 600: 240 months = 20 years.</span><span lang="fr">Entre 1 et 600 : 240 mois = 20 ans.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Start</span><span lang="fr">Début</span></span></td>
+              <td><span lang="en">The date of the first installment (the first debit), not the date the offer was signed.</span><span lang="fr">La date de la première échéance (le premier prélèvement), pas celle de la signature de l'offre.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Fixed-rate loans with constant installments</span><span lang="fr">Prêts à taux fixe et mensualités constantes</span></p>
+        <p lang="en">Paraige builds a schedule with one installment a month, all equal, at a fixed rate. Variable rates, deferred starts, modulated installments and early repayments are not handled: the principal shown would drift from your bank's schedule. Borrower insurance is not part of the installment either.</p>
+        <p lang="fr">Paraige construit un tableau à une échéance par mois, toutes égales, à taux fixe. Les taux variables, les différés, les mensualités modulables et les remboursements anticipés ne sont pas gérés : le capital affiché s'écarterait du tableau de votre banque. L'assurance emprunteur ne fait pas non plus partie de la mensualité.</p>
+      </aside>
+
+      <h2 id="schedule"><span lang="en">Schedule and principal still owed</span><span lang="fr">Tableau d'amortissement et capital restant dû</span></h2>
+      <p lang="en">The loans page (Pages › Loans, then a loan) shows everything Paraige works out:</p>
+      <p lang="fr">La page d'un emprunt (Pages › Emprunts, puis l'emprunt) montre tout ce que Paraige en déduit :</p>
+      <figure>
+        <div class="window">
+          <img data-shot="loan" src="../assets/img/loan-en.webp" width="1440" height="901" loading="lazy"
+               alt="Page of a mortgage: characteristics, progress, principal still owed chart and payments">
+        </div>
+        <figcaption><span lang="en">A mortgage taken out by two: 66 installments out of 240, the principal still owed, the payments recorded.</span><span lang="fr">Un prêt immobilier à deux : 66 échéances sur 240, le capital restant dû, les paiements enregistrés.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><span class="ui">“Loan”</span>: its characteristics, the <span class="ui">“Installment”</span> and the <span class="ui">“End”</span>, the date of the last installment.</li>
+        <li lang="fr"><span class="ui">« Emprunt »</span> : ses caractéristiques, la <span class="ui">« Mensualité »</span> et la <span class="ui">« Fin »</span>, date de la dernière échéance.</li>
+        <li lang="en"><span class="ui">“Progress”</span>: the installments due so far out of the total, <span class="ui">“Repaid so far”</span>, <span class="ui">“Remaining”</span>, <span class="ui">“Total interest”</span> and <span class="ui">“Total cost”</span> (principal + interest).</li>
+        <li lang="fr"><span class="ui">« Progression »</span> : les échéances passées sur le total, <span class="ui">« Déjà remboursé »</span>, <span class="ui">« Capital restant »</span>, <span class="ui">« Intérêts totaux »</span> et <span class="ui">« Coût total »</span> (capital + intérêts).</li>
+        <li lang="en"><span class="ui">“Principal still owed”</span>: its curve until the end.</li>
+        <li lang="fr"><span class="ui">« Capital restant dû »</span> : sa courbe jusqu'à la fin.</li>
+        <li lang="en"><span class="ui">“Amortization schedule”</span>: each installment with its principal and interest parts, the principal left after it, and whether a payment was recorded that month (<span class="ui">“Paid”</span>).</li>
+        <li lang="fr"><span class="ui">« Tableau d'amortissement »</span> : chaque échéance avec sa part de capital et d'intérêts, le capital restant après elle, et si un paiement a été enregistré ce mois-là (<span class="ui">« Payé »</span>).</li>
+      </ul>
+      <p lang="en">The principal still owed follows the schedule: it goes down at each installment date, whether or not the payment was recorded in Paraige. With an owner filter, each borrower carries their share.</p>
+      <p lang="fr">Le capital restant dû suit le tableau : il baisse à chaque date d'échéance, que le paiement ait été enregistré dans Paraige ou non. Avec un filtre par détenteur, chaque emprunteur porte sa quote-part.</p>
+
+      <h2 id="payments"><span lang="en">Recorded payments</span><span lang="fr">Les paiements enregistrés</span></h2>
+      <p lang="en">Recording the payments lets you check that every installment was really debited. Linked to their debit, they also let the <a href="recap.html">Recap</a> count the principal you repay as savings. It is done in Administration › Loans, on the loan's page:</p>
+      <p lang="fr">Enregistrer les paiements permet de vérifier que chaque échéance a bien été prélevée. Rattachés à leur prélèvement, ils permettent aussi au <a href="recap.html">Récap</a> de compter le capital remboursé comme de l'épargne. Cela se fait dans Administration › Emprunts, sur la page de l'emprunt :</p>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/loan-payments" src="../assets/img/docs/loan-payments-en.webp" width="1440" height="901" loading="lazy"
+               alt="Management page of a loan: recorded payments, expected to date, difference, installments without payment, list of payments with their linked transactions">
+        </div>
+        <figcaption><span lang="en">66 payments recorded, each linked to its debit; one installment is missing, the first one.</span><span lang="fr">66 paiements enregistrés, chacun rattaché à son prélèvement ; une échéance manque, la première.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><span class="ui">“From the transactions…”</span> proposes the debits of the linked account whose amount matches the installment (±2 %), not recorded yet. Tick them, then <span class="ui">“Record 12 payment(s)”</span>. This is the quickest way.</li>
+        <li lang="fr"><span class="ui">« Depuis les mouvements… »</span> propose les prélèvements du compte lié dont le montant correspond à la mensualité (±2 %), pas encore enregistrés. Cochez-les, puis <span class="ui">« Enregistrer 12 paiement(s) »</span>. C'est le plus rapide.</li>
+        <li lang="en"><span class="ui">“Add a payment”</span>: a date, an amount, a note, and optionally the <span class="ui">“Linked transaction”</span>, which fills in the date and amount.</li>
+        <li lang="fr"><span class="ui">« Ajouter un paiement »</span> : une date, un montant, une note, et au besoin le <span class="ui">« Mouvement lié »</span>, qui remplit la date et le montant.</li>
+        <li lang="en"><span class="ui">“Record the missing installments”</span>: for the months without a payment (<span class="ui">“Installments without payment: 1 (June 2021)”</span>), records the theoretical installment, for example for the months before your first imported statement.</li>
+        <li lang="fr"><span class="ui">« Enregistrer les échéances manquantes »</span> : pour les mois sans paiement (<span class="ui">« Échéances sans paiement : 1 (juin 2021) »</span>), enregistre l'échéance théorique, par exemple pour les mois d'avant votre premier relevé importé.</li>
+        <li lang="en"><span class="ui">“Link to the debits”</span>, when payments match a debit of the linked account without being linked to it: links each one to the debit of the same amount (within 2 %), 20 days apart at most.</li>
+        <li lang="fr"><span class="ui">« Rattacher aux débits »</span>, quand des paiements correspondent à un débit du compte lié sans lui être rattachés : rattache chacun au débit de même montant (à 2 % près), à 20 jours au plus.</li>
+      </ul>
+      <p lang="en">Above the list: <span class="ui">“Recorded”</span>, <span class="ui">“Expected to date”</span> (the installments due so far) and the <span class="ui">“Difference”</span>, <span class="ui">“ahead”</span>, <span class="ui">“behind”</span> or <span class="ui">“up to date”</span>. Being behind often only means that a debit has not been imported yet. Select one payment to edit it, several to delete them.</p>
+      <p lang="fr">Au-dessus de la liste : <span class="ui">« Enregistré »</span>, <span class="ui">« Attendu à date »</span> (les échéances passées) et l'<span class="ui">« Écart »</span>, <span class="ui">« en avance »</span>, <span class="ui">« en retard »</span> ou <span class="ui">« à jour »</span>. Un retard veut souvent seulement dire qu'un prélèvement n'est pas encore importé. Sélectionnez un paiement pour le modifier, plusieurs pour les supprimer.</p>
+
+      <h2 id="overview"><span lang="en">The Loans page</span><span lang="fr">La page Emprunts</span></h2>
+      <p lang="en">Pages › Loans sums up the loans under way: <span class="ui">“Principal still owed”</span>, <span class="ui">“Installments / month”</span> and <span class="ui">“Last loan ends”</span>, then one row per loan with its progress. With the owner filter, each borrower's share. <span class="ui">“Manage the loans ›”</span> leads to Administration › Loans, where they are created, edited and deleted. Deleting a loan also deletes its recorded payments.</p>
+      <p lang="fr">Pages › Emprunts résume les emprunts en cours : <span class="ui">« Capital restant dû »</span>, <span class="ui">« Mensualités / mois »</span> et <span class="ui">« Fin du dernier prêt »</span>, puis une ligne par emprunt avec sa progression. Avec le filtre par détenteur, la part de chaque emprunteur. <span class="ui">« Gérer les emprunts › »</span> mène à Administration › Emprunts, où ils se créent, se modifient et se suppriment. Supprimer un emprunt supprime aussi ses paiements enregistrés.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Backups and data — Paraige documentation" data-title-fr="Sauvegardes et données — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backups and data — Paraige documentation</title>
+  <meta name="description" content="Where your data is, daily backups, restoring, moving to another computer.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="backups">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></p>
+      <h1><span lang="en">Backups and data</span><span lang="fr">Sauvegardes et données</span></h1>
+      <p class="lede"><span lang="en">Where your data is, daily backups, restoring, moving to another computer.</span><span lang="fr">Où sont vos données, les sauvegardes quotidiennes, restaurer, changer d'ordinateur.</span></p>
+      <p lang="en">Paraige has no server: your data is only on your computer. That makes backups your business. Paraige makes one every day; this page explains where they are, how to put one back, and how to take everything to another computer. Read it before you need it.</p>
+      <p lang="fr">Paraige n'a pas de serveur : vos données ne sont que sur votre ordinateur. Les sauvegardes sont donc votre affaire. Paraige en fait une chaque jour ; cette page explique où elles sont, comment en remettre une, et comment tout emmener sur un autre ordinateur. Lisez-la avant d'en avoir besoin.</p>
+
+      <h2 id="folder"><span lang="en">The data folder</span><span lang="fr">Le dossier de données</span></h2>
+      <p lang="en">Everything is in a <code>Paraige</code> folder of your user account (<code>~/Library/Application Support/Paraige</code> on macOS, <code>%APPDATA%\Paraige</code> on Windows, <code>~/.local/share/Paraige</code> on Linux). <a href="install.html#data">Where Paraige keeps your data</a></p>
+      <p lang="fr">Tout est dans un dossier <code>Paraige</code> de votre compte utilisateur (<code>~/Library/Application Support/Paraige</code> sur macOS, <code>%APPDATA%\Paraige</code> sur Windows, <code>~/.local/share/Paraige</code> sous Linux). <a href="install.html#data">Où Paraige range vos données</a></p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">File</span><span lang="fr">Fichier</span></th><th><span lang="en">What it holds</span><span lang="fr">Ce qu'il contient</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>paraige.db</code></td><td><span lang="en">All your data: owners, accounts, transactions, assets, loans, categories, settings.</span><span lang="fr">Toutes vos données : détenteurs, comptes, mouvements, actifs, emprunts, catégories, réglages.</span></td></tr>
+            <tr><td><code>paraige.key</code></td><td><span lang="en">Only if the database is encrypted: how to open it. <a href="security.html#encryption">Encryption</a></span><span lang="fr">Seulement si la base est chiffrée : comment l'ouvrir. <a href="security.html#encryption">Chiffrement</a></span></td></tr>
+            <tr><td><code>local.json</code></td><td><span lang="en">What belongs to this computer: price API keys, price programs, the Enable Banking application.</span><span lang="fr">Ce qui appartient à cet ordinateur : clés d'API des cours, programmes de cours, application Enable Banking.</span></td></tr>
+            <tr><td><code>backups/</code></td><td><span lang="en">The backups.</span><span lang="fr">Les sauvegardes.</span></td></tr>
+            <tr><td><code>scripts/</code>, <code>logs/</code></td><td><span lang="en">Your price scripts, if any; the logs.</span><span lang="fr">Vos scripts de cours, s'il y en a ; les journaux.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">Settings › <span class="ui">“Data”</span> gives the path of the database, with a button to show it in the Finder (the Explorer on Windows); Settings › <span class="ui">“About”</span> opens the data folder and the logs.</p>
+      <p lang="fr">Paramètres › <span class="ui">« Données »</span> donne le chemin de la base, avec un bouton pour l'afficher dans le Finder (l'Explorateur sur Windows) ; Paramètres › <span class="ui">« À propos »</span> ouvre le dossier des données et les journaux.</p>
+
+      <h2 id="automatic"><span lang="en">The daily backup</span><span lang="fr">La sauvegarde quotidienne</span></h2>
+      <p lang="en">Each day Paraige is used, it puts a full copy of the database in <code>backups/</code>, named after the day: <code>paraige-2026-12-05.db</code>. It keeps the 14 most recent (or 7, 30, 60: <span class="ui">“Automatic backups kept”</span>) and deletes the older ones. The other copies are never deleted: those made before an update that changes the database, before a restore, and by hand.</p>
+      <p lang="fr">Chaque jour où Paraige est utilisé, il range une copie complète de la base dans <code>backups/</code>, au nom du jour : <code>paraige-2026-12-05.db</code>. Il garde les 14 plus récentes (ou 7, 30, 60 : <span class="ui">« Sauvegardes automatiques gardées »</span>) et supprime les plus anciennes. Les autres copies ne sont jamais supprimées : celles faites avant une mise à jour qui modifie la base, avant une restauration, et à la main.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/backups-settings" src="../assets/img/docs/backups-settings-en.webp" width="1440" height="901" loading="lazy" alt="Settings, Data tab: the Backups card with the daily backup ticked, 14 backups kept, the last one today, the buttons Back up now, Restore a backup and Backups folder, then the Encryption and Secret keys cards"></div>
+        <figcaption><span lang="en">Settings › Data: the backups first.</span><span lang="fr">Paramètres › Données : les sauvegardes d'abord.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><span class="ui">“Back up now…”</span> saves a copy where you choose (your Documents folder by default), before a big change for example.</li>
+        <li lang="fr"><span class="ui">« Sauvegarder maintenant… »</span> enregistre une copie où vous voulez (votre dossier Documents par défaut), avant un gros changement par exemple.</li>
+        <li lang="en"><span class="ui">“Backups folder”</span> opens <code>backups/</code>; the card lists the five most recent copies.</li>
+        <li lang="fr"><span class="ui">« Dossier des sauvegardes »</span> ouvre <code>backups/</code> ; la carte liste les cinq copies les plus récentes.</li>
+      </ul>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Copy the backups elsewhere</span><span lang="fr">Copiez les sauvegardes ailleurs</span></p>
+        <p lang="en">The backups sit on the same disk as the database: if the disk fails or the computer is stolen, both are gone. Let Time Machine, File History or your usual backup tool include the data folder, or copy <code>backups/</code> to an external drive from time to time. An encrypted database has encrypted backups, which can travel safely. <a href="security.html#encryption">Encryption</a></p>
+        <p lang="fr">Les sauvegardes sont sur le même disque que la base : si le disque lâche ou si l'ordinateur est volé, les deux disparaissent. Laissez Time Machine, l'Historique des fichiers ou votre outil de sauvegarde habituel inclure le dossier de données, ou copiez de temps en temps <code>backups/</code> sur un disque externe. Une base chiffrée a des sauvegardes chiffrées, qui peuvent voyager sans risque. <a href="security.html#encryption">Chiffrement</a></p>
+      </aside>
+
+      <h2 id="restore"><span lang="en">Restore a backup</span><span lang="fr">Restaurer une sauvegarde</span></h2>
+      <ol class="steps">
+        <li><h3><span lang="en">Choose the backup</span><span lang="fr">Choisir la sauvegarde</span></h3><p lang="en">Settings › Data › <span class="ui">“Restore a backup…”</span>, then pick a file: one of <code>backups/</code>, or a copy kept elsewhere. Paraige checks that it is a sound Paraige database it can open.</p><p lang="fr">Paramètres › Données › <span class="ui">« Restaurer une sauvegarde… »</span>, puis choisissez un fichier : un de <code>backups/</code>, ou une copie gardée ailleurs. Paraige vérifie que c'est une base Paraige saine qu'il sait ouvrir.</p></li>
+        <li><h3><span lang="en">Confirm</span><span lang="fr">Confirmer</span></h3><p lang="en"><span class="ui">“Restore and restart”</span>. The current database is first copied into <code>backups/</code> (<code>before-restore-…</code>): a restore can itself be undone.</p><p lang="fr"><span class="ui">« Restaurer et redémarrer »</span>. La base actuelle est d'abord copiée dans <code>backups/</code> (<code>before-restore-…</code>) : une restauration peut elle-même s'annuler.</p></li>
+        <li><h3><span lang="en">Paraige restarts</span><span lang="fr">Paraige redémarre</span></h3><p lang="en">It opens on the restored data. Whatever was entered after the date of the backup is gone: import the statements of those days again.</p><p lang="fr">Il s'ouvre sur les données restaurées. Ce qui a été saisi après la date de la sauvegarde n'y est plus : importez à nouveau les relevés de ces jours-là.</p></li>
+      </ol>
+      <p lang="en">A backup made by a newer version of Paraige cannot be opened by an older one: update Paraige first. If the database is encrypted, a plain backup is encrypted as it is restored.</p>
+      <p lang="fr">Une sauvegarde faite par une version plus récente de Paraige ne s'ouvre pas avec une plus ancienne : mettez d'abord Paraige à jour. Si la base est chiffrée, une sauvegarde en clair est chiffrée en étant restaurée.</p>
+
+      <h2 id="move"><span lang="en">Move to another computer</span><span lang="fr">Changer d'ordinateur</span></h2>
+      <ol class="steps">
+        <li><h3><span lang="en">Install Paraige on the new computer</span><span lang="fr">Installer Paraige sur le nouvel ordinateur</span></h3><p lang="en">The same version or a newer one. Quit it if it is open. <a href="install.html">Install Paraige</a></p><p lang="fr">La même version ou une plus récente. Quittez-le s'il est ouvert. <a href="install.html">Installer Paraige</a></p></li>
+        <li><h3><span lang="en">Copy the whole data folder</span><span lang="fr">Copier tout le dossier de données</span></h3><p lang="en">Quit Paraige on the old computer, then copy its <code>Paraige</code> folder to the same place on the new one, replacing the folder there. The whole folder: an encrypted database does not open without its <code>paraige.key</code>.</p><p lang="fr">Quittez Paraige sur l'ancien ordinateur, puis copiez son dossier <code>Paraige</code> au même endroit sur le nouveau, en remplaçant celui qui s'y trouve. Le dossier entier : une base chiffrée ne s'ouvre pas sans son <code>paraige.key</code>.</p></li>
+        <li><h3><span lang="en">Open Paraige</span><span lang="fr">Ouvrir Paraige</span></h3><p lang="en">An encrypted database asks for your password, or, if its key was in the keyring of the old computer, for the recovery key, once. <a href="security.html#recovery">The recovery key</a></p><p lang="fr">Une base chiffrée demande votre mot de passe ou, si sa clé était dans le trousseau de l'ancien ordinateur, la clé de secours, une fois. <a href="security.html#recovery">La clé de secours</a></p></li>
+        <li><h3><span lang="en">Enter the secret keys again</span><span lang="fr">Saisir à nouveau les clés secrètes</span></h3><p lang="en">The price API keys and the Enable Banking key were sealed with the old computer's keyring: Settings › Data says they cannot be read. Enter them again in Settings › <span class="ui">“Asset prices”</span> and <span class="ui">“Bank sync”</span>. <a href="security.html#secrets">Secret keys</a></p><p lang="fr">Les clés d'API des cours et la clé Enable Banking étaient scellées avec le trousseau de l'ancien ordinateur : Paramètres › Données indique qu'elles ne peuvent pas être lues. Saisissez-les à nouveau dans Paramètres › <span class="ui">« Cours des actifs »</span> et <span class="ui">« Synchronisation bancaire »</span>. <a href="security.html#secrets">Clés secrètes</a></p></li>
+      </ol>
+      <p lang="en">Price programs listed in <code>local.json</code> must exist on the new computer too. <a href="prices.html#programs">Price programs</a></p>
+      <p lang="fr">Les programmes de cours listés dans <code>local.json</code> doivent aussi exister sur le nouvel ordinateur. <a href="prices.html#programs">Programmes de cours</a></p>
+
+      <h2 id="sync"><span lang="en">Two computers?</span><span lang="fr">Deux ordinateurs ?</span></h2>
+      <p lang="en">Paraige does not synchronize between computers. Do not put the data folder in a synchronized folder (iCloud Drive, Dropbox, OneDrive…) to use it from two computers: the service copies the database while Paraige writes to it, and the changes of one computer overwrite those of the other, or leave a damaged file. Keep one main computer, and move the folder as above when you change.</p>
+      <p lang="fr">Paraige ne synchronise pas entre ordinateurs. Ne mettez pas le dossier de données dans un dossier synchronisé (iCloud Drive, Dropbox, OneDrive…) pour l'utiliser depuis deux ordinateurs : le service copie la base pendant que Paraige l'écrit, et les changements d'un ordinateur écrasent ceux de l'autre, ou laissent un fichier abîmé. Gardez un ordinateur principal, et déplacez le dossier comme ci-dessus quand vous changez.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

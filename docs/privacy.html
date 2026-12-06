@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Privacy — Paraige documentation" data-title-fr="Confidentialité — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Paraige documentation</title>
+  <meta name="description" content="Everything that leaves your computer, service by service, and how to turn it off.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="privacy">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></p>
+      <h1><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></h1>
+      <p class="lede"><span lang="en">Everything that leaves your computer, service by service, and how to turn it off.</span><span lang="fr">Tout ce qui sort de votre ordinateur, service par service, et comment le couper.</span></p>
+
+      <h2 id="principle"><span lang="en">The principle</span><span lang="fr">Le principe</span></h2>
+      <ul>
+        <li lang="en">No account to create, no Paraige server: your data stays in a file on your computer. <a href="backups.html#folder">The data folder</a></li>
+        <li lang="fr">Pas de compte à créer, pas de serveur Paraige : vos données restent dans un fichier de votre ordinateur. <a href="backups.html#folder">Le dossier de données</a></li>
+        <li lang="en">No statistics, no tracking, no crash reports: Paraige does not report what you do with it.</li>
+        <li lang="fr">Pas de statistiques, pas de suivi, pas de rapports de plantage : Paraige ne rapporte pas ce que vous en faites.</li>
+        <li lang="en">Paraige only contacts a service to fetch something for you: a price, an exchange rate, your bank's transactions, the number of the latest version. Each request carries what that service needs, and a generic name, <code>Paraige/</code> followed by the version number: nothing about you.</li>
+        <li lang="fr">Paraige ne contacte un service que pour aller chercher quelque chose pour vous : un cours, un taux de change, les mouvements de votre banque, le numéro de la dernière version. Chaque requête porte ce dont ce service a besoin, et un nom générique, <code>Paraige/</code> suivi du numéro de version : rien sur vous.</li>
+      </ul>
+
+      <h2 id="services"><span lang="en">Service by service</span><span lang="fr">Service par service</span></h2>
+      <p lang="en">Like any website you visit, each service receives your IP address.</p>
+      <p lang="fr">Comme tout site que vous visitez, chaque service reçoit votre adresse IP.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Service</span><span lang="fr">Service</span></th><th><span lang="en">When</span><span lang="fr">Quand</span></th><th><span lang="en">What it receives</span><span lang="fr">Ce qu'il reçoit</span></th><th><span lang="en">To turn it off</span><span lang="fr">Pour le couper</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td>GitHub<br><code>api.github.com</code></td>
+              <td><span lang="en">At start-up, then once a day.</span><span lang="fr">Au démarrage, puis une fois par jour.</span></td>
+              <td><span lang="en">The request for the latest version number, and the version you use.</span><span lang="fr">La demande du numéro de la dernière version, et la version que vous utilisez.</span></td>
+              <td><span lang="en">Settings › About: untick <span class="ui">“Check every day whether a new version is available”</span>.</span><span lang="fr">Paramètres › À propos : décochez <span class="ui">« Vérifier chaque jour si une nouvelle version est disponible »</span>.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Price sources</span><span lang="fr">Sources de cours</span><br><code>justetf.com</code>, <code>eodhd.com</code>, <code>api.coingecko.com</code>, <code>api.gold-api.com</code>, <code>boursorama.com</code>, <code>gold.fr</code></td>
+              <td><span lang="en">At start-up and regularly, if automatic updates are on; when you click <span class="ui">“Update prices”</span>. Only the sources of your assets.</span><span lang="fr">Au démarrage et régulièrement, si la mise à jour automatique est active ; quand vous cliquez sur <span class="ui">« Mettre à jour les cours »</span>. Seulement les sources de vos actifs.</span></td>
+              <td><span lang="en">The asset's identifier (an ISIN, a symbol) and the dates asked for; your API key for EODHD and CoinGecko.</span><span lang="fr">L'identifiant de l'actif (un ISIN, un symbole) et les dates demandées ; votre clé d'API pour EODHD et CoinGecko.</span></td>
+              <td><span lang="en">Settings › Asset prices: untick the automatic update; or give the asset the <span class="ui">“Manual”</span> source. <a href="prices.html#updates">Automatic updates</a></span><span lang="fr">Paramètres › Cours des actifs : décochez la mise à jour automatique ; ou donnez à l'actif la source <span class="ui">« Manuel »</span>. <a href="prices.html#updates">Mise à jour automatique</a></span></td>
+            </tr>
+            <tr>
+              <td>Frankfurter<br><code>api.frankfurter.dev</code></td>
+              <td><span lang="en">With the price updates, if you have accounts or assets in another currency than your reference currency.</span><span lang="fr">Avec la mise à jour des cours, si vous avez des comptes ou des actifs dans une autre devise que votre devise de référence.</span></td>
+              <td><span lang="en">The currency codes and the dates asked for.</span><span lang="fr">Les codes des devises et les dates demandées.</span></td>
+              <td><span lang="en">As for the prices. Amounts without a rate then count for zero. <a href="currencies.html#rates">Exchange rates</a></span><span lang="fr">Comme pour les cours. Les montants sans taux comptent alors pour zéro. <a href="currencies.html#rates">Taux de change</a></span></td>
+            </tr>
+            <tr>
+              <td>Enable Banking<br><code>api.enablebanking.com</code></td>
+              <td><span lang="en">Only if you turn on bank sync: when you link a bank, and when you synchronise.</span><span lang="fr">Seulement si vous activez la synchronisation bancaire : quand vous reliez une banque, et quand vous synchronisez.</span></td>
+              <td><span lang="en">The requests of your own Enable Banking application. Your accounts, balances and transactions go through Enable Banking, a licensed provider, between your bank and Paraige. You log in on your bank's site, in your browser.</span><span lang="fr">Les requêtes de votre propre application Enable Banking. Vos comptes, soldes et mouvements passent par Enable Banking, prestataire agréé, entre votre banque et Paraige. Vous vous connectez sur le site de votre banque, dans votre navigateur.</span></td>
+              <td><span lang="en">Leave <span class="ui">“Enable bank sync”</span> unticked in Settings › Bank sync, or unlink the accounts and untick it. <a href="enable-banking.html#unlink">Unlink</a></span><span lang="fr">Laissez <span class="ui">« Activer la synchronisation bancaire »</span> décoché dans Paramètres › Synchronisation bancaire, ou déliez les comptes et décochez-la. <a href="enable-banking.html#unlink">Délier</a></span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Assistant</span><span lang="fr">Assistant</span></td>
+              <td><span lang="en">Only if you turn it on: when your assistant asks Paraige something.</span><span lang="fr">Seulement si vous l'activez : quand votre assistant interroge Paraige.</span></td>
+              <td><span lang="en">Paraige answers the assistant on your computer. With a local model, nothing leaves it; with an online service (Claude…), the answers are sent to that service by the assistant, under its terms.</span><span lang="fr">Paraige répond à l'assistant sur votre ordinateur. Avec un modèle local, rien n'en sort ; avec un service en ligne (Claude…), les réponses sont envoyées à ce service par l'assistant, selon ses conditions.</span></td>
+              <td><span lang="en">Settings › Assistant: untick <span class="ui">“Let an assistant query Paraige”</span>. <a href="assistant.html">Assistant (MCP)</a></span><span lang="fr">Paramètres › Assistant : décochez <span class="ui">« Permettre à un assistant de consulter Paraige »</span>. <a href="assistant.html">Assistant (MCP)</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">Your own Lua scripts and price programs contact the sites you have written them for. <a href="prices.html#scripts">Price scripts</a></p>
+      <p lang="fr">Vos propres scripts Lua et programmes de cours contactent les sites pour lesquels vous les avez écrits. <a href="prices.html#scripts">Scripts de cours</a></p>
+      <p lang="en">Links in the app (the download page, the Enable Banking Control Panel) open in your browser, like any link.</p>
+      <p lang="fr">Les liens de l'application (la page de téléchargement, le Control Panel d'Enable Banking) s'ouvrent dans votre navigateur, comme tout lien.</p>
+
+      <h2 id="offline"><span lang="en">Without any connection</span><span lang="fr">Sans aucune connexion</span></h2>
+      <p lang="en">Paraige works without the internet. With the update check and automatic prices turned off, bank sync not used and your assets in <span class="ui">“Manual”</span>, it makes no request at all: you enter prices and import statements yourself.</p>
+      <p lang="fr">Paraige fonctionne sans internet. Avec la vérification des mises à jour et les cours automatiques coupés, la synchronisation bancaire non utilisée et vos actifs en <span class="ui">« Manuel »</span>, il ne fait plus aucune requête : vous saisissez les cours et importez les relevés vous-même.</p>
+
+      <h2 id="site"><span lang="en">This website</span><span lang="fr">Ce site</span></h2>
+      <p lang="en">No cookie, no audience measurement, no form, and no request to another website while you read it. <a href="../legal.html">Legal notice and privacy</a></p>
+      <p lang="fr">Aucun cookie, aucune mesure d'audience, aucun formulaire, et aucune requête vers un autre site pendant que vous le lisez. <a href="../legal.html">Mentions légales et confidentialité</a></p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Independent</span><span lang="fr">Indépendant</span></p>
+        <p lang="en">Paraige is not affiliated with any of the services named on this page.</p>
+        <p lang="fr">Paraige n'est affilié à aucun des services cités sur cette page.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

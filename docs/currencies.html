@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Currencies — Paraige documentation" data-title-fr="Devises — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currencies — Paraige documentation</title>
+  <meta name="description" content="Accounts and assets in several currencies, the reference currency and ECB rates.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="currencies">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Currencies</span><span lang="fr">Devises</span></h1>
+      <p class="lede"><span lang="en">Accounts and assets in several currencies, the reference currency and ECB rates.</span><span lang="fr">Comptes et actifs dans plusieurs devises, la devise de référence et les taux de la BCE.</span></p>
+      <p lang="en">An account in dollars, a stock bought in pounds, a holiday paid in Swiss francs: each amount stays in its own currency, and Paraige converts it to your <strong>reference currency</strong> only to add it up with the others.</p>
+      <p lang="fr">Un compte en dollars, une action achetée en livres, des vacances payées en francs suisses : chaque montant reste dans sa devise, et Paraige ne le convertit dans votre <strong>devise de référence</strong> que pour l'additionner aux autres.</p>
+
+      <h2 id="reference"><span lang="en">The reference currency</span><span lang="fr">La devise de référence</span></h2>
+      <p lang="en">Settings › <span class="ui">“Reference currency”</span>, the euro by default. Totals, net worth, cash flow and the projection are shown in this currency. Changing it changes no recorded amount: everything is simply converted again.</p>
+      <p lang="fr">Paramètres › <span class="ui">« Devise de référence »</span>, l'euro par défaut. Les totaux, le patrimoine, les flux et la projection sont affichés dans cette devise. La changer ne modifie aucun montant enregistré : tout est simplement converti à nouveau.</p>
+
+      <h2 id="where"><span lang="en">Where a currency is chosen</span><span lang="fr">Où se choisit une devise</span></h2>
+      <ul>
+        <li lang="en"><strong>An account</strong>: its <span class="ui">“Currency”</span>, for its balances and transactions. Changing it later does not convert what is already recorded: the amounts are read in the new currency. <a href="accounts.html#create">Create an account</a></li>
+        <li lang="fr"><strong>Un compte</strong> : sa <span class="ui">« Devise »</span>, pour ses soldes et ses mouvements. La changer ensuite ne convertit pas ce qui est déjà enregistré : les montants sont lus dans la nouvelle devise. <a href="accounts.html#create">Créer un compte</a></li>
+        <li lang="en"><strong>A transaction</strong>: the currency given by the statement, or the account's. A card payment abroad booked in euros stays in euros.</li>
+        <li lang="fr"><strong>Un mouvement</strong> : la devise donnée par le relevé, ou celle du compte. Un paiement par carte à l'étranger débité en euros reste en euros.</li>
+        <li lang="en"><strong>A purchase, a sale, a price</strong> of an asset: each has its currency. Paraige proposes the one of its last trade. <a href="assets.html#trades">Purchases and sales</a></li>
+        <li lang="fr"><strong>Un achat, une vente, un cours</strong> d'actif : chacun a sa devise. Paraige propose celle de sa dernière opération. <a href="assets.html#trades">Achats et ventes</a></li>
+        <li lang="en"><strong>A loan</strong>: the currency of its principal. <a href="loans.html">Loans</a></li>
+        <li lang="fr"><strong>Un emprunt</strong> : la devise de son capital. <a href="loans.html">Emprunts</a></li>
+      </ul>
+
+      <h2 id="rates"><span lang="en">Exchange rates</span><span lang="fr">Les taux de change</span></h2>
+      <p lang="en">Paraige uses the daily rates of the <strong>European Central Bank</strong>, fetched with the price updates (through the Frankfurter service, without a key) for the currencies you use. Each amount is converted at the rate of <strong>its own day</strong>:</p>
+      <p lang="fr">Paraige utilise les taux quotidiens de la <strong>Banque centrale européenne</strong>, récupérés avec la mise à jour des cours (par le service Frankfurter, sans clé) pour les devises que vous utilisez. Chaque montant est converti au taux de <strong>son propre jour</strong> :</p>
+      <ul>
+        <li lang="en">a transaction, at the rate of its booking date: your spending in March stays what it cost in March;</li>
+        <li lang="fr">un mouvement, au taux de sa date de comptabilisation : vos dépenses de mars restent ce qu'elles ont coûté en mars ;</li>
+        <li lang="en">a balance or a holding on a given day, at the rate of that day: an account in dollars gains or loses value with the dollar;</li>
+        <li lang="fr">un solde ou une position un jour donné, au taux de ce jour-là : un compte en dollars prend ou perd de la valeur avec le dollar ;</li>
+        <li lang="en">a purchase, at the rate of its day: the gain on a foreign stock includes the currency's move.</li>
+        <li lang="fr">un achat, au taux de son jour : la plus-value d'une action étrangère comprend l'évolution de la devise.</li>
+      </ul>
+      <p lang="en">The ECB publishes no rate on weekends and holidays: those days use the last rate before them.</p>
+      <p lang="fr">La BCE ne publie pas de taux les week-ends et jours fériés : ces jours-là utilisent le dernier taux connu avant.</p>
+
+      <h2 id="display"><span lang="en">How amounts are shown</span><span lang="fr">Comment les montants s'affichent</span></h2>
+      <p lang="en">An amount in another currency is shown in its currency, followed by its converted value: <span class="ui">“$7,249.87 · €6,826.48”</span> on the Accounts page. The details of a transaction give the rate used: <span class="ui">“Converted”</span>, <span class="ui">“-€46.20 (1 USD = 0.924, ECB rate of 2026-11-14)”</span>.</p>
+      <p lang="fr">Un montant dans une autre devise s'affiche dans sa devise, suivi de sa valeur convertie : <span class="ui">« 7 249,87 $ · 6 826,48 € »</span> sur la page Comptes. Le détail d'un mouvement donne le taux utilisé : <span class="ui">« Converti »</span>, <span class="ui">« -46,20 € (1 USD = 0,924, taux BCE du 14/11/2026) »</span>.</p>
+
+      <h2 id="missing"><span lang="en">“Missing exchange rate”</span><span lang="fr">« Taux de change manquant »</span></h2>
+      <p lang="en">Without a rate for a day, Paraige does not guess: the amounts in that currency count for zero in the totals, and an <a href="alerts.html">alert</a> says so: <span class="ui">“No exchange rate for USD since 2026-12-02: amounts in USD count for zero.”</span></p>
+      <p lang="fr">Sans taux pour un jour, Paraige ne devine pas : les montants dans cette devise comptent pour zéro dans les totaux, et une <a href="alerts.html">alerte</a> le signale : <span class="ui">« Aucun taux de change pour USD depuis le 02/12/2026 : les montants en USD comptent pour zéro. »</span></p>
+      <p lang="en">What to do: check that automatic price updates are on (Settings › Asset prices), or start one with <span class="ui">“Update prices”</span>: the rates come with them. Amounts dated before the first known rate of a currency stay without rate.</p>
+      <p lang="fr">Que faire : vérifiez que la mise à jour automatique des cours est activée (Paramètres › Cours des actifs), ou lancez-en une avec <span class="ui">« Mettre à jour les cours »</span> : les taux viennent avec elle. Les montants datés d'avant le premier taux connu d'une devise restent sans taux.</p>
+
+      <h2 id="limits"><span lang="en">Currencies offered</span><span lang="fr">Les devises proposées</span></h2>
+      <p lang="en">The forms offer the euro and the 29 currencies the ECB publishes a daily rate for: AUD, BRL, CAD, CHF, CNY, CZK, DKK, GBP, HKD, HUF, IDR, ILS, INR, ISK, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, RON, SEK, SGD, THB, TRY, USD, ZAR. A currency the ECB does not publish cannot be converted.</p>
+      <p lang="fr">Les formulaires proposent l'euro et les 29 devises dont la BCE publie un taux quotidien : AUD, BRL, CAD, CHF, CNY, CZK, DKK, GBP, HKD, HUF, IDR, ILS, INR, ISK, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, RON, SEK, SGD, THB, TRY, USD, ZAR. Une devise que la BCE ne publie pas ne peut pas être convertie.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

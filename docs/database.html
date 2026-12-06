@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="The database — Paraige documentation" data-title-fr="La base de données — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The database — Paraige documentation</title>
+  <meta name="description" content="How Paraige keeps your data in one SQLite file, why, and what this choice does not allow yet.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="database">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></p>
+      <h1><span lang="en">The database</span><span lang="fr">La base de données</span></h1>
+      <p class="lede"><span lang="en">How Paraige keeps your data in one SQLite file, why, and what this choice does not allow yet.</span><span lang="fr">Comment Paraige range vos données dans un fichier SQLite, pourquoi, et ce que ce choix ne permet pas encore.</span></p>
+      <p lang="en">Everything you enter or import is in one file, <code>paraige.db</code>, in the <a href="backups.html#folder">data folder</a>. It is an SQLite database, the most widely used database engine, built into Paraige: nothing to install, no server. This page is for the curious, and for those who want to read their data with their own tools; you do not need it to use Paraige.</p>
+      <p lang="fr">Tout ce que vous saisissez ou importez est dans un seul fichier, <code>paraige.db</code>, dans le <a href="backups.html#folder">dossier de données</a>. C'est une base SQLite, le moteur de base de données le plus répandu, intégré à Paraige : rien à installer, pas de serveur. Cette page s'adresse aux curieux, et à ceux qui veulent lire leurs données avec leurs propres outils ; vous n'en avez pas besoin pour utiliser Paraige.</p>
+
+      <h2 id="model"><span lang="en">What it holds</span><span lang="fr">Ce qu'elle contient</span></h2>
+      <figure>
+        <div class="diagram scroll">
+          <svg viewBox="0 0 780 514" aria-hidden="true">
+            <defs>
+              <marker id="many" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+                <path d="M0 5 L10 0 M0 5 L10 5 M0 5 L10 10"/>
+              </marker>
+            </defs>
+            <g class="rels">
+              <line x1="390" y1="124" x2="390" y2="78" marker-start="url(#many)" marker-end="url(#many)"/>
+              <line x1="390" y1="182" x2="390" y2="228" marker-start="url(#many)" marker-end="url(#many)"/>
+              <line x1="490" y1="170" x2="580" y2="228" marker-start="url(#many)" marker-end="url(#many)"/>
+              <line x1="200" y1="124" x2="310" y2="78" marker-end="url(#many)"/>
+              <line x1="120" y1="124" x2="120" y2="78" marker-end="url(#many)"/>
+              <line class="optional" x1="310" y1="228" x2="200" y2="182" marker-end="url(#many)"/>
+              <line class="optional" x1="220" y1="257" x2="290" y2="257" marker-end="url(#many)"/>
+              <line class="optional" x1="490" y1="257" x2="560" y2="257" marker-end="url(#many)"/>
+              <line x1="310" y1="286" x2="200" y2="332" marker-end="url(#many)"/>
+              <line x1="390" y1="286" x2="390" y2="332" marker-end="url(#many)"/>
+              <line x1="660" y1="286" x2="660" y2="332" marker-end="url(#many)"/>
+              <line class="optional" x1="490" y1="361" x2="560" y2="361"/>
+              <line class="optional" x1="120" y1="436" x2="120" y2="390" marker-end="url(#many)"/>
+              <line class="optional" x1="200" y1="436" x2="310" y2="390" marker-end="url(#many)"/>
+              <line class="optional" x1="390" y1="436" x2="390" y2="390" marker-end="url(#many)"/>
+              <line x1="470" y1="390" x2="580" y2="436" marker-start="url(#many)" marker-end="url(#many)"/>
+            </g>
+            <g class="labels">
+              <text x="400" y="105" class="label"><tspan lang="en">share</tspan><tspan lang="fr">quote-part</tspan></text>
+              <text x="400" y="209" class="label"><tspan lang="en">share</tspan><tspan lang="fr">quote-part</tspan></text>
+              <text x="548" y="197" class="label"><tspan lang="en">share</tspan><tspan lang="fr">quote-part</tspan></text>
+              <text x="255" y="209" class="label middle"><tspan lang="en">held in</tspan><tspan lang="fr">détenu dans</tspan></text>
+              <text x="525" y="249" class="label middle"><tspan lang="en">linked</tspan><tspan lang="fr">compte lié</tspan></text>
+              <text x="525" y="353" class="label middle"><tspan lang="en">pays</tspan><tspan lang="fr">paie</tspan></text>
+              <text x="540" y="410" class="label"><tspan lang="en">added or removed</tspan><tspan lang="fr">ajouté ou retiré</tspan></text>
+            </g>
+            <g class="legend">
+              <line x1="580" y1="40" x2="636" y2="40" marker-end="url(#many)"/>
+              <text x="650" y="44"><tspan lang="en">many</tspan><tspan lang="fr">plusieurs</tspan></text>
+              <line class="optional" x1="580" y1="72" x2="636" y2="72"/>
+              <text x="650" y="76"><tspan lang="en">optional</tspan><tspan lang="fr">facultatif</tspan></text>
+              <text x="580" y="110" class="label"><tspan lang="en">share</tspan><tspan lang="fr">quote-part</tspan></text>
+              <text x="580" y="128"><tspan lang="en">who owns it, and how much</tspan><tspan lang="fr">qui détient, et pour quelle part</tspan></text>
+            </g>
+            <g class="item">
+              <rect x="20" y="20" width="200" height="58" rx="10"/>
+              <text x="36" y="45" class="name"><tspan lang="en">Price</tspan><tspan lang="fr">Cours</tspan></text>
+              <text x="36" y="64" class="tbl">asset_price</text>
+              <rect x="290" y="20" width="200" height="58" rx="10"/>
+              <text x="306" y="45" class="name"><tspan lang="en">Purchase or sale</tspan><tspan lang="fr">Achat ou vente</tspan></text>
+              <text x="306" y="64" class="tbl">asset_trade</text>
+              <rect x="20" y="124" width="200" height="58" rx="10"/>
+              <text x="36" y="149" class="name"><tspan lang="en">Asset</tspan><tspan lang="fr">Actif</tspan></text>
+              <text x="36" y="168" class="tbl">asset</text>
+              <rect x="20" y="228" width="200" height="58" rx="10"/>
+              <text x="36" y="253" class="name"><tspan lang="en">Bank</tspan><tspan lang="fr">Banque</tspan></text>
+              <text x="36" y="272" class="tbl">bank</text>
+              <rect x="290" y="228" width="200" height="58" rx="10"/>
+              <text x="306" y="253" class="name"><tspan lang="en">Account</tspan><tspan lang="fr">Compte</tspan></text>
+              <text x="306" y="272" class="tbl">bank_account</text>
+              <rect x="560" y="228" width="200" height="58" rx="10" class="debt"/>
+              <text x="576" y="253" class="name"><tspan lang="en">Loan</tspan><tspan lang="fr">Emprunt</tspan></text>
+              <text x="576" y="272" class="tbl">loan</text>
+              <rect x="20" y="332" width="200" height="58" rx="10"/>
+              <text x="36" y="357" class="name"><tspan lang="en">Balance</tspan><tspan lang="fr">Solde</tspan></text>
+              <text x="36" y="376" class="tbl">bank_account_balance</text>
+              <rect x="290" y="332" width="200" height="58" rx="10"/>
+              <text x="306" y="357" class="name"><tspan lang="en">Transaction</tspan><tspan lang="fr">Mouvement</tspan></text>
+              <text x="306" y="376" class="tbl">tx</text>
+              <rect x="560" y="332" width="200" height="58" rx="10"/>
+              <text x="576" y="357" class="name"><tspan lang="en">Payment</tspan><tspan lang="fr">Paiement</tspan></text>
+              <text x="576" y="376" class="tbl">loan_payment</text>
+              <rect x="20" y="436" width="200" height="58" rx="10"/>
+              <text x="36" y="461" class="name">Import</text>
+              <text x="36" y="480" class="tbl">tx_import_batch</text>
+              <rect x="290" y="436" width="200" height="58" rx="10"/>
+              <text x="306" y="461" class="name"><tspan lang="en">Category</tspan><tspan lang="fr">Catégorie</tspan></text>
+              <text x="306" y="480" class="tbl">tx_category</text>
+              <rect x="560" y="436" width="200" height="58" rx="10"/>
+              <text x="576" y="461" class="name"><tspan lang="en">Holiday</tspan><tspan lang="fr">Vacances</tspan></text>
+              <text x="576" y="480" class="tbl">holiday</text>
+            </g>
+            <g class="owner">
+              <rect x="290" y="124" width="200" height="58" rx="10"/>
+              <text x="390" y="149" class="name"><tspan lang="en">Owner</tspan><tspan lang="fr">Détenteur</tspan></text>
+              <text x="390" y="168" class="tbl">owner</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">The main tables and how they are linked. An account belongs to a bank and to one or more owners; its balances and its transactions are two separate tables. A transaction may have a category, may come from an import, and may pay a loan installment.</span><span lang="fr">Les tables principales et leurs liens. Un compte appartient à une banque et à un ou plusieurs détenteurs ; ses soldes et ses mouvements sont deux tables à part. Un mouvement peut avoir une catégorie, venir d'un import, et payer une échéance d'emprunt.</span></figcaption>
+      </figure>
+      <p lang="en">27 tables in all, in schema version 7:</p>
+      <p lang="fr">27 tables en tout, dans la version 7 du schéma :</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Topic</span><span lang="fr">Sujet</span></th><th><span lang="en">Tables</span><span lang="fr">Tables</span></th><th><span lang="en">What they keep</span><span lang="fr">Ce qu'elles gardent</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span lang="en">Household</span><span lang="fr">Foyer</span></td>
+              <td><code>owner</code>, <code>setting</code></td>
+              <td><span lang="en">The owners; the settings, as key / value pairs.</span><span lang="fr">Les détenteurs ; les réglages, en paires clé / valeur.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Banks and accounts</span><span lang="fr">Banques et comptes</span></td>
+              <td><code>bank</code>, <code>bank_account</code>, <code>bank_account_owner</code>, <code>bank_account_balance</code></td>
+              <td><span lang="en">Banks, accounts, the owners of each account with their shares, and one balance per account and per day.</span><span lang="fr">Les banques, les comptes, les détenteurs de chaque compte avec leurs parts, et un solde par compte et par jour.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Transactions</span><span lang="fr">Mouvements</span></td>
+              <td><code>tx</code>, <code>tx_category</code>, <code>tx_category_rule</code>, <code>tx_category_budget</code>, <code>tx_import_batch</code></td>
+              <td><span lang="en">Transactions, with the cleaned label and the raw one; categories and their flags (fixed charge, income, transfer, savings), rules, monthly budgets; each import (file, its SHA-1 fingerprint, source).</span><span lang="fr">Les mouvements, avec le libellé nettoyé et le libellé brut ; les catégories et leurs indicateurs (frais fixe, revenu, virement interne, épargne), les règles, les budgets mensuels ; chaque import (fichier, son empreinte SHA-1, source).</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Assets</span><span lang="fr">Actifs</span></td>
+              <td><code>asset</code>, <code>asset_trade</code>, <code>asset_trade_owner</code>, <code>asset_price</code>, <code>asset_fetch_status</code></td>
+              <td><span lang="en">Assets, their purchases and sales with their owners, one price per day and currency, and the result of the last automatic update.</span><span lang="fr">Les actifs, leurs achats et ventes avec leurs détenteurs, un cours par jour et par devise, et le résultat de la dernière mise à jour automatique.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Loans</span><span lang="fr">Emprunts</span></td>
+              <td><code>loan</code>, <code>loan_owner</code>, <code>loan_payment</code></td>
+              <td><span lang="en">Loans, the borrowers with their shares, the payments recorded.</span><span lang="fr">Les emprunts, les emprunteurs avec leurs parts, les paiements enregistrés.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Holidays</span><span lang="fr">Vacances</span></td>
+              <td><code>holiday</code>, <code>holiday_tx_link</code></td>
+              <td><span lang="en">Trips, and the transactions added to or removed from one by hand.</span><span lang="fr">Les séjours, et les mouvements ajoutés ou retirés à la main.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Currencies</span><span lang="fr">Devises</span></td>
+              <td><code>fx_rate</code></td>
+              <td><span lang="en">What one unit of each currency is worth in euros, per day.</span><span lang="fr">Ce que vaut une unité de chaque devise en euros, par jour.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Formats and sync</span><span lang="fr">Formats et synchronisation</span></td>
+              <td><code>bank_csv_format</code>, <code>eb_bank</code>, <code>eb_link</code>, <code>eb_ignored</code>, <code>eb_sync_log</code></td>
+              <td><span lang="en">The CSV formats (their JSON definition); for Enable Banking, the authorisation of each bank, the linked accounts, the accounts left aside, and one line per sync, never with an amount or a label.</span><span lang="fr">Les formats CSV (leur définition JSON) ; pour Enable Banking, l'autorisation de chaque banque, les comptes reliés, les comptes écartés, et une ligne par synchronisation, jamais avec un montant ni un libellé.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="why"><span lang="en">Why it is built this way</span><span lang="fr">Pourquoi elle est construite ainsi</span></h2>
+      <h3 id="one-file"><span lang="en">One file, no server</span><span lang="fr">Un fichier, pas de serveur</span></h3>
+      <p lang="en">A backup is a copy of a file, moving to another computer is copying a folder, and nothing runs in the background when Paraige is closed. SQLite is one of the formats the Library of Congress recommends for keeping data over time, and its authors aim to keep it readable until at least 2050: your history does not depend on Paraige to stay readable.</p>
+      <p lang="fr">Une sauvegarde est la copie d'un fichier, changer d'ordinateur revient à copier un dossier, et rien ne tourne en arrière-plan quand Paraige est fermé. SQLite fait partie des formats que la Bibliothèque du Congrès américaine recommande pour conserver des données dans la durée, et ses auteurs visent à le garder lisible au moins jusqu'en 2050 : votre historique ne dépend pas de Paraige pour rester lisible.</p>
+      <h3 id="memory"><span lang="en">SQLite keeps, memory computes</span><span lang="fr">SQLite garde, la mémoire calcule</span></h3>
+      <ol>
+        <li lang="en">At start-up, Paraige reads every table in one go and keeps it all in memory, sorted and indexed.</li>
+        <li lang="fr">Au démarrage, Paraige lit toutes les tables d'un coup et garde le tout en mémoire, trié et indexé.</li>
+        <li lang="en">Each page computes its figures from there: net worth, cash flow, recap, projection.</li>
+        <li lang="fr">Chaque page calcule ses chiffres à partir de là : patrimoine, flux, récap, projection.</li>
+        <li lang="en">A change (an import, an entry, a category) is written in one transaction; Paraige then reads everything again, and every page recomputes.</li>
+        <li lang="fr">Une modification (un import, une saisie, une catégorie) s'écrit en une transaction ; Paraige relit ensuite tout, et chaque page se recalcule.</li>
+      </ol>
+      <p lang="en">It is simple and fast: a household's data loads in a few milliseconds (the bottom of the sidebar shows it, for example <span class="ui">“1,883 transactions · 13 ms”</span>), and a made-up database of one million transactions in about a second. No total is stored, so none can be out of date; and every figure comes from the same tested calculations, which the <a href="assistant.html">assistant</a> uses too.</p>
+      <p lang="fr">C'est simple et rapide : les données d'un foyer se chargent en quelques millisecondes (le bas de la barre latérale l'indique, par exemple <span class="ui">« 1883 mouvements · 13 ms »</span>), et une base fictive d'un million de mouvements en une seconde environ. Aucun total n'est enregistré, donc aucun ne peut être périmé ; et chaque chiffre sort des mêmes calculs testés, que l'<a href="assistant.html">assistant</a> utilise aussi.</p>
+      <h3 id="exact"><span lang="en">Exact amounts</span><span lang="fr">Des montants exacts</span></h3>
+      <ul>
+        <li lang="en">Amounts are whole numbers of cents (<code>-1250</code> for −€12.50): no rounding error builds up, even over years of transactions.</li>
+        <li lang="fr">Les montants sont des nombres entiers de centimes (<code>-1250</code> pour −12,50 €) : aucune erreur d'arrondi ne s'accumule, même sur des années de mouvements.</li>
+        <li lang="en">Quantities, prices and rates are exact decimals, written as text (<code>0.00125</code> bitcoin, a rate of <code>0.0325</code>); dates too, as <code>2026-12-05</code>, which sort in the right order.</li>
+        <li lang="fr">Les quantités, cours et taux sont des décimaux exacts, écrits en texte (<code>0.00125</code> bitcoin, un taux de <code>0.0325</code>) ; les dates aussi, en <code>2026-12-05</code>, qui se trient dans le bon ordre.</li>
+        <li lang="en">Each amount stays in its own currency and is converted when figures are computed, at the rate of its day: changing the reference currency touches no data. <a href="currencies.html">Currencies</a></li>
+        <li lang="fr">Chaque montant reste dans sa devise et se convertit au moment du calcul, au taux de son jour : changer de devise de référence ne touche à aucune donnée. <a href="currencies.html">Devises</a></li>
+      </ul>
+      <h3 id="as-given"><span lang="en">What the bank says, as is</span><span lang="fr">Ce que dit la banque, tel quel</span></h3>
+      <ul>
+        <li lang="en">Balances have their own table, separate from transactions: the value of an account is its last balance, never a sum of transactions. <a href="balances.html#principle">Balances</a></li>
+        <li lang="fr">Les soldes ont leur propre table, séparée des mouvements : la valeur d'un compte est son dernier solde, jamais une somme de mouvements. <a href="balances.html#principle">Soldes</a></li>
+        <li lang="en">Each transaction keeps its raw label, as read in the file, next to the cleaned one.</li>
+        <li lang="fr">Chaque mouvement garde son libellé brut, tel que lu dans le fichier, à côté du libellé nettoyé.</li>
+        <li lang="en">Each imported transaction and balance remembers its import: Paraige recognises a file already imported by its fingerprint, and <span class="ui">“Undo the import”</span> removes exactly what it brought. <a href="import.html#undo">Undo an import</a></li>
+        <li lang="fr">Chaque mouvement et chaque solde importé se souvient de son import : Paraige reconnaît un fichier déjà importé à son empreinte, et <span class="ui">« Annuler l'import »</span> retire exactement ce qu'il a apporté. <a href="import.html#undo">Annuler un import</a></li>
+      </ul>
+      <h3 id="shares"><span lang="en">Shares in tables of their own</span><span lang="fr">Les quotes-parts dans des tables à part</span></h3>
+      <p lang="en">An account, a loan or a purchase is not owned by one person but by a list of owners with their shares, in hundredths of a percent (<code>5000</code> = 50%). That is what allows a joint account, a joint mortgage or a house bought 60 / 40. Before writing, Paraige checks that there is at least one owner and that the shares add up to 100%. <a href="owners.html">Owners and shares</a></p>
+      <p lang="fr">Un compte, un emprunt ou un achat n'appartient pas à une personne mais à une liste de détenteurs avec leurs parts, en centièmes de pour cent (<code>5000</code> = 50 %). C'est ce qui permet un compte joint, un prêt à deux ou une maison achetée 60 / 40. Avant d'écrire, Paraige vérifie qu'il y a au moins un détenteur et que les parts font 100 %. <a href="owners.html">Détenteurs et quotes-parts</a></p>
+      <h3 id="safeguards"><span lang="en">Safeguards</span><span lang="fr">Des garde-fous</span></h3>
+      <ul>
+        <li lang="en">The database refuses what makes no sense: an unknown account type, deleting an owner who still holds a share, deleting an account that has transactions. Only what depends on a deleted item goes with it: the prices of an asset, the rules and the budget of a category.</li>
+        <li lang="fr">La base refuse ce qui n'a pas de sens : un type de compte inconnu, la suppression d'un détenteur qui détient encore une part, ou d'un compte qui a des mouvements. Seul ce qui dépend d'un élément supprimé part avec lui : les cours d'un actif, les règles et le budget d'une catégorie.</li>
+        <li lang="en">Every change is written in a transaction: a crash or a power cut never leaves an import half written.</li>
+        <li lang="fr">Chaque modification s'écrit dans une transaction : un plantage ou une coupure de courant ne laisse jamais un import à moitié écrit.</li>
+        <li lang="en">Nothing secret is in it: the API keys and your Enable Banking key are kept apart, outside the database. <a href="security.html#secrets">Secret keys</a></li>
+        <li lang="fr">Rien de secret n'y est : les clés d'API et la clé Enable Banking sont rangées à part, hors de la base. <a href="security.html#secrets">Clés secrètes</a></li>
+      </ul>
+      <h3 id="versions"><span lang="en">Changes between versions</span><span lang="fr">Des évolutions encadrées</span></h3>
+      <p lang="en">The database records the version of its schema. When a new version of Paraige needs more, it first saves a copy (<code>backups/paraige-before-v7-…db</code>), then applies the changes in order, each in a transaction, checking every link before committing. An older Paraige refuses a database changed by a newer one, rather than misreading it.</p>
+      <p lang="fr">La base note la version de son schéma. Quand une nouvelle version de Paraige a besoin de plus, elle enregistre d'abord une copie (<code>backups/paraige-before-v7-…db</code>), puis applique les changements dans l'ordre, chacun dans une transaction, en vérifiant chaque lien avant de valider. Un Paraige plus ancien refuse une base modifiée par un plus récent, plutôt que de la lire de travers.</p>
+
+      <h2 id="limits"><span lang="en">Current limitations</span><span lang="fr">Limitations actuelles</span></h2>
+      <ul>
+        <li lang="en"><strong>One computer at a time.</strong> Paraige does not synchronise, and a data folder in a synchronised folder ends up damaged. <a href="backups.html#sync">Two computers</a></li>
+        <li lang="fr"><strong>Un ordinateur à la fois.</strong> Paraige ne synchronise pas, et un dossier de données placé dans un dossier synchronisé finit abîmé. <a href="backups.html#sync">Deux ordinateurs</a></li>
+        <li lang="en"><strong>Everything in memory.</strong> Tested up to one million transactions; beyond, not measured. Each change reads everything again: unnoticeable for a household, but the cost grows with the data.</li>
+        <li lang="fr"><strong>Tout en mémoire.</strong> Testé jusqu'à un million de mouvements ; au-delà, pas mesuré. Chaque modification relit tout : imperceptible pour un foyer, mais le coût grandit avec les données.</li>
+        <li lang="en"><strong>No history of changes.</strong> A corrected category or a deleted transaction replaces the previous state. Only an import can be undone; otherwise, restore a backup, which brings the whole database back to its date. <a href="backups.html#restore">Restore a backup</a></li>
+        <li lang="fr"><strong>Pas d'historique des modifications.</strong> Une catégorie corrigée ou un mouvement supprimé remplace l'état précédent. Seul un import s'annule ; sinon, restaurez une sauvegarde, qui ramène toute la base à sa date. <a href="backups.html#restore">Restaurer une sauvegarde</a></li>
+        <li lang="en"><strong>One level of categories, one category per transaction.</strong> No sub-categories, and a transaction cannot be split between two categories (food and clothes on the same receipt).</li>
+        <li lang="fr"><strong>Un seul niveau de catégories, une catégorie par mouvement.</strong> Pas de sous-catégories, et un mouvement ne se partage pas entre deux catégories (alimentation et vêtements sur le même ticket).</li>
+        <li lang="en"><strong>Fixed lists.</strong> The 5 account types and the 8 asset types are part of the schema: adding one takes a new version of Paraige.</li>
+        <li lang="fr"><strong>Des listes fixes.</strong> Les 5 types de comptes et les 8 types d'actifs font partie du schéma : en ajouter un demande une nouvelle version de Paraige.</li>
+        <li lang="en"><strong>Fixed-rate loans only.</strong> A loan is stored with one rate and one length. <a href="loans.html">Loans</a></li>
+        <li lang="fr"><strong>Des emprunts à taux fixe seulement.</strong> Un emprunt est enregistré avec un taux et une durée. <a href="loans.html">Emprunts</a></li>
+        <li lang="en"><strong>No going back to an older version.</strong> Once a newer Paraige has changed the database, an older one refuses it; to go back, restore the copy saved before the change.</li>
+        <li lang="fr"><strong>Pas de retour à une version antérieure.</strong> Une fois la base modifiée par un Paraige plus récent, un plus ancien la refuse ; pour revenir en arrière, restaurez la copie enregistrée avant le changement.</li>
+        <li lang="en"><strong>Computed figures are not stored.</strong> Reading the database yourself, you have to redo the calculations: accounts holding assets, shares, conversions, the principal of loans.</li>
+        <li lang="fr"><strong>Les chiffres calculés ne sont pas enregistrés.</strong> En lisant la base vous-même, il faut refaire les calculs : comptes qui détiennent des actifs, quotes-parts, conversions, capital des emprunts.</li>
+        <li lang="en"><strong>Whoever opens the file sees everything.</strong> Owners are not user accounts. Encryption protects the file, not an open session. <a href="security.html">Security</a></li>
+        <li lang="fr"><strong>Quiconque ouvre le fichier voit tout.</strong> Les détenteurs ne sont pas des comptes utilisateurs. Le chiffrement protège le fichier, pas une session ouverte. <a href="security.html">Sécurité</a></li>
+      </ul>
+
+      <h2 id="read"><span lang="en">Read it with your own tools</span><span lang="fr">La lire avec vos outils</span></h2>
+      <p lang="en">Open a <strong>copy of a backup</strong>, not <code>paraige.db</code> itself: in the <code>backups</code> folder (<code>paraige-2026-12-05.db</code>, for example), or made with <span class="ui">“Back up now…”</span>. A backup is complete in one file, whereas the latest changes to <code>paraige.db</code> may still be in <code>paraige.db-wal</code>, next to it. <a href="backups.html#automatic">Automatic backups</a></p>
+      <p lang="fr">Ouvrez une <strong>copie d'une sauvegarde</strong>, pas <code>paraige.db</code> lui-même : dans le dossier <code>backups</code> (<code>paraige-2026-12-05.db</code>, par exemple), ou faite avec <span class="ui">« Sauvegarder maintenant… »</span>. Une sauvegarde est complète en un seul fichier, alors que les dernières modifications de <code>paraige.db</code> peuvent encore être dans <code>paraige.db-wal</code>, à côté. <a href="backups.html#automatic">Sauvegardes automatiques</a></p>
+      <p lang="en">Any SQLite tool reads it: <code>sqlite3</code>, already on macOS, or DB Browser for SQLite, free, which opens a file read-only. An encrypted database, and its backups, can be read by none of them: that is the point.</p>
+      <p lang="fr">N'importe quel outil SQLite la lit : <code>sqlite3</code>, déjà présent sur macOS, ou DB Browser for SQLite, gratuit, qui ouvre un fichier en lecture seule. Une base chiffrée, et ses sauvegardes, ne se lisent avec aucun : c'est le but.</p>
+      <p lang="en">The last balance of each open account, in its currency:</p>
+      <p lang="fr">Le dernier solde de chaque compte ouvert, dans sa devise :</p>
+      <pre><code>SELECT a.name, a.currency_code, b.as_of_date,
+       b.amount_cents / 100.0 AS balance
+FROM bank_account a
+JOIN bank_account_balance b ON b.bank_account_id = a.id
+WHERE a.closed_on IS NULL
+  AND b.as_of_date = (SELECT MAX(as_of_date) FROM bank_account_balance
+                      WHERE bank_account_id = a.id)
+ORDER BY a.name;</code></pre>
+      <p lang="en">Spending by category in 2025, in euros:</p>
+      <p lang="fr">Les dépenses par catégorie en 2025, en euros :</p>
+      <pre><code>SELECT c.name, -SUM(t.amount_cents) / 100.0 AS spent
+FROM tx t
+JOIN tx_category c ON c.id = t.category_id
+WHERE t.booking_date BETWEEN '2025-01-01' AND '2025-12-31'
+  AND t.currency_code = 'EUR'
+  AND c.income = 0 AND c.transfer = 0 AND c.investment = 0
+GROUP BY c.name
+ORDER BY spent DESC;</code></pre>
+      <p lang="en">This second query already differs from Paraige's Recap: it counts loan installments in full, where Paraige counts only the interest, and it leaves out the other currencies. For Paraige's own figures, ask the <a href="assistant.html">assistant</a>.</p>
+      <p lang="fr">Cette deuxième requête diffère déjà du Récap de Paraige : elle compte les échéances d'emprunt en entier, là où Paraige ne compte que les intérêts, et elle laisse de côté les autres devises. Pour les chiffres de Paraige eux-mêmes, interrogez l'<a href="assistant.html">assistant</a>.</p>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Read, do not write</span><span lang="fr">Lire, pas écrire</span></p>
+        <p lang="en">Some rules are checked by Paraige before writing, not by the database: shares adding up to 100%, for example. Changed by hand, the database could show wrong figures or no longer open. And the names of tables and columns can change with the versions: a script of yours may need updating.</p>
+        <p lang="fr">Certaines règles sont vérifiées par Paraige avant d'écrire, pas par la base : des parts qui font 100 %, par exemple. Modifiée à la main, la base pourrait afficher des chiffres faux ou ne plus s'ouvrir. Et les noms des tables et des colonnes peuvent changer avec les versions : un script à vous devra peut-être suivre.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 6 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 6 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

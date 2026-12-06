@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Categories and rules — Paraige documentation" data-title-fr="Catégories et règles — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories and rules — Paraige documentation</title>
+  <meta name="description" content="Organise categories, categorise what is left, create rules and understand the suggestions.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="categorization">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Categories and rules</span><span lang="fr">Catégories et règles</span></h1>
+      <p class="lede"><span lang="en">Organise categories, categorise what is left, create rules and understand the suggestions.</span><span lang="fr">Organiser les catégories, catégoriser ce qui reste, créer des règles et comprendre les propositions.</span></p>
+      <p lang="en">Each transaction can have a category: Groceries, Energy, Salary… Categories make the <a href="cashflow.html">cash flow</a>, the <a href="recap.html">recap</a>, the <a href="budgets.html">budget targets</a> and the <a href="recurring.html">fixed charges</a>. Most of the work is done once: after a few weeks, nearly everything is categorized on its own.</p>
+      <p lang="fr">Chaque mouvement peut avoir une catégorie : Courses, Énergie, Salaire… Les catégories font les <a href="cashflow.html">flux</a>, le <a href="recap.html">récap</a>, les <a href="budgets.html">objectifs budgétaires</a> et les <a href="recurring.html">frais fixes</a>. L'essentiel du travail se fait une fois : au bout de quelques semaines, presque tout se catégorise tout seul.</p>
+
+      <h2 id="categories"><span lang="en">The categories</span><span lang="fr">Les catégories</span></h2>
+      <p lang="en">Administration › <span class="ui">“Categories”</span> lists them, with the number of rules, of transactions (a link to them) and the monthly budget. <span class="ui">“New category”</span> adds one; the <span class="ui">…</span> button of a row renames it, or deletes it.</p>
+      <p lang="fr">Administration › <span class="ui">« Catégories »</span> les liste, avec le nombre de règles, de mouvements (un lien vers eux) et le budget mensuel. <span class="ui">« Nouvelle catégorie »</span> en ajoute une ; le bouton <span class="ui">…</span> d'une ligne la renomme, ou la supprime.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/categories-admin" src="../assets/img/docs/categories-admin-en.webp" width="1440" height="901" loading="lazy" alt="Administration, Categories: help for the four flags, then the table of categories with the Fixed, Income, Transfer and Savings boxes, rules, transactions and budget per month"></div>
+        <figcaption><span lang="en">The categories and their four flags, saved as soon as a box is ticked.</span><span lang="fr">Les catégories et leurs quatre cases, enregistrées dès qu'on les coche.</span></figcaption>
+      </figure>
+      <p lang="en">Four boxes tell Paraige what a category means:</p>
+      <p lang="fr">Quatre cases disent à Paraige ce que signifie une catégorie :</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Box</span><span lang="fr">Case</span></th><th><span lang="en">For</span><span lang="fr">Pour</span></th><th><span lang="en">Effect</span><span lang="fr">Effet</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="ui" lang="en">“Fixed”</span><span class="ui" lang="fr">« Fixe »</span></td><td><span lang="en">Rent, energy, insurance, subscriptions, loan payments</span><span lang="fr">Loyer, énergie, assurances, abonnements, échéances d'emprunt</span></td><td><span lang="en">The “Fixed expenses” pie of Cash flow and the <a href="recurring.html">Fixed charges</a> page; left out of holidays.</span><span lang="fr">Le camembert « Dépenses fixes » de Flux et la page <a href="recurring.html">Frais fixes</a> ; exclues des vacances.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Income”</span><span class="ui" lang="fr">« Revenu »</span></td><td><span lang="en">Salary, pension, benefits</span><span lang="fr">Salaire, retraite, allocations</span></td><td><span lang="en">The inflows of the <a href="recap.html">recap</a> and the salary of the <a href="projection.html">projection</a>; left out of holidays.</span><span lang="fr">Les entrées du <a href="recap.html">récap</a> et le salaire de la <a href="projection.html">projection</a> ; exclus des vacances.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Transfer”</span><span class="ui" lang="fr">« Virement »</span></td><td><span lang="en">Money moved between your own accounts</span><span lang="fr">L'argent déplacé entre vos propres comptes</span></td><td><span lang="en">Neither spending nor income: a transfer from the current account to the joint account changes nothing to the household's wealth. Left out of holidays.</span><span lang="fr">Ni dépense ni revenu : un virement du compte courant vers le compte joint ne change rien au patrimoine du foyer. Exclu des vacances.</span></td></tr>
+            <tr><td><span class="ui" lang="en">“Savings”</span><span class="ui" lang="fr">« Épargne »</span></td><td><span lang="en">Payments into a savings account, a brokerage account, a life insurance</span><span lang="fr">Versements vers un livret, un PEA, une assurance vie</span></td><td><span lang="en">In the recap, not spending: they count as savings.</span><span lang="fr">Dans le récap, pas des dépenses : ils comptent dans l'épargne.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">Deleting a category that is used asks where its transactions go: <span class="ui">“Move the transactions to”</span> another category (its rules follow), or to <span class="ui">“Uncategorized”</span> (its rules are deleted). Its budget target is deleted. That is also how two categories are merged: delete one, moving its transactions to the other (<span class="ui">“Merge and delete”</span>).</p>
+      <p lang="fr">Supprimer une catégorie utilisée demande où vont ses mouvements : <span class="ui">« Réaffecter les mouvements à »</span> une autre catégorie (ses règles suivent), ou à <span class="ui">« Non catégorisé »</span> (ses règles sont supprimées). Son objectif budgétaire est supprimé. C'est aussi ainsi qu'on fusionne deux catégories : supprimer l'une en réaffectant ses mouvements à l'autre (<span class="ui">« Fusionner et supprimer »</span>).</p>
+
+      <h2 id="automatic"><span lang="en">What is categorized on its own</span><span lang="fr">Ce qui se catégorise tout seul</span></h2>
+      <p lang="en">On each import and each sync, Paraige proposes a category for every new transaction:</p>
+      <p lang="fr">À chaque import et chaque synchronisation, Paraige propose une catégorie pour chaque nouveau mouvement :</p>
+      <ol>
+        <li lang="en"><strong>a rule</strong> applies to its label: the proposal is <strong>sure</strong>;</li>
+        <li lang="fr"><strong>une règle</strong> s'applique à son libellé : la proposition est <strong>sûre</strong> ;</li>
+        <li lang="en">otherwise, the <strong>same label</strong> already had a category: sure if it always had this one, at least twice (“36/36 identical”); a proposal to confirm if most of the time (“5/7 identical”);</li>
+        <li lang="fr">sinon, le <strong>même libellé</strong> a déjà eu une catégorie : sûre s'il a toujours eu celle-là, au moins deux fois (« 36/36 identiques ») ; une proposition à confirmer si c'est le plus souvent (« 5/7 identiques ») ;</li>
+        <li lang="en">otherwise, <strong>similar labels</strong>, starting with the same significant words, mostly had one category (“29/32 “LIBRAIRIE””): a proposal to confirm.</li>
+        <li lang="fr">sinon, des <strong>libellés proches</strong>, commençant par les mêmes mots significatifs, ont eu le plus souvent une catégorie (« 29/32 « LIBRAIRIE » ») : une proposition à confirmer.</li>
+      </ol>
+      <p lang="en">At import, the sure proposals are filled in, and you can still change them; the others are offered with <span class="ui">“Use …”</span>. At sync, only sure proposals are applied. Nothing else is written without you. <a href="import.html#preview">The import preview</a></p>
+      <p lang="fr">À l'import, les propositions sûres sont remplies, et vous pouvez encore les changer ; les autres sont proposées avec <span class="ui">« Utiliser … »</span>. À la synchronisation, seules les propositions sûres sont appliquées. Rien d'autre n'est écrit sans vous. <a href="import.html#preview">L'aperçu de l'import</a></p>
+
+      <h2 id="todo"><span lang="en">Categorize what is left</span><span lang="fr">Catégoriser ce qui reste</span></h2>
+      <p lang="en">Transactions › <span class="ui">“Categorization”</span>, tab <span class="ui">“To categorize”</span>: the transactions without a category, grouped <span class="ui">“By label”</span> (or <span class="ui">“One by one”</span>), with their count, total, latest date and Paraige's proposal.</p>
+      <p lang="fr">Mouvements › <span class="ui">« Catégorisation »</span>, onglet <span class="ui">« À catégoriser »</span> : les mouvements sans catégorie, regroupés <span class="ui">« Par libellé »</span> (ou <span class="ui">« Mouvement par mouvement »</span>), avec leur nombre, leur total, leur date la plus récente et la proposition de Paraige.</p>
+      <ul>
+        <li lang="en"><span class="ui">“Validate the sure proposals”</span> categorizes in one go every transaction with a sure proposal, after confirmation.</li>
+        <li lang="fr"><span class="ui">« Valider les propositions sûres »</span> catégorise d'un coup tous les mouvements qui ont une proposition sûre, après confirmation.</li>
+        <li lang="en">Select groups (click, <kbd>⌘</kbd>-click, <kbd>⇧</kbd>-click): the bar offers a <span class="ui">“Category”</span> and <span class="ui">“Apply”</span>, or <span class="ui">“Validate the proposals”</span> of the selected rows.</li>
+        <li lang="fr">Sélectionnez des groupes (clic, <kbd>⌘</kbd>-clic, <kbd>⇧</kbd>-clic) : la barre propose une <span class="ui">« Catégorie »</span> et <span class="ui">« Appliquer »</span>, ou <span class="ui">« Valider les propositions »</span> des lignes choisies.</li>
+        <li lang="en">Clicking a group also fills in the rule on the right with its label and proposal: one more click and the next ones will be categorized on their own.</li>
+        <li lang="fr">Cliquer sur un groupe remplit aussi la règle de droite avec son libellé et sa proposition : un clic de plus et les suivants se catégoriseront tout seuls.</li>
+      </ul>
+      <p lang="en">When transactions of the last 90 days are left without a category, an <a href="alerts.html">alert</a> says so: <span class="ui">“12 uncategorized transaction(s) over the last 90 days”</span>.</p>
+      <p lang="fr">Quand des mouvements des 90 derniers jours restent sans catégorie, une <a href="alerts.html">alerte</a> le signale : <span class="ui">« 12 mouvement(s) non catégorisé(s) sur les 90 derniers jours »</span>.</p>
+
+      <h2 id="rules"><span lang="en">Rules</span><span lang="fr">Les règles</span></h2>
+      <p lang="en">A rule says: a label that <span class="ui">“Contains”</span>, <span class="ui">“Starts with”</span>, <span class="ui">“Ends with”</span> or <span class="ui">“Equals”</span> this pattern goes in this category. The <span class="ui">“New rule”</span> card, on the right of Categorization, builds one with a live preview:</p>
+      <p lang="fr">Une règle dit : un libellé qui <span class="ui">« Contient »</span>, <span class="ui">« Commence par »</span>, <span class="ui">« Finit par »</span> ou est <span class="ui">« Égal à »</span> ce motif va dans cette catégorie. La carte <span class="ui">« Nouvelle règle »</span>, à droite de Catégorisation, en construit une avec un aperçu en direct :</p>
+      <figure>
+        <div class="window"><img data-shot="docs/categorization-rule" src="../assets/img/docs/categorization-rule-en.webp" width="1440" height="901" loading="lazy" alt="Categorization page: the labels to categorize, one group selected, and the New rule card filled with its pattern, type Starts with, category and the preview of the transactions it will categorize"></div>
+        <figcaption><span lang="en">A group clicked: the rule is ready, and the preview says what it will categorize.</span><span lang="fr">Un groupe cliqué : la règle est prête, et l'aperçu dit ce qu'elle catégorisera.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><span class="ui">“Pattern”</span>: under it, <span class="ui">“compared to:”</span> shows the pattern as Paraige compares it. Labels and patterns are compared in upper case, without numbers of two digits or more (dates, amounts, card numbers), without punctuation and without accented letters: “CB CARREFOUR 13/03” is compared as “CB CARREFOUR”. Write patterns without accents.</li>
+        <li lang="fr"><span class="ui">« Motif »</span> : dessous, <span class="ui">« comparé à : »</span> montre le motif tel que Paraige le compare. Libellés et motifs sont comparés en majuscules, sans les nombres de deux chiffres ou plus (dates, montants, numéros de carte), sans ponctuation et sans les lettres accentuées : « CB CARREFOUR 13/03 » est comparé comme « CB CARREFOUR ». Écrivez les motifs sans accents.</li>
+        <li lang="en">The preview: <span class="ui">“2 transaction(s) will be categorized”</span>, with their labels, and how many already categorized match too (they do not change). A pattern that matches more than 30 % of all transactions is flagged as very broad.</li>
+        <li lang="fr">L'aperçu : <span class="ui">« 2 mouvement(s) seront catégorisés »</span>, avec leurs libellés, et combien de mouvements déjà catégorisés correspondent aussi (ils ne changent pas). Un motif qui touche plus de 30 % de tous les mouvements est signalé comme très large.</li>
+        <li lang="en"><span class="ui">“Create the rule and categorize”</span> saves the rule and categorizes the uncategorized transactions it matches.</li>
+        <li lang="fr"><span class="ui">« Créer la règle et catégoriser »</span> enregistre la règle et catégorise les mouvements non catégorisés qu'elle touche.</li>
+      </ul>
+      <p lang="en"><span class="ui">“Suggested rules”</span>, below, finds labels, beginnings, endings or words shared by several uncategorized transactions (at least 2, 3, 5 or 10). <span class="ui">“Use”</span> puts a suggestion into the rule builder, where you check it before creating it.</p>
+      <p lang="fr"><span class="ui">« Règles suggérées »</span>, dessous, trouve les libellés, débuts, fins ou mots communs à plusieurs mouvements non catégorisés (au moins 2, 3, 5 ou 10). <span class="ui">« Utiliser »</span> place une suggestion dans la construction de la règle, où vous la vérifiez avant de la créer.</p>
+      <p lang="en">A rule can also be started from the details of a transaction (<span class="ui">“Create a rule…”</span>) or from the import preview (<span class="ui">“Quick rule”</span>).</p>
+      <p lang="fr">On peut aussi commencer une règle depuis le détail d'un mouvement (<span class="ui">« Créer une règle… »</span>) ou depuis l'aperçu de l'import (<span class="ui">« Création rapide de règle »</span>).</p>
+
+      <h3 id="order"><span lang="en">When several rules match</span><span lang="fr">Quand plusieurs règles correspondent</span></h3>
+      <p lang="en">The most precise one wins: <span class="ui">“Equals”</span> first, then the longest <span class="ui">“Starts with”</span>, then the longest <span class="ui">“Ends with”</span>, then the oldest <span class="ui">“Contains”</span>. So a general rule (“starts with PRLV SEPA”) and precise ones (“starts with PRLV SEPA ENERGIE”) live together.</p>
+      <p lang="fr">La plus précise l'emporte : <span class="ui">« Égal à »</span> d'abord, puis le plus long <span class="ui">« Commence par »</span>, puis le plus long <span class="ui">« Finit par »</span>, puis le plus ancien <span class="ui">« Contient »</span>. Une règle générale (« commence par PRLV SEPA ») et des règles précises (« commence par PRLV SEPA ENERGIE ») cohabitent donc.</p>
+
+      <h3 id="manage"><span lang="en">Manage the rules</span><span lang="fr">Gérer les règles</span></h3>
+      <p lang="en">The <span class="ui">“Rules”</span> tab lists them, with a search on the pattern or the category, and their <span class="ui">“Matches”</span>: the transactions, of any category, whose label matches. Select a rule: <span class="ui">“Edit”</span> changes its pattern, type or category; <span class="ui">“Test”</span> takes it back to the builder to see its preview. Select several to delete them (<span class="ui">“Delete the selection”</span>).</p>
+      <p lang="fr">L'onglet <span class="ui">« Règles »</span> les liste, avec une recherche sur le motif ou la catégorie, et leurs <span class="ui">« Correspondances »</span> : les mouvements, de toute catégorie, dont le libellé correspond. Sélectionnez une règle : <span class="ui">« Modifier »</span> change son motif, son type ou sa catégorie ; <span class="ui">« Tester »</span> la renvoie dans la construction pour voir son aperçu. Sélectionnez-en plusieurs pour les supprimer (<span class="ui">« Supprimer la sélection »</span>).</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">A rule never undoes your choices</span><span lang="fr">Une règle ne défait jamais vos choix</span></p>
+        <p lang="en">A rule categorizes new transactions, and the uncategorized ones when it is created. It never changes a category already set, by hand or otherwise. Editing or deleting a rule changes no transaction: they keep their category.</p>
+        <p lang="fr">Une règle catégorise les nouveaux mouvements, et les mouvements non catégorisés au moment de sa création. Elle ne change jamais une catégorie déjà posée, à la main ou autrement. Modifier ou supprimer une règle ne change aucun mouvement : ils gardent leur catégorie.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -156,6 +156,7 @@ html[data-lang="fr"] [lang="en"]:not(html) { display: none !important; }
   color: var(--muted);
   text-decoration: none;
   font-size: 0.94rem;
+  white-space: nowrap;
 }
 .top-nav a:hover { color: var(--ivory); }
 
@@ -578,6 +579,12 @@ html[data-lang="fr"] .chat[lang="en"] { display: flex !important; }
   }
   .explorer-nav button { white-space: nowrap; flex: none; }
   .page-text { grid-template-columns: 1fr; }
+  .top-nav { gap: 16px; }
+}
+
+/* The section links of the home page give way to Documentation before the header runs out. */
+@media (max-width: 920px) {
+  .top-nav a[href^="#"] { display: none; }
 }
 
 @media (max-width: 760px) {

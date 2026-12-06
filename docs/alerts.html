@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Alerts — Paraige documentation" data-title-fr="Alertes — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts — Paraige documentation</title>
+  <meta name="description" content="What Paraige watches for you, why an alert shows up and how to deal with it.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="alerts">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Understand</span><span lang="fr">Comprendre</span></p>
+      <h1><span lang="en">Alerts</span><span lang="fr">Alertes</span></h1>
+      <p class="lede"><span lang="en">What Paraige watches for you, and how to settle each alert.</span><span lang="fr">Ce que Paraige surveille pour vous, et comment régler chaque alerte.</span></p>
+      <p lang="en">A price that no longer updates, a balance left behind, a budget overrun: Paraige spots them and lists them in Administration › <span class="ui">“Alerts”</span>, at the bottom of the sidebar.</p>
+      <p lang="fr">Un cours qui ne se met plus à jour, un solde oublié, un budget dépassé : Paraige les repère et les liste dans Administration › <span class="ui">« Alertes »</span>, en bas de la barre latérale.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/alerts" src="../assets/img/docs/alerts-en.webp" width="1440" height="901" loading="lazy" alt="Alerts: one error (a price update failed), two warnings (a budget exceeded, an old price) and three pieces of information (statements to import, an old balance, uncategorized transactions), each with Open and Ignore"></div>
+        <figcaption><span lang="en">Six alerts, from the most serious to the least.</span><span lang="fr">Six alertes, de la plus grave à la moins grave.</span></figcaption>
+      </figure>
+
+      <h2 id="page"><span lang="en">Read and settle the alerts</span><span lang="fr">Lire et régler les alertes</span></h2>
+      <p lang="en">The alerts are grouped by level: <span class="ui">“Errors”</span>, <span class="ui">“Warnings”</span>, then <span class="ui">“Information”</span>. The number of errors and warnings shows next to <span class="ui">“Alerts”</span> in the sidebar and in a banner on <a href="home.html#attention">Home</a>; information does not.</p>
+      <p lang="fr">Les alertes sont rangées par niveau : <span class="ui">« Erreurs »</span>, <span class="ui">« Avertissements »</span>, puis <span class="ui">« Informations »</span>. Le nombre d'erreurs et d'avertissements s'affiche à côté de <span class="ui">« Alertes »</span> dans la barre latérale et dans un bandeau de l'<a href="home.html#attention">Accueil</a> ; les informations, non.</p>
+      <ul>
+        <li lang="en"><span class="ui">“Open”</span> goes where the problem is settled: the asset, the account, Categorization, the month in Cash flow…</li>
+        <li lang="fr"><span class="ui">« Ouvrir »</span> mène là où le problème se règle : l'actif, le compte, la Catégorisation, le mois dans Flux…</li>
+        <li lang="en"><span class="ui">“Ignore”</span> hides an alert you know about. It goes into <span class="ui">“Ignored”</span>, folded at the bottom, where <span class="ui">“Restore”</span> brings it back.</li>
+        <li lang="fr"><span class="ui">« Ignorer »</span> masque une alerte connue. Elle passe dans <span class="ui">« Ignorées »</span>, repliée en bas, où <span class="ui">« Réactiver »</span> la fait revenir.</li>
+      </ul>
+      <p lang="en">An alert disappears by itself once the problem is settled. Paraige checks again whenever the data or the settings change, and every hour.</p>
+      <p lang="fr">Une alerte disparaît d'elle-même une fois le problème réglé. Paraige vérifie à nouveau dès que les données ou les réglages changent, et toutes les heures.</p>
+      <p lang="en">Ignoring is for one asset, one account, one month: a budget ignored in March still warns in April, an ignored version does not hide the next one. To never see a kind of alert, turn it off in the <a href="#settings">settings</a>.</p>
+      <p lang="fr">Ignorer vaut pour un actif, un compte, un mois : un budget ignoré en mars avertit encore en avril, une version ignorée ne masque pas la suivante. Pour ne plus voir un type d'alerte, désactivez-le dans les <a href="#settings">réglages</a>.</p>
+
+      <h2 id="list"><span lang="en">The ten alerts</span><span lang="fr">Les dix alertes</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Alert</span><span lang="fr">Alerte</span></th><th><span lang="en">Level</span><span lang="fr">Niveau</span></th><th><span lang="en">When</span><span lang="fr">Quand</span></th><th><span lang="en">What to do</span><span lang="fr">Que faire</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="ui" lang="en">“Price update failure”</span><span class="ui" lang="fr">« Échec de récupération d'un cours »</span></td>
+              <td><span lang="en">Error</span><span lang="fr">Erreur</span></td>
+              <td><span lang="en">The last automatic update of an asset's price failed; the message says why.</span><span lang="fr">La dernière mise à jour automatique du cours d'un actif a échoué ; le message dit pourquoi.</span></td>
+              <td><span lang="en">Check the asset's source and code, the API key. <a href="prices.html#problems">When a price does not update</a></span><span lang="fr">Vérifiez la source et le code de l'actif, la clé d'API. <a href="prices.html#problems">Quand un cours ne se met pas à jour</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Enable Banking authorisation ending soon”</span><span class="ui" lang="fr">« Autorisation Enable Banking bientôt échue »</span></td>
+              <td><span lang="en">Warning, then error once ended</span><span lang="fr">Avertissement, puis erreur une fois échue</span></td>
+              <td><span lang="en">The sync authorisation of a bank ends within 15 days, or has ended.</span><span lang="fr">L'autorisation de synchronisation d'une banque prend fin dans les 15 jours, ou a pris fin.</span></td>
+              <td><span lang="en">Renew it from the page of one of its accounts. <a href="enable-banking.html#renew">Renew the authorisation</a></span><span lang="fr">Renouvelez-la depuis la page d'un de ses comptes. <a href="enable-banking.html#renew">Renouveler l'autorisation</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Held asset without a price this year”</span><span class="ui" lang="fr">« Actif détenu sans cours cette année »</span></td>
+              <td><span lang="en">Warning</span><span lang="fr">Avertissement</span></td>
+              <td><span lang="en">An asset you hold has no price, in any currency, dated this year.</span><span lang="fr">Un actif que vous détenez n'a aucun cours, dans aucune devise, daté de cette année.</span></td>
+              <td><span lang="en">Enter a price or an estimate, or choose an automatic source. <a href="prices.html">Asset prices</a></span><span lang="fr">Saisissez un cours ou une estimation, ou choisissez une source automatique. <a href="prices.html">Cours des actifs</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Automatic price too old”</span><span class="ui" lang="fr">« Cours automatique trop ancien »</span></td>
+              <td><span lang="en">Warning</span><span lang="fr">Avertissement</span></td>
+              <td><span lang="en">An asset with an automatic source has had no new price for more than 7 days.</span><span lang="fr">Un actif à source automatique n'a pas eu de nouveau cours depuis plus de 7 jours.</span></td>
+              <td><span lang="en">Check that automatic updates are on, then the source. <a href="prices.html#updates">Automatic updates</a></span><span lang="fr">Vérifiez que la mise à jour automatique est active, puis la source. <a href="prices.html#updates">Mise à jour automatique</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Budget exceeded this month”</span><span class="ui" lang="fr">« Budget dépassé ce mois-ci »</span></td>
+              <td><span lang="en">Warning</span><span lang="fr">Avertissement</span></td>
+              <td><span lang="en">This month's spending in a category is over its budget target.</span><span lang="fr">Les dépenses du mois dans une catégorie dépassent son objectif.</span></td>
+              <td><span lang="en">“Open” shows the month in Cash flow. <a href="budgets.html#alert">When a budget is exceeded</a></span><span lang="fr">« Ouvrir » montre le mois dans Flux. <a href="budgets.html#alert">Quand un budget est dépassé</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Missing exchange rate”</span><span class="ui" lang="fr">« Taux de change manquant »</span></td>
+              <td><span lang="en">Warning</span><span lang="fr">Avertissement</span></td>
+              <td><span lang="en">Amounts in a currency need a rate from a date on which none is known: they count for zero.</span><span lang="fr">Des montants dans une devise demandent un taux à une date où aucun n'est connu : ils comptent pour zéro.</span></td>
+              <td><span lang="en">Turn on automatic price updates, which fetch the rates too. <a href="currencies.html#missing">Missing rate</a></span><span lang="fr">Activez la mise à jour automatique des cours, qui récupère aussi les taux. <a href="currencies.html#missing">Taux manquant</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Account balance not updated”</span><span class="ui" lang="fr">« Solde de compte pas mis à jour »</span></td>
+              <td><span lang="en">Information</span><span lang="fr">Information</span></td>
+              <td><span lang="en">An open current, savings or card account has no balance, or none for more than 45 days.</span><span lang="fr">Un compte courant, livret ou carte encore ouvert n'a aucun solde, ou aucun depuis plus de 45 jours.</span></td>
+              <td><span lang="en">Import a statement or enter the balance. <a href="balances.html#alert">Balances</a></span><span lang="fr">Importez un relevé ou saisissez le solde. <a href="balances.html#alert">Soldes</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Transactions to categorize”</span><span class="ui" lang="fr">« Mouvements à catégoriser »</span></td>
+              <td><span lang="en">Information</span><span lang="fr">Information</span></td>
+              <td><span lang="en">Transactions of the last 90 days have no category.</span><span lang="fr">Des mouvements des 90 derniers jours n'ont pas de catégorie.</span></td>
+              <td><span lang="en">“Open” goes to Categorization. <a href="categorization.html#todo">Categorize what is left</a></span><span lang="fr">« Ouvrir » mène à la Catégorisation. <a href="categorization.html#todo">Catégoriser ce qui reste</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“Statements to import”</span><span class="ui" lang="fr">« Relevés à importer »</span></td>
+              <td><span lang="en">Information</span><span lang="fr">Information</span></td>
+              <td><span lang="en">The import folder holds files not imported yet.</span><span lang="fr">Le dossier d'import contient des fichiers pas encore importés.</span></td>
+              <td><span lang="en">“Open” goes to Import. <a href="import.html#folder">The import folder</a></span><span lang="fr">« Ouvrir » mène à l'Import. <a href="import.html#folder">Le dossier d'import</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“New version available”</span><span class="ui" lang="fr">« Nouvelle version disponible »</span></td>
+              <td><span lang="en">Information</span><span lang="fr">Information</span></td>
+              <td><span lang="en">A newer version of Paraige is published (checked once a day, if allowed in Settings › About).</span><span lang="fr">Une version plus récente de Paraige est publiée (vérifié une fois par jour, si c'est permis dans Paramètres › À propos).</span></td>
+              <td><span lang="en">“Open” opens the download page. <a href="install.html#updates">Updates</a></span><span lang="fr">« Ouvrir » ouvre la page de téléchargement. <a href="install.html#updates">Mises à jour</a></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">An account that holds assets never warns about its balance: it is worth the value of its assets.</p>
+      <p lang="fr">Un compte qui détient des actifs n'avertit jamais pour son solde : il vaut la valeur de ses actifs.</p>
+
+      <h2 id="settings"><span lang="en">Choose your alerts</span><span lang="fr">Choisir ses alertes</span></h2>
+      <p lang="en"><span class="ui">“Alert settings”</span>, at the top of the page, opens Settings › <span class="ui">“Alerts”</span>: one box per kind of alert, and three thresholds:</p>
+      <p lang="fr"><span class="ui">« Paramètres des alertes »</span>, en haut de la page, ouvre Paramètres › <span class="ui">« Alertes »</span> : une case par type d'alerte, et trois seuils :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Automatic price old after”</span> 3, 7 (by default), 14 or 30 days;</li>
+        <li lang="fr"><span class="ui">« Cours automatique ancien après »</span> 3, 7 (par défaut), 14 ou 30 jours ;</li>
+        <li lang="en"><span class="ui">“Balance old after”</span> 30, 45 (by default), 60 or 90 days;</li>
+        <li lang="fr"><span class="ui">« Solde ancien après »</span> 30, 45 (par défaut), 60 ou 90 jours ;</li>
+        <li lang="en"><span class="ui">“Bank authorisation ending within”</span> 7, 15 (by default), 30 or 45 days.</li>
+        <li lang="fr"><span class="ui">« Autorisation bancaire bientôt échue »</span> 7, 15 (par défaut), 30 ou 45 jours.</li>
+      </ul>
+      <figure>
+        <div class="window"><img data-shot="docs/alerts-settings" src="../assets/img/docs/alerts-settings-en.webp" width="1440" height="901" loading="lazy" alt="Settings, Alerts tab: ten boxes, one per kind of alert, all ticked, and the three thresholds at 7, 45 and 15 days"></div>
+        <figcaption><span lang="en">The ten kinds of alerts and the three thresholds.</span><span lang="fr">Les dix types d'alertes et les trois seuils.</span></figcaption>
+      </figure>
+      <p lang="en">A savings account updated every two months? Choose 90 days rather than ignoring the alert each time.</p>
+      <p lang="fr">Un livret mis à jour tous les deux mois ? Choisissez 90 jours plutôt que d'ignorer l'alerte à chaque fois.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

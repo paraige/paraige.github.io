@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="First steps — Paraige documentation" data-title-fr="Premiers pas — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First steps — Paraige documentation</title>
+  <meta name="description" content="From the welcome screen to a first view of your wealth: owner, bank, account, first statement.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="first-steps">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Getting started</span><span lang="fr">Démarrer</span></p>
+      <h1><span lang="en">First steps</span><span lang="fr">Premiers pas</span></h1>
+      <p class="lede"><span lang="en">From the welcome screen to a first view of your wealth. The welcome screen takes two minutes; describing the rest of your household's accounts takes an evening, and can be done a bit at a time.</span><span lang="fr">De l'écran de bienvenue à une première vue de votre patrimoine. L'écran de bienvenue prend deux minutes ; décrire le reste des comptes du foyer prend une soirée, et peut se faire petit à petit.</span></p>
+      <p lang="en">If some words are new (owner, share, balance…), <a href="concepts.html">Key concepts</a> explains them on one page.</p>
+      <p lang="fr">Si certains mots sont nouveaux (détenteur, quote-part, solde…), <a href="concepts.html">Les notions de Paraige</a> les explique en une page.</p>
+
+      <h2 id="welcome"><span lang="en">The welcome screen</span><span lang="fr">L'écran de bienvenue</span></h2>
+      <p lang="en">The first time, Paraige shows <span class="ui">“Welcome to Paraige”</span> instead of the Home page, with the path of the file where your data will be kept. Three steps, in order:</p>
+      <p lang="fr">La première fois, Paraige affiche <span class="ui">« Bienvenue dans Paraige »</span> à la place de l'Accueil, avec le chemin du fichier où vos données seront gardées. Trois étapes, dans l'ordre :</p>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">“Who do you follow?”</span><span lang="fr">« Qui suivez-vous ? »</span></h3>
+          <p lang="en">Your first name, for example, then <span class="ui">“Create”</span>. This is the first <a href="owners.html">owner</a>; your partner and children come later.</p>
+          <p lang="fr">Votre prénom, par exemple, puis <span class="ui">« Créer »</span>. C'est le premier <a href="owners.html">détenteur</a> ; votre conjoint et vos enfants viendront ensuite.</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Your bank and first account”</span><span lang="fr">« Votre banque et votre premier compte »</span></h3>
+          <p lang="en">The name of the bank, the name of the account (<span class="ui">“Current account”</span> by default) and its type, then <span class="ui">“Create”</span>. The account is in euros and belongs entirely to the owner you just created: both can be changed later in Administration › Accounts.</p>
+          <p lang="fr">Le nom de la banque, le nom du compte (<span class="ui">« Compte courant »</span> par défaut) et son type, puis <span class="ui">« Créer »</span>. Le compte est en euros et appartient entièrement au détenteur que vous venez de créer : les deux se changent ensuite dans Administration › Comptes.</p>
+        </li>
+        <li>
+          <h3><span lang="en">“Your first transactions”</span><span lang="fr">« Vos premiers mouvements »</span></h3>
+          <p lang="en">Download a CSV statement of this account from your bank's website (the last few months), then <span class="ui">“Import a CSV statement”</span>. If Paraige already knows your bank's format, it reads the file straight away; otherwise a wizard helps you describe it, once (<a href="csv-formats.html">CSV formats</a>).</p>
+          <p lang="fr">Téléchargez un relevé CSV de ce compte sur le site de votre banque (les derniers mois), puis <span class="ui">« Importer un relevé CSV »</span>. Si Paraige connaît déjà le format de votre banque, il lit le fichier tout de suite ; sinon, un assistant vous aide à le décrire, une seule fois (<a href="csv-formats.html">Formats CSV</a>).</p>
+        </li>
+      </ol>
+      <p lang="en">Already used Paraige on another computer? Under the steps, <span class="ui">“Restore a backup…”</span> opens one of your backups instead (<a href="backups.html">Backups and data</a>).</p>
+      <p lang="fr">Vous avez déjà utilisé Paraige sur un autre ordinateur ? Sous les étapes, <span class="ui">« Restaurer une sauvegarde… »</span> ouvre plutôt l'une de vos sauvegardes (<a href="backups.html">Sauvegardes et données</a>).</p>
+
+      <figure>
+        <div class="window"><img data-shot="docs/welcome" src="../assets/img/docs/welcome-en.webp" width="1440" height="668" loading="lazy" alt="The welcome screen: the file where the data is kept, then the three steps Who do you follow, Your bank and first account, Your first transactions, and Restore a backup"></div>
+        <figcaption><span lang="en">The welcome screen, on the first launch.</span><span lang="fr">L'écran de bienvenue, au premier lancement.</span></figcaption>
+      </figure>
+
+      <h2 id="describe"><span lang="en">Describe the rest of the household</span><span lang="fr">Décrire le reste du foyer</span></h2>
+      <p lang="en">Everything is described in the <strong>Administration</strong> part of the sidebar. In this order, each step relying on the previous one:</p>
+      <p lang="fr">Tout se décrit dans la partie <strong>Administration</strong> de la barre latérale. Dans cet ordre, chaque étape s'appuyant sur la précédente :</p>
+      <ol>
+        <li lang="en"><strong>The other owners</strong> (Administration › Owners): your partner, your children, anyone whose wealth you follow. <a href="owners.html">Owners and shares</a></li>
+        <li lang="fr"><strong>Les autres détenteurs</strong> (Administration › Détenteurs) : votre conjoint, vos enfants, toute personne dont vous suivez le patrimoine. <a href="owners.html">Détenteurs et quotes-parts</a></li>
+        <li lang="en"><strong>The other accounts</strong> (Administration › Accounts › <span class="ui">“Add an account”</span>): checking accounts, savings, brokerage accounts, cards, cash. For a joint account, give each owner their share (50 / 50, for example). <a href="accounts.html">Banks and accounts</a></li>
+        <li lang="fr"><strong>Les autres comptes</strong> (Administration › Comptes › <span class="ui">« Ajouter un compte »</span>) : comptes courants, livrets, comptes titres, cartes, espèces. Pour un compte joint, donnez à chaque détenteur sa quote-part (50 / 50, par exemple). <a href="accounts.html">Banques et comptes</a></li>
+        <li lang="en"><strong>A balance for each account</strong>: on the account's page, <span class="ui">“Add a balance”</span>, unless your bank's statements give one. The value of an account is its last balance: without one, it counts for nothing. <a href="balances.html">Balances</a></li>
+        <li lang="fr"><strong>Un solde par compte</strong> : sur la page du compte, <span class="ui">« Ajouter un solde »</span>, sauf si les relevés de votre banque en donnent un. La valeur d'un compte est son dernier solde : sans solde, il compte pour rien. <a href="balances.html">Soldes</a></li>
+        <li lang="en"><strong>Your assets</strong> (Administration › Assets): ETFs, stocks, crypto, gold, a house, a car… with their purchases. <a href="assets.html">Assets</a></li>
+        <li lang="fr"><strong>Vos actifs</strong> (Administration › Actifs) : ETF, actions, crypto, or, une maison, une voiture… avec leurs achats. <a href="assets.html">Actifs</a></li>
+        <li lang="en"><strong>Your loans</strong> (Administration › Loans): amount, rate, length and start date are enough to rebuild the schedule. <a href="loans.html">Loans</a></li>
+        <li lang="fr"><strong>Vos emprunts</strong> (Administration › Emprunts) : montant, taux, durée et date de début suffisent à refaire le tableau d'amortissement. <a href="loans.html">Emprunts</a></li>
+      </ol>
+
+      <h2 id="import"><span lang="en">Import, then categorize</span><span lang="fr">Importer, puis catégoriser</span></h2>
+      <p lang="en">Import the statements of the last few months for each account (Transactions › Import). Periods that overlap are not a problem: transactions already imported are set aside. <a href="import.html">Import statements</a></p>
+      <p lang="fr">Importez les relevés des derniers mois de chaque compte (Mouvements › Import). Des périodes qui se chevauchent ne posent pas de problème : les mouvements déjà importés sont écartés. <a href="import.html">Importer des relevés</a></p>
+      <p lang="en">Then open Transactions › Categorization: <span class="ui">“To categorize”</span> groups what Paraige could not categorize on its own, label by label. Confirm its suggestions, create a rule for what comes back every month. The first time takes a while; afterwards, most transactions are categorized as soon as they are imported. <a href="categorization.html">Categories and rules</a></p>
+      <p lang="fr">Ouvrez ensuite Mouvements › Catégorisation : <span class="ui">« À catégoriser »</span> regroupe, libellé par libellé, ce que Paraige n'a pas pu catégoriser seul. Validez ses propositions, créez une règle pour ce qui revient chaque mois. La première fois prend un moment ; ensuite, la plupart des mouvements sont catégorisés dès l'import. <a href="categorization.html">Catégories et règles</a></p>
+
+      <h2 id="look"><span lang="en">Look at the result</span><span lang="fr">Regarder le résultat</span></h2>
+      <ul>
+        <li lang="en"><a href="home.html">Home</a>: net worth, gross wealth and debts, for the household or one owner.</li>
+        <li lang="fr"><a href="home.html">Accueil</a> : patrimoine net, brut et dettes, pour le foyer ou un détenteur.</li>
+        <li lang="en"><a href="cashflow.html">Cash flow</a>: the month's income and spending, by category.</li>
+        <li lang="fr"><a href="cashflow.html">Flux</a> : les revenus et dépenses du mois, par catégorie.</li>
+        <li lang="en"><a href="recap.html">Recap</a>: the year on one screen.</li>
+        <li lang="fr"><a href="recap.html">Récap</a> : l'année sur un écran.</li>
+      </ul>
+      <figure>
+        <div class="window">
+          <img data-shot="home" src="../assets/img/home-en.webp" width="1440" height="901" loading="lazy"
+               alt="Home page of Paraige for a fictitious household: net worth, gross wealth, debts and breakdown">
+        </div>
+        <figcaption><span lang="en">The Home page of a fictitious household, Camille and Thomas.</span><span lang="fr">L'Accueil d'un foyer fictif, Camille et Thomas.</span></figcaption>
+      </figure>
+
+      <h2 id="later"><span lang="en">What can wait</span><span lang="fr">Ce qui peut attendre</span></h2>
+      <p lang="en">None of this is needed to start; come back to it once the basics are in place:</p>
+      <p lang="fr">Rien de tout cela n'est nécessaire pour commencer ; revenez-y une fois l'essentiel en place :</p>
+      <ul>
+        <li lang="en"><a href="prices.html">Automatic prices</a> for your ETFs, stocks, crypto and metals.</li>
+        <li lang="fr">Les <a href="prices.html">cours automatiques</a> de vos ETF, actions, crypto et métaux.</li>
+        <li lang="en"><a href="budgets.html">Budget targets</a>, <a href="recurring.html">fixed charges</a> and <a href="holidays.html">holidays</a>.</li>
+        <li lang="fr">Les <a href="budgets.html">objectifs budgétaires</a>, les <a href="recurring.html">frais fixes</a> et les <a href="holidays.html">vacances</a>.</li>
+        <li lang="en"><a href="enable-banking.html">Bank sync</a>, to fetch transactions without downloading statements.</li>
+        <li lang="fr">La <a href="enable-banking.html">synchronisation bancaire</a>, pour faire venir les mouvements sans télécharger de relevés.</li>
+        <li lang="en">The <a href="projection.html">projection</a> of your wealth, and the <a href="assistant.html">assistant</a>.</li>
+        <li lang="fr">La <a href="projection.html">projection</a> de votre patrimoine, et l'<a href="assistant.html">assistant</a>.</li>
+        <li lang="en"><a href="security.html">Encrypting the database</a>, if other people use this computer.</li>
+        <li lang="fr">Le <a href="security.html">chiffrement de la base</a>, si d'autres personnes utilisent cet ordinateur.</li>
+      </ul>
+
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Find your rhythm</span><span lang="fr">Trouver son rythme</span></p>
+        <p lang="en">Once everything is described, using Paraige comes down to importing your statements once a week or once a month, and categorizing the few transactions left. Asset prices catch up on their own, once automatic prices are set up.</p>
+        <p lang="fr">Une fois tout décrit, se servir de Paraige revient à importer vos relevés une fois par semaine ou par mois, et à catégoriser les quelques mouvements qui restent. Les cours des actifs se mettent à jour tout seuls, une fois les cours automatiques réglés.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.2.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.2.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Cash flow — Paraige documentation" data-title-fr="Flux — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cash flow — Paraige documentation</title>
+  <meta name="description" content="The month&#x27;s income and spending by category, spending per day and budget targets.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="cashflow">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Understand</span><span lang="fr">Comprendre</span></p>
+      <h1><span lang="en">Cash flow</span><span lang="fr">Flux</span></h1>
+      <p class="lede"><span lang="en">The month's income and spending by category, spending per day and budget targets.</span><span lang="fr">Revenus et dépenses du mois par catégorie, dépenses par jour et objectifs budgétaires.</span></p>
+      <p lang="en">Pages › <span class="ui">“Cash flow”</span> answers, for one month: what came in, what went out, and where it went.</p>
+      <p lang="fr">Pages › <span class="ui">« Flux »</span> répond, pour un mois : ce qui est entré, ce qui est sorti, et où c'est parti.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/cashflow" src="../assets/img/docs/cashflow-en.webp" width="1440" height="901" loading="lazy" alt="Cash flow for November 2026: in, out and difference, the flows of the month from salary to the expenses and the surplus, the categories, spending per day and budget targets"></div>
+        <figcaption><span lang="en">A month: the salary on the left, the expenses on the right, and what is left over.</span><span lang="fr">Un mois : le salaire à gauche, les dépenses à droite, et ce qui reste.</span></figcaption>
+      </figure>
+
+      <h2 id="month"><span lang="en">Choose the month and the owner</span><span lang="fr">Choisir le mois et le détenteur</span></h2>
+      <p lang="en">The arrows at the top, or the <kbd>←</kbd> and <kbd>→</kbd> keys, change the month; <span class="ui">“Today”</span> comes back to the current one. <span class="ui">“Owner”</span> shows the whole household or one person: that person's accounts only, each amount multiplied by their share.</p>
+      <p lang="fr">Les flèches du haut, ou les touches <kbd>←</kbd> et <kbd>→</kbd>, changent de mois ; <span class="ui">« Aujourd'hui »</span> revient au mois en cours. <span class="ui">« Détenteur »</span> montre le foyer entier ou une personne : ses comptes seulement, chaque montant multiplié par sa part.</p>
+
+      <h2 id="totals"><span lang="en">In, out, difference</span><span lang="fr">Entrées, sorties, différence</span></h2>
+      <p lang="en">The three tiles add up the month, by category:</p>
+      <p lang="fr">Les trois tuiles font le compte du mois, par catégorie :</p>
+      <ul>
+        <li lang="en">each category is netted: a refund cancels part of the purchase in the same category; a category whose money mostly comes in is an income, otherwise an expense;</li>
+        <li lang="fr">chaque catégorie est compensée : un remboursement annule une partie de l'achat dans la même catégorie ; une catégorie dont l'argent entre surtout est un revenu, sinon une dépense ;</li>
+        <li lang="en">transfers between your own accounts cancel out in the household view, as long as both legs have the same category (“Internal transfer”, ticked <span class="ui">“Transfer”</span>);</li>
+        <li lang="fr">les virements entre vos propres comptes s'annulent dans la vue du foyer, du moment que les deux côtés ont la même catégorie (« Virement interne », cochée <span class="ui">« Virement »</span>) ;</li>
+        <li lang="en">money put on a savings account or a brokerage account is an outflow here, under its category (“Savings”): it left the current accounts. The <a href="recap.html">Recap</a> counts it as savings, not as spending;</li>
+        <li lang="fr">l'argent versé sur un livret ou un PEA est une sortie ici, sous sa catégorie (« Épargne ») : il a quitté les comptes courants. Le <a href="recap.html">Récap</a> le compte comme de l'épargne, pas comme une dépense ;</li>
+        <li lang="en">uncategorized transactions count under <span class="ui">“Uncategorized”</span>; amounts in another currency are converted at the rate of their day.</li>
+        <li lang="fr">les mouvements non catégorisés comptent sous <span class="ui">« Non catégorisé »</span> ; les montants dans une autre devise sont convertis au taux de leur jour.</li>
+      </ul>
+
+      <h2 id="flows"><span lang="en">The flows of the month</span><span lang="fr">Les flux du mois</span></h2>
+      <p lang="en"><span class="ui">“Flows of the month”</span> draws the money from the incomes, on the left, through the month's budget, to the expenses, on the right. What is left is the <span class="ui">“Surplus”</span>; when more went out than came in, a <span class="ui">“Deficit”</span> appears on the left. The seven largest categories of each side are shown on their own, the small ones are grouped under <span class="ui">“Others”</span>. The expand button opens a larger view.</p>
+      <p lang="fr"><span class="ui">« Flux du mois »</span> dessine l'argent depuis les revenus, à gauche, à travers le budget du mois, jusqu'aux dépenses, à droite. Ce qui reste est l'<span class="ui">« Excédent »</span> ; quand il est sorti plus qu'entré, un <span class="ui">« Déficit »</span> apparaît à gauche. Les sept plus grosses catégories de chaque côté sont montrées seules, les petites sont regroupées sous <span class="ui">« Autres »</span>. Le bouton d'agrandissement ouvre une vue plus grande.</p>
+      <p lang="en">On the right, every category with its amount, incomes then expenses. <span class="ui">“Fixed / other”</span> splits the expenses into two rings: <span class="ui">“Fixed expenses”</span> (the categories ticked “Fixed”) and <span class="ui">“Other expenses”</span>. <a href="recurring.html">Fixed charges</a></p>
+      <p lang="fr">À droite, chaque catégorie avec son montant, revenus puis dépenses. <span class="ui">« Fixes / autres »</span> partage les dépenses en deux anneaux : <span class="ui">« Dépenses fixes »</span> (les catégories cochées « Fixe ») et <span class="ui">« Autres dépenses »</span>. <a href="recurring.html">Frais fixes</a></p>
+
+      <h2 id="drill"><span lang="en">See the transactions behind a figure</span><span lang="fr">Voir les mouvements derrière un chiffre</span></h2>
+      <p lang="en">Click a flow, a category, a slice or a day: its transactions appear under <span class="ui">“Spending per day”</span>, in the usual list. Select some to change their category on the spot; click again to fold the list. <a href="transactions.html#bulk">Several at once</a></p>
+      <p lang="fr">Cliquez sur un flux, une catégorie, une part d'anneau ou un jour : ses mouvements apparaissent sous <span class="ui">« Dépenses par jour »</span>, dans la liste habituelle. Sélectionnez-en pour changer leur catégorie sur place ; cliquez à nouveau pour replier la liste. <a href="transactions.html#bulk">Plusieurs à la fois</a></p>
+
+      <h2 id="days"><span lang="en">Spending per day</span><span lang="fr">Dépenses par jour</span></h2>
+      <p lang="en">One square per day of the month, darker or lighter depending on what went out that day, compared with the other spending days of the month. Hover over a square for the amount and the number of transactions; click it to see them.</p>
+      <p lang="fr">Un carré par jour du mois, plus ou moins foncé selon ce qui est sorti ce jour-là, comparé aux autres jours de dépense du mois. Survolez un carré pour le montant et le nombre de mouvements ; cliquez dessus pour les voir.</p>
+
+      <h2 id="budgets"><span lang="en">Budget targets</span><span lang="fr">Objectifs budgétaires</span></h2>
+      <p lang="en">When targets are set, the last section compares each one with the month's spending: spent, budget, difference, progress in red beyond 100 %. <a href="budgets.html">Budget targets</a></p>
+      <p lang="fr">Quand des objectifs sont fixés, la dernière section compare chacun aux dépenses du mois : réalisé, budget, écart, avancement en rouge au-delà de 100 %. <a href="budgets.html">Objectifs budgétaires</a></p>
+      <p lang="en">“Spending per day” and “Budget targets” can be folded with their arrow. Whether they start open or folded is set in Settings › General (<span class="ui">“Collapsible sections open by default”</span>).</p>
+      <p lang="fr">« Dépenses par jour » et « Objectifs budgétaires » se replient avec leur flèche. Leur état au départ, ouvertes ou repliées, se règle dans Paramètres › Général (<span class="ui">« Sections repliables ouvertes par défaut »</span>).</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Fixed charges — Paraige documentation" data-title-fr="Frais fixes — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixed charges — Paraige documentation</title>
+  <meta name="description" content="Follow the spending that comes back every month: rent, subscriptions, insurance.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="recurring">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Fixed charges</span><span lang="fr">Frais fixes</span></h1>
+      <p class="lede"><span lang="en">Follow the spending that comes back every month: rent, subscriptions, insurance.</span><span lang="fr">Suivre les dépenses qui reviennent chaque mois : loyer, abonnements, assurances.</span></p>
+      <p lang="en">Pages › <span class="ui">“Fixed charges”</span> shows the month as a calendar: each payment of the chosen categories on the day it was booked. At a glance: what has already gone out, what is still to come, and what each charge costs over the year.</p>
+      <p lang="fr">Pages › <span class="ui">« Frais fixes »</span> montre le mois sous forme de calendrier : chaque paiement des catégories choisies au jour où il a été débité. D'un coup d'œil : ce qui est déjà parti, ce qui reste à venir, et ce que coûte chaque charge sur l'année.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/recurring" src="../assets/img/docs/recurring-en.webp" width="1440" height="901" loading="lazy" alt="Fixed charges for November 2026: filters, the chosen categories, and a calendar with each payment, its bank, amount, label and total since January"></div>
+        <figcaption><span lang="en">A month of fixed charges: each card gives the amount and the total of the same payment since January 1st.</span><span lang="fr">Un mois de frais fixes : chaque carte donne le montant et le cumul du même paiement depuis le 1er janvier.</span></figcaption>
+      </figure>
+
+      <h2 id="categories"><span lang="en">Which categories</span><span lang="fr">Quelles catégories</span></h2>
+      <p lang="en">By default, the page shows the categories ticked <span class="ui">“Fixed”</span> in Administration › Categories: loan payments, energy, insurance, subscriptions… <a href="categorization.html#categories">The four flags of a category</a></p>
+      <p lang="fr">Par défaut, la page montre les catégories cochées <span class="ui">« Fixe »</span> dans Administration › Catégories : échéances d'emprunt, énergie, assurances, abonnements… <a href="categorization.html#categories">Les quatre cases d'une catégorie</a></p>
+      <p lang="en">The choice can be changed on the page, and is kept for the next time:</p>
+      <p lang="fr">Le choix se modifie sur la page, et il est gardé pour la fois suivante :</p>
+      <ul>
+        <li lang="en">the cross on a category removes it; <span class="ui">“Add a category…”</span> adds one (taxes, the canteen, pocket money: anything that comes back);</li>
+        <li lang="fr">la croix d'une catégorie la retire ; <span class="ui">« Ajouter une catégorie… »</span> en ajoute une (impôts, cantine, argent de poche : tout ce qui revient) ;</li>
+        <li lang="en"><span class="ui">“Fixed charges”</span> goes back to the categories ticked “Fixed”; <span class="ui">“All”</span> and <span class="ui">“None”</span> take every category or none.</li>
+        <li lang="fr"><span class="ui">« Frais fixes »</span> revient aux catégories cochées « Fixe » ; <span class="ui">« Toutes »</span> et <span class="ui">« Aucune »</span> prennent toutes les catégories ou aucune.</li>
+      </ul>
+      <p lang="en">The <span class="ui">“Owner”</span> and <span class="ui">“Account”</span> filters narrow the calendar. With one owner, each amount is that person's share: half of a rent paid from a joint account held 50/50.</p>
+      <p lang="fr">Les filtres <span class="ui">« Détenteur »</span> et <span class="ui">« Compte »</span> resserrent le calendrier. Avec un seul détenteur, chaque montant est la part de cette personne : la moitié d'un loyer payé depuis un compte joint détenu à 50/50.</p>
+
+      <h2 id="calendar"><span lang="en">The calendar</span><span lang="fr">Le calendrier</span></h2>
+      <p lang="en">The arrows change the month; <span class="ui">“Today”</span> comes back to the current one. Each card shows the bank, the amount, the label and <span class="ui">“year: …”</span>: the total since January 1st of the payments with the same label, so the yearly cost of a subscription is right there. Click a card to open the <a href="transactions.html#details">details of the transaction</a>.</p>
+      <p lang="fr">Les flèches changent de mois ; <span class="ui">« Aujourd'hui »</span> revient au mois en cours. Chaque carte montre la banque, le montant, le libellé et <span class="ui">« cumul : … »</span> : le total depuis le 1er janvier des paiements au même libellé, pour avoir sous les yeux le coût annuel d'un abonnement. Cliquez sur une carte pour ouvrir le <a href="transactions.html#details">détail du mouvement</a>.</p>
+      <p lang="en">Below, the <span class="ui">“Summary”</span> gives per category the <span class="ui">“Month”</span>, the <span class="ui">“Previous month”</span> and the <span class="ui">“Year to date”</span>: a charge that jumps from one month to the next shows up here.</p>
+      <p lang="fr">Dessous, le <span class="ui">« Récapitulatif »</span> donne par catégorie le <span class="ui">« Mois »</span>, le <span class="ui">« Mois précédent »</span> et le <span class="ui">« Cumul annuel »</span> : une charge qui grimpe d'un mois sur l'autre se repère ici.</p>
+
+      <h2 id="elsewhere"><span lang="en">Elsewhere in Paraige</span><span lang="fr">Ailleurs dans Paraige</span></h2>
+      <ul>
+        <li lang="en"><a href="cashflow.html">Cash flow</a>: the <span class="ui">“Fixed / other”</span> view splits the month's spending between fixed charges and the rest.</li>
+        <li lang="fr"><a href="cashflow.html">Flux</a> : la vue <span class="ui">« Fixes / autres »</span> partage les dépenses du mois entre frais fixes et le reste.</li>
+        <li lang="en"><a href="holidays.html">Holidays</a>: fixed charges paid during a trip are not counted in its cost. The rent stays the rent, even on holiday.</li>
+        <li lang="fr"><a href="holidays.html">Vacances</a> : les frais fixes payés pendant un séjour ne comptent pas dans son coût. Le loyer reste le loyer, même en vacances.</li>
+      </ul>
+      <p lang="en">These two follow the categories ticked “Fixed”, not the choice made on this page.</p>
+      <p lang="fr">Ces deux-là suivent les catégories cochées « Fixe », pas le choix fait sur cette page.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

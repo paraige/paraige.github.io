@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Install and update — Paraige documentation" data-title-fr="Installer et mettre à jour — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install and update — Paraige documentation</title>
+  <meta name="description" content="Download Paraige, first launch on macOS, Windows and Linux, updates.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="install">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Getting started</span><span lang="fr">Démarrer</span></p>
+      <h1><span lang="en">Install and update</span><span lang="fr">Installer et mettre à jour</span></h1>
+      <p class="lede"><span lang="en">Paraige is a free desktop app for macOS, Windows and Linux. It installs in a minute, keeps your data in a folder of your own, and updates when you decide.</span><span lang="fr">Paraige est une application de bureau gratuite pour macOS, Windows et Linux. Elle s'installe en une minute, garde vos données dans un dossier à vous, et se met à jour quand vous le décidez.</span></p>
+
+      <h2 id="download"><span lang="en">Download</span><span lang="fr">Télécharger</span></h2>
+      <p lang="en">Every version is published on the <a href="https://github.com/paraige/paraige/releases/latest">releases page of Paraige on GitHub</a>. Take the file for your system:</p>
+      <p lang="fr">Chaque version est publiée sur la <a href="https://github.com/paraige/paraige/releases/latest">page des versions de Paraige sur GitHub</a>. Prenez le fichier de votre système :</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th><span lang="en">System</span><span lang="fr">Système</span></th><th><span lang="en">Requirements</span><span lang="fr">Configuration</span></th><th><span lang="en">File</span><span lang="fr">Fichier</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>macOS</td><td><span lang="en">macOS 13 or later, Apple processor (M1 and later)</span><span lang="fr">macOS 13 ou plus, processeur Apple (M1 et suivants)</span></td><td><code>Paraige-X.Y.Z-macos-arm64.dmg</code></td></tr>
+            <tr><td>Windows</td><td><span lang="en">Windows 10 or 11, 64-bit (x86_64)</span><span lang="fr">Windows 10 ou 11, 64 bits (x86_64)</span></td><td><code>Paraige-X.Y.Z-windows-x86_64.zip</code></td></tr>
+            <tr><td>Linux</td><td><span lang="en">64-bit (x86_64): Ubuntu 20.04, Debian 11, Fedora 32 and later</span><span lang="fr">64 bits (x86_64) : Ubuntu 20.04, Debian 11, Fedora 32 et plus récents</span></td><td><code>Paraige-X.Y.Z-linux-x86_64.tar.gz</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">X.Y.Z is the version number. Macs with an Intel processor are not supported.</p>
+      <p lang="fr">X.Y.Z est le numéro de version. Les Mac à processeur Intel ne sont pas pris en charge.</p>
+
+      <h2 id="first-launch"><span lang="en">First launch</span><span lang="fr">Premier lancement</span></h2>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Why does the system warn me?</span><span lang="fr">Pourquoi le système m'avertit-il ?</span></p>
+        <p lang="en">Paraige is not signed with a paid developer certificate (Apple, Microsoft). The system does not know its author, so it asks you to confirm the first time. The source code is public, and you can check that the file you downloaded is the one that was published (<a href="#verify">see below</a>).</p>
+        <p lang="fr">Paraige n'est pas signée avec un certificat de développeur payant (Apple, Microsoft). Le système ne connaît donc pas son auteur et vous demande de confirmer la première fois. Le code source est public, et vous pouvez vérifier que le fichier téléchargé est bien celui qui a été publié (<a href="#verify">voir plus bas</a>).</p>
+      </aside>
+
+      <h3 id="macos">macOS</h3>
+      <ol>
+        <li lang="en">Open the <code>.dmg</code> file and drag Paraige to the Applications folder.</li>
+        <li lang="fr">Ouvrez le fichier <code>.dmg</code> et glissez Paraige dans le dossier Applications.</li>
+        <li lang="en">In Applications, right-click (or Control-click) Paraige › <span class="ui">“Open”</span>, then <span class="ui">“Open”</span> again in the warning.</li>
+        <li lang="fr">Dans Applications, faites un clic droit (ou Ctrl-clic) sur Paraige › <span class="ui">« Ouvrir »</span>, puis <span class="ui">« Ouvrir »</span> à nouveau dans l'avertissement.</li>
+        <li lang="en">If macOS offers no <span class="ui">“Open”</span> button (macOS 15 and later): go to System Settings › Privacy &amp; Security, scroll to the message about Paraige and click <span class="ui">“Open Anyway”</span>.</li>
+        <li lang="fr">Si macOS ne propose pas <span class="ui">« Ouvrir »</span> (macOS 15 et plus) : ouvrez Réglages Système › Confidentialité et sécurité, descendez jusqu'au message sur Paraige et cliquez sur <span class="ui">« Ouvrir quand même »</span>.</li>
+      </ol>
+      <p lang="en">After that, Paraige opens like any other app.</p>
+      <p lang="fr">Ensuite, Paraige s'ouvre comme n'importe quelle application.</p>
+
+      <h3 id="windows">Windows</h3>
+      <ol>
+        <li lang="en">Extract the <code>.zip</code> file into a folder of your own (Documents, for example): right-click › <span class="ui">“Extract All…”</span>.</li>
+        <li lang="fr">Décompressez le fichier <code>.zip</code> dans un dossier à vous (Documents, par exemple) : clic droit › <span class="ui">« Extraire tout… »</span>.</li>
+        <li lang="en">Run <code>paraige.exe</code>.</li>
+        <li lang="fr">Lancez <code>paraige.exe</code>.</li>
+        <li lang="en">If SmartScreen shows <span class="ui">“Windows protected your PC”</span>: <span class="ui">“More info”</span> › <span class="ui">“Run anyway”</span>.</li>
+        <li lang="fr">Si SmartScreen affiche <span class="ui">« Windows a protégé votre ordinateur »</span> : <span class="ui">« Informations complémentaires »</span> › <span class="ui">« Exécuter quand même »</span>.</li>
+      </ol>
+      <p lang="en"><code>paraige-mcp.exe</code>, next to it, is only used to connect an <a href="assistant.html">assistant</a>: you do not need to run it.</p>
+      <p lang="fr"><code>paraige-mcp.exe</code>, à côté, ne sert qu'à brancher un <a href="assistant.html">assistant</a> : vous n'avez pas à le lancer.</p>
+
+      <h3 id="linux">Linux</h3>
+      <ol>
+        <li lang="en">Extract the archive: <code>tar -xzf Paraige-X.Y.Z-linux-x86_64.tar.gz</code></li>
+        <li lang="fr">Décompressez l'archive : <code>tar -xzf Paraige-X.Y.Z-linux-x86_64.tar.gz</code></li>
+        <li lang="en">Run <code>./paraige</code> from the folder you get.</li>
+        <li lang="fr">Lancez <code>./paraige</code> depuis le dossier obtenu.</li>
+      </ol>
+      <p lang="en">To have Paraige in the application menu, copy the files provided:</p>
+      <p lang="fr">Pour avoir Paraige dans le menu des applications, copiez les fichiers fournis :</p>
+      <pre><code>mkdir -p ~/.local/bin ~/.local/share/applications ~/.local/share/icons/hicolor/256x256/apps
+cp paraige paraige-mcp ~/.local/bin/
+cp paraige.desktop ~/.local/share/applications/
+cp paraige.png ~/.local/share/icons/hicolor/256x256/apps/</code></pre>
+      <p lang="en">Paraige needs the libraries found on any Linux desktop: X11 (<code>libxcb1</code>, <code>libxkbcommon0</code>, <code>libxkbcommon-x11-0</code>), fontconfig and a Vulkan driver (Mesa). To keep keys in the system keyring (database encryption, API keys), it needs GNOME Keyring or KWallet.</p>
+      <p lang="fr">Paraige a besoin des bibliothèques présentes sur tout bureau Linux : X11 (<code>libxcb1</code>, <code>libxkbcommon0</code>, <code>libxkbcommon-x11-0</code>), fontconfig et un pilote Vulkan (Mesa). Pour garder des clés dans le trousseau du système (chiffrement de la base, clés d'API), il lui faut GNOME Keyring ou KWallet.</p>
+
+      <h3 id="verify"><span lang="en">Check the download (optional)</span><span lang="fr">Vérifier le téléchargement (facultatif)</span></h3>
+      <p lang="en">Next to the packages, the <code>SHA256SUMS</code> file gives the fingerprint of each one. Compute the fingerprint of your file and compare it with its line in <code>SHA256SUMS</code>:</p>
+      <p lang="fr">À côté des paquets, le fichier <code>SHA256SUMS</code> donne l'empreinte de chacun. Calculez l'empreinte de votre fichier et comparez-la à sa ligne dans <code>SHA256SUMS</code> :</p>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td>macOS</td><td><code>shasum -a 256 Paraige-X.Y.Z-macos-arm64.dmg</code></td></tr>
+            <tr><td>Linux</td><td><code>sha256sum Paraige-X.Y.Z-linux-x86_64.tar.gz</code></td></tr>
+            <tr><td>Windows (PowerShell)</td><td><code>Get-FileHash Paraige-X.Y.Z-windows-x86_64.zip</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">The two must be identical (Windows shows it in capitals: case does not matter).</p>
+      <p lang="fr">Les deux doivent être identiques (Windows l'affiche en majuscules : peu importe).</p>
+
+      <h2 id="data"><span lang="en">Where your data is</span><span lang="fr">Où sont vos données</span></h2>
+      <p lang="en">Paraige keeps everything in a <code>Paraige</code> folder of your user account:</p>
+      <p lang="fr">Paraige range tout dans un dossier <code>Paraige</code> de votre compte utilisateur :</p>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td>macOS</td><td><code>~/Library/Application Support/Paraige</code></td></tr>
+            <tr><td>Windows</td><td><code>%APPDATA%\Paraige</code> <span class="muted"><span lang="en">(C:\Users\<em>you</em>\AppData\Roaming\Paraige)</span><span lang="fr">(C:\Users\<em>vous</em>\AppData\Roaming\Paraige)</span></span></td></tr>
+            <tr><td>Linux</td><td><code>~/.local/share/Paraige</code> <span class="muted"><span lang="en">(or <code>$XDG_DATA_HOME/Paraige</code>)</span><span lang="fr">(ou <code>$XDG_DATA_HOME/Paraige</code>)</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">In it:</p>
+      <p lang="fr">On y trouve :</p>
+      <ul>
+        <li lang="en"><code>paraige.db</code>: all your data (owners, accounts, transactions, assets, loans, settings). This is the file to protect and to back up.</li>
+        <li lang="fr"><code>paraige.db</code> : toutes vos données (détenteurs, comptes, mouvements, actifs, emprunts, réglages). C'est le fichier à protéger et à sauvegarder.</li>
+        <li lang="en"><code>local.json</code>: what belongs to this computer only (API keys, price programs, bank sync).</li>
+        <li lang="fr"><code>local.json</code> : ce qui n'appartient qu'à cet ordinateur (clés d'API, programmes de cours, synchronisation bancaire).</li>
+        <li lang="en"><code>backups/</code>: the automatic backups (<a href="backups.html">Backups and data</a>).</li>
+        <li lang="fr"><code>backups/</code> : les sauvegardes automatiques (<a href="backups.html">Sauvegardes et données</a>).</li>
+        <li lang="en"><code>logs/</code>: the logs, useful to report a problem.</li>
+        <li lang="fr"><code>logs/</code> : les journaux, utiles pour signaler un problème.</li>
+        <li lang="en"><code>scripts/</code>: your own price scripts, if you add some.</li>
+        <li lang="fr"><code>scripts/</code> : vos propres scripts de cours, si vous en ajoutez.</li>
+      </ul>
+      <p lang="en">Settings › About shows these folders (<span class="ui">“Data folder”</span>, <span class="ui">“Logs”</span>), each with an <span class="ui">“Open”</span> button. The welcome screen also gives the path of the database.</p>
+      <p lang="fr">Paramètres › À propos affiche ces dossiers (<span class="ui">« Dossier des données »</span>, <span class="ui">« Journaux »</span>), chacun avec un bouton <span class="ui">« Ouvrir »</span>. L'écran de bienvenue donne aussi le chemin de la base.</p>
+
+      <h2 id="updates"><span lang="en">Updates</span><span lang="fr">Mises à jour</span></h2>
+      <p lang="en">Paraige asks GitHub for the number of the latest version when it starts, then once a day while it is open. Nothing else is sent: neither your data nor any identifier.</p>
+      <p lang="fr">Paraige demande à GitHub le numéro de la dernière version au démarrage, puis une fois par jour tant qu'elle est ouverte. Rien d'autre n'est envoyé : ni vos données, ni identifiant.</p>
+      <p lang="en">When a newer version exists, a banner <span class="ui">“Paraige X.Y.Z is available.”</span> appears on the Home page, with <span class="ui">“Download”</span> and <span class="ui">“Later”</span>, and the alert <span class="ui">“New version available”</span> reminds you of it. Settings › About › <span class="ui">“New versions”</span> shows the result of the last check, offers <span class="ui">“Check now”</span>, and lets you turn the check off (<span class="ui">“Check every day whether a new version is available”</span>).</p>
+      <p lang="fr">Quand une version plus récente existe, un bandeau <span class="ui">« Paraige X.Y.Z est disponible. »</span> s'affiche sur l'Accueil, avec <span class="ui">« Télécharger »</span> et <span class="ui">« Plus tard »</span>, et l'alerte <span class="ui">« Nouvelle version disponible »</span> le rappelle. Paramètres › À propos › <span class="ui">« Nouvelles versions »</span> montre le résultat de la dernière vérification, propose <span class="ui">« Vérifier maintenant »</span>, et permet de couper la vérification (<span class="ui">« Vérifier chaque jour si une nouvelle version est disponible »</span>).</p>
+
+      <h3 id="install-update"><span lang="en">Install a new version</span><span lang="fr">Installer une nouvelle version</span></h3>
+      <ol>
+        <li lang="en">Quit Paraige.</li>
+        <li lang="fr">Quittez Paraige.</li>
+        <li lang="en">Install the new version like the first one: on macOS, drag it to Applications and choose <span class="ui">“Replace”</span>; on Windows and Linux, extract it in place of the old one.</li>
+        <li lang="fr">Installez la nouvelle version comme la première : sur macOS, glissez-la dans Applications et choisissez <span class="ui">« Remplacer »</span> ; sur Windows et Linux, décompressez-la à la place de l'ancienne.</li>
+        <li lang="en">Start Paraige again. Your data is not inside the app but in the data folder: it stays as it was.</li>
+        <li lang="fr">Relancez Paraige. Vos données ne sont pas dans l'application mais dans le dossier de données : elles restent telles quelles.</li>
+      </ol>
+      <p lang="en">If a new version changes the structure of the database, Paraige first keeps a copy of it in <code>backups/</code> (<code>paraige-before-v…</code>).</p>
+      <p lang="fr">Si une nouvelle version change la structure de la base, Paraige en garde d'abord une copie dans <code>backups/</code> (<code>paraige-before-v…</code>).</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">macOS asks again for the keychain</span><span lang="fr">macOS redemande l'accès au trousseau</span></p>
+        <p lang="en">If your database is encrypted with the keychain, or if keys are stored in it, macOS asks after each update whether Paraige may use them: enter your session password and choose <span class="ui">“Always Allow”</span>. macOS recognises apps by their signature, and an unsigned app gets a new one with every version.</p>
+        <p lang="fr">Si votre base est chiffrée avec le trousseau, ou si des clés y sont rangées, macOS demande après chaque mise à jour si Paraige peut s'en servir : saisissez le mot de passe de votre session et choisissez <span class="ui">« Toujours autoriser »</span>. macOS reconnaît les applications à leur signature, et une application non signée en change à chaque version.</p>
+      </aside>
+
+      <h2 id="uninstall"><span lang="en">Uninstall</span><span lang="fr">Désinstaller</span></h2>
+      <p lang="en">Delete the app: Paraige in Applications on macOS; the extracted folder on Windows and Linux (and the files copied to <code>~/.local</code>, if you did). The data folder stays: to erase everything, delete it too, after keeping a backup somewhere if you might come back.</p>
+      <p lang="fr">Supprimez l'application : Paraige dans Applications sur macOS ; le dossier décompressé sur Windows et Linux (et les fichiers copiés dans <code>~/.local</code>, si vous l'avez fait). Le dossier de données reste : pour tout effacer, supprimez-le aussi, après avoir gardé une sauvegarde ailleurs si vous pourriez revenir.</p>
+      <p lang="en">Keys Paraige stored in the system keyring are listed under <code>me.grison.paraige</code>: delete them in Keychain Access (macOS), Credential Manager (Windows) or Seahorse / KWalletManager (Linux).</p>
+      <p lang="fr">Les clés que Paraige a rangées dans le trousseau du système portent le nom <code>me.grison.paraige</code> : supprimez-les dans Trousseaux d'accès (macOS), le Gestionnaire d'identification (Windows) ou Seahorse / KWalletManager (Linux).</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

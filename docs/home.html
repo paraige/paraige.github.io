@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Home — Paraige documentation" data-title-fr="Accueil — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — Paraige documentation</title>
+  <meta name="description" content="Net worth at a glance: gross, debts, breakdown, and what needs your attention.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Understand</span><span lang="fr">Comprendre</span></p>
+      <h1><span lang="en">Home</span><span lang="fr">Accueil</span></h1>
+      <p class="lede"><span lang="en">Net worth at a glance: gross, debts, breakdown, and what needs your attention.</span><span lang="fr">Le patrimoine net d'un coup d'œil : brut, dettes, répartition, et ce qui demande votre attention.</span></p>
+      <p lang="en">Home is the first page Paraige opens: where the household stands today.</p>
+      <p lang="fr">L'Accueil est la première page qu'ouvre Paraige : où en est le foyer aujourd'hui.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/home" src="../assets/img/docs/home-en.webp" width="1440" height="901" loading="lazy" alt="Home: net worth, gross wealth and debts, then the table of what is owned by type with the debts, and the gross breakdown as a ring chart"></div>
+        <figcaption><span lang="en">Net worth, what makes it up, and its breakdown.</span><span lang="fr">Le patrimoine net, ce qui le compose, et sa répartition.</span></figcaption>
+      </figure>
+
+      <h2 id="figures"><span lang="en">The three figures</span><span lang="fr">Les trois chiffres</span></h2>
+      <ul>
+        <li lang="en"><span class="ui">“Gross wealth”</span>: everything owned. Each account at its latest balance, each asset at its latest price (or estimate), each account holding assets at their value.</li>
+        <li lang="fr"><span class="ui">« Patrimoine brut »</span> : tout ce qui est possédé. Chaque compte à son dernier solde, chaque actif à son dernier cours (ou sa dernière estimation), chaque compte qui détient des actifs à leur valeur.</li>
+        <li lang="en"><span class="ui">“Debts”</span>: the principal still owed on each loan, according to its schedule, and the negative balances of cards and overdrawn accounts.</li>
+        <li lang="fr"><span class="ui">« Dettes »</span> : le capital restant dû de chaque emprunt, d'après son échéancier, et les soldes négatifs des cartes et des comptes à découvert.</li>
+        <li lang="en"><span class="ui">“Net worth”</span>: gross wealth minus debts.</li>
+        <li lang="fr"><span class="ui">« Patrimoine net »</span> : le patrimoine brut moins les dettes.</li>
+      </ul>
+      <p lang="en">Amounts in other currencies are converted at today's rate. How it changed over the year is in the <a href="recap.html">Recap</a>. <a href="concepts.html#net-worth">Gross wealth, debts, net worth</a></p>
+      <p lang="fr">Les montants dans d'autres devises sont convertis au taux du jour. Son évolution sur l'année est dans le <a href="recap.html">Récap</a>. <a href="concepts.html#net-worth">Patrimoine brut, dettes, patrimoine net</a></p>
+
+      <h2 id="table"><span lang="en">The table and the breakdown</span><span lang="fr">Le tableau et la répartition</span></h2>
+      <p lang="en">The <span class="ui">“Wealth”</span> card details what is owned, by account type (current accounts, savings…) and by asset type (property, ETF, crypto, gold…), with the share of each in the gross wealth, then each debt. Click a row to open the matching accounts or assets.</p>
+      <p lang="fr">La carte <span class="ui">« Patrimoine »</span> détaille ce qui est possédé, par type de compte (comptes courants, livrets…) et par type d'actif (immobilier, ETF, crypto, or…), avec la part de chacun dans le brut, puis chaque dette. Cliquez sur une ligne pour ouvrir les comptes ou les actifs correspondants.</p>
+      <p lang="en"><span class="ui">“Breakdown (gross)”</span> shows the same split as a ring.</p>
+      <p lang="fr"><span class="ui">« Répartition (brut) »</span> montre le même partage sous forme d'anneau.</p>
+      <p lang="en">When assets have no price at all, a line says so: <span class="ui">“2 asset(s) without a price: valued at 0”</span>. Give them a price or an estimate. <a href="prices.html">Asset prices</a></p>
+      <p lang="fr">Quand des actifs n'ont aucun cours, une ligne le signale : <span class="ui">« 2 actif(s) sans cours : leur valeur compte pour 0 »</span>. Donnez-leur un cours ou une estimation. <a href="prices.html">Cours des actifs</a></p>
+
+      <h2 id="owner"><span lang="en">One person's wealth</span><span lang="fr">Le patrimoine d'une personne</span></h2>
+      <p lang="en"><span class="ui">“Owner”</span>, at the top right: <span class="ui">“All”</span> for the household, or one person. With one person, each account, asset and loan counts for that person's share: half of a joint account held 50/50, half of the mortgage. <a href="owners.html#shares">Shares</a></p>
+      <p lang="fr"><span class="ui">« Détenteur »</span>, en haut à droite : <span class="ui">« Tous »</span> pour le foyer, ou une personne. Avec une personne, chaque compte, actif et emprunt compte pour sa part : la moitié d'un compte joint détenu à 50/50, la moitié du prêt immobilier. <a href="owners.html#shares">Quotes-parts</a></p>
+
+      <h2 id="attention"><span lang="en">What needs your attention</span><span lang="fr">Ce qui demande votre attention</span></h2>
+      <ul>
+        <li lang="en">When there are warnings, a banner says <span class="ui">“3 alert(s) to handle”</span>: click it to open the <a href="alerts.html">alerts</a>. The same number shows next to <span class="ui">“Alerts”</span> in the sidebar.</li>
+        <li lang="fr">Quand il y a des avertissements, un bandeau indique <span class="ui">« 3 alerte(s) à traiter »</span> : cliquez dessus pour ouvrir les <a href="alerts.html">alertes</a>. Le même nombre s'affiche à côté de <span class="ui">« Alertes »</span> dans la barre latérale.</li>
+        <li lang="en">When a new version is out, a banner offers <span class="ui">“Download”</span> or <span class="ui">“Later”</span> (which hides it until the next version). <a href="install.html">Install Paraige</a></li>
+        <li lang="fr">Quand une nouvelle version est sortie, un bandeau propose <span class="ui">« Télécharger »</span> ou <span class="ui">« Plus tard »</span> (qui le masque jusqu'à la version suivante). <a href="install.html">Installer Paraige</a></li>
+      </ul>
+      <p lang="en">On a new database, Home shows the first steps instead. <a href="first-steps.html">First steps</a></p>
+      <p lang="fr">Sur une base neuve, l'Accueil montre à la place les premiers pas. <a href="first-steps.html">Premiers pas</a></p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">A figure as fresh as your balances</span><span lang="fr">Un chiffre aussi frais que vos soldes</span></p>
+        <p lang="en">Net worth uses the latest balance of each account, however old. If an account has not been updated for weeks, its old balance still counts: the <a href="alerts.html">alerts</a> point out stale balances and prices.</p>
+        <p lang="fr">Le patrimoine prend le dernier solde de chaque compte, quel que soit son âge. Si un compte n'a pas été mis à jour depuis des semaines, son ancien solde compte quand même : les <a href="alerts.html">alertes</a> signalent les soldes et les cours trop anciens.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

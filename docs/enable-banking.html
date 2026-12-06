@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Bank sync — Paraige documentation" data-title-fr="Synchronisation bancaire — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank sync — Paraige documentation</title>
+  <meta name="description" content="Link your accounts with Enable Banking: your own application, the authorisation, syncing, renewal.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="enable-banking">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Bank sync</span><span lang="fr">Synchronisation bancaire</span></h1>
+      <p class="lede"><span lang="en">Link your accounts with Enable Banking: your own application, the authorisation, syncing, renewal.</span><span lang="fr">Relier ses comptes avec Enable Banking : votre propre application, l'autorisation, la synchronisation, le renouvellement.</span></p>
+      <p lang="en">Instead of downloading statements, Paraige can read the transactions and balances of your accounts directly from your bank, through <strong>Enable Banking</strong>, a licensed provider. The access is read-only (the European PSD2 framework): no transfer, no card, nothing can be changed at the bank.</p>
+      <p lang="fr">Au lieu de télécharger des relevés, Paraige peut lire les mouvements et les soldes de vos comptes directement auprès de votre banque, par <strong>Enable Banking</strong>, un prestataire agréé. L'accès est en lecture seule (le cadre européen DSP2) : pas de virement, pas de carte, rien ne peut être modifié chez la banque.</p>
+      <ul>
+        <li lang="en">Syncing happens when you ask for it, with <span class="ui">“Synchronise”</span>: nothing runs in the background.</li>
+        <li lang="fr">La synchronisation se fait quand vous la demandez, avec <span class="ui">« Synchroniser »</span> : rien ne tourne en arrière-plan.</li>
+        <li lang="en">Banks limit how often an application can read an account without you (often 4 times a day).</li>
+        <li lang="fr">Les banques limitent le nombre de lectures d'un compte sans vous (souvent 4 par jour).</li>
+        <li lang="en">The authorisation you give lasts 90 to 180 days depending on the bank, then has to be renewed.</li>
+        <li lang="fr">L'autorisation que vous donnez dure de 90 à 180 jours selon la banque, puis doit être renouvelée.</li>
+        <li lang="en">Setting it up takes about fifteen minutes, once. Personal use is free.</li>
+        <li lang="fr">La mise en place prend un quart d'heure, une fois. L'usage personnel est gratuit.</li>
+      </ul>
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">What goes where</span><span lang="fr">Ce qui passe par où</span></p>
+        <p lang="en">During a sync, your accounts, balances and transactions go through Enable Banking between your bank and Paraige. Nothing is sent anywhere else. You sign in at your bank, in your browser: Paraige never sees your bank credentials. You use <strong>your own</strong> Enable Banking application, under its terms; its private key stays on this computer, sealed by the system keyring when there is one. Paraige is not affiliated with Enable Banking.</p>
+        <p lang="fr">Pendant une synchronisation, vos comptes, soldes et mouvements transitent par Enable Banking entre votre banque et Paraige. Rien n'est envoyé ailleurs. Vous vous connectez chez votre banque, dans votre navigateur : Paraige ne voit jamais vos identifiants bancaires. Vous utilisez <strong>votre propre</strong> application Enable Banking, sous ses conditions ; sa clé privée reste sur cet ordinateur, scellée par le trousseau du système quand il y en a un. Paraige n'est pas affilié à Enable Banking.</p>
+      </aside>
+      <p lang="en">Before you start: check that your bank is available at Enable Banking (the list of banks by country is on their site), and have an e-mail address.</p>
+      <p lang="fr">Avant de commencer : vérifiez que votre banque est disponible chez Enable Banking (la liste des banques par pays est sur leur site), et munissez-vous d'une adresse e-mail.</p>
+
+      <h2 id="setup"><span lang="en">Setting up</span><span lang="fr">La mise en place</span></h2>
+      <p lang="en">The same steps are summed up in Settings › <span class="ui">“Bank sync”</span>, under <span class="ui">“Setting up”</span>, with a button <span class="ui">“Open the Control Panel”</span>.</p>
+      <p lang="fr">Les mêmes étapes sont résumées dans Paramètres › <span class="ui">« Synchronisation bancaire »</span>, sous <span class="ui">« Mise en place »</span>, avec un bouton <span class="ui">« Ouvrir le Control Panel »</span>.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/eb-settings" src="../assets/img/docs/eb-settings-en.webp" width="1440" height="901" loading="lazy" alt="Settings, Bank sync tab: introduction, privacy note, Enable bank sync ticked, the five setting-up steps and the application fields"></div>
+        <figcaption><span lang="en">Settings › Bank sync, once enabled: the setting-up steps, then the application.</span><span lang="fr">Paramètres › Synchronisation bancaire, une fois activée : les étapes de mise en place, puis l'application.</span></figcaption>
+      </figure>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">An Enable Banking account</span><span lang="fr">Un compte Enable Banking</span></h3>
+          <p lang="en">Sign in on the Enable Banking <a href="https://enablebanking.com/cp/applications">Control Panel</a> with your e-mail address: you receive a sign-in link, and the account is created on the first sign-in.</p>
+          <p lang="fr">Connectez-vous au <a href="https://enablebanking.com/cp/applications">Control Panel</a> d'Enable Banking avec votre adresse e-mail : vous recevez un lien de connexion, et le compte est créé à la première connexion.</p>
+        </li>
+        <li>
+          <h3><span lang="en">A production application</span><span lang="fr">Une application de production</span></h3>
+          <p lang="en">In “API applications”, register an application: environment <strong>Production</strong>, any name and description, and the redirect URL <code>https://localhost:9999/callback</code>, <strong>exactly</strong> (https, port, path, no trailing slash). Download the private key: the <code>.pem</code> file is named after the application's identifier.</p>
+          <p lang="fr">Dans « API applications », enregistrez une application : environnement <strong>Production</strong>, nom et description libres, et l'adresse de retour <code>https://localhost:9999/callback</code>, <strong>exactement</strong> (https, port, chemin, sans barre finale). Téléchargez la clé privée : le fichier <code>.pem</code> porte l'identifiant de l'application.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Link your accounts in the Control Panel</span><span lang="fr">Relier vos comptes dans le Control Panel</span></h3>
+          <p lang="en">Activate the application with “Activate by linking accounts”: you sign in at your bank and choose the accounts. Link <strong>every</strong> account you want to follow (current account, savings…): only those can be read. Savings accounts and children's accounts depend on the bank, since PSD2 only covers payment accounts.</p>
+          <p lang="fr">Activez l'application avec « Activate by linking accounts » : vous vous connectez chez votre banque et choisissez les comptes. Reliez <strong>tous</strong> les comptes à suivre (courant, livrets…) : seuls ceux-là seront lisibles. Les livrets et les comptes des enfants dépendent de la banque, la DSP2 ne couvrant que les comptes de paiement.</p>
+          <p lang="en">Do not use “Request activation”: it is the full activation, for companies under contract.</p>
+          <p lang="fr">N'utilisez pas « Request activation » : c'est l'activation complète, réservée aux entreprises sous contrat.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Settings in Paraige</span><span lang="fr">Les paramètres de Paraige</span></h3>
+          <p lang="en">Settings › <span class="ui">“Bank sync”</span>: tick <span class="ui">“Enable bank sync”</span>, then <span class="ui">“Choose the private key…”</span> and pick the <code>.pem</code> file: the <span class="ui">“Application ID”</span> is taken from its name. Leave the <span class="ui">“Redirect address”</span> on <span class="ui">“Production (https://localhost)”</span>. Save, then <span class="ui">“Test”</span>: it should say <span class="ui">“Production application”</span>, <span class="ui">“active”</span> and <span class="ui">“Redirect address registered.”</span></p>
+          <p lang="fr">Paramètres › <span class="ui">« Synchronisation bancaire »</span> : cochez <span class="ui">« Activer la synchronisation bancaire »</span>, puis <span class="ui">« Choisir la clé privée… »</span> et désignez le fichier <code>.pem</code> : l'<span class="ui">« Identifiant de l'application »</span> est repris de son nom. Laissez l'<span class="ui">« Adresse de retour »</span> sur <span class="ui">« Production (https://localhost) »</span>. Enregistrez, puis <span class="ui">« Tester »</span> : vous devez lire <span class="ui">« Application de production »</span>, <span class="ui">« active »</span> et <span class="ui">« Adresse de retour déclarée. »</span></p>
+          <p lang="en">Once saved, Paraige no longer needs the <code>.pem</code> file and offers to delete it (<span class="ui">“Delete the file”</span>). To set up another computer later, keep a copy in a password manager first; otherwise, generate a new key in the Control Panel.</p>
+          <p lang="fr">Une fois enregistrée, Paraige n'a plus besoin du fichier <code>.pem</code> et propose de le supprimer (<span class="ui">« Supprimer le fichier »</span>). Pour configurer un autre ordinateur plus tard, rangez-en d'abord une copie dans un gestionnaire de mots de passe ; sinon, générez une nouvelle clé dans le Control Panel.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Link an account</span><span lang="fr">Relier un compte</span></h3>
+          <p lang="en">On the page of an account (Administration › Accounts), <span class="ui">“Link to Enable Banking”</span>. The account needs its bank. The next section goes through it.</p>
+          <p lang="fr">Sur la page d'un compte (Administration › Comptes), <span class="ui">« Relier à Enable Banking »</span>. Le compte doit avoir sa banque. La section suivante détaille la suite.</p>
+        </li>
+      </ol>
+
+      <h2 id="link"><span lang="en">Link an account</span><span lang="fr">Relier un compte</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">Choose the bank</span><span lang="fr">Choisir la banque</span></h3>
+          <p lang="en">Choose the <span class="ui">“Country”</span> and the <span class="ui">“Bank at Enable Banking”</span>: its name may differ from the one you gave in Paraige; it is preselected for the usual banks. The choice is kept for the bank's other accounts. Then <span class="ui">“Connect to the bank”</span>.</p>
+          <p lang="fr">Choisissez le <span class="ui">« Pays »</span> et la <span class="ui">« Banque chez Enable Banking »</span> : son nom peut différer de celui donné dans Paraige ; elle est préchoisie pour les banques courantes. Ce choix est retenu pour les autres comptes de la banque. Puis <span class="ui">« Se connecter à la banque »</span>.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Authorise at the bank</span><span lang="fr">Autoriser chez la banque</span></h3>
+          <p lang="en">Your bank's page opens in the browser: sign in as usual (mobile app or code) and authorise the access. Paraige waits for 10 minutes at most; <span class="ui">“Open the page again”</span> if you closed it.</p>
+          <p lang="fr">La page de votre banque s'ouvre dans le navigateur : connectez-vous comme d'habitude (application mobile ou code) et autorisez l'accès. Paraige attend 10 minutes au plus ; <span class="ui">« Rouvrir la page »</span> si vous l'avez fermée.</p>
+        </li>
+        <li id="return">
+          <h3><span lang="en">The error page, then paste its address</span><span lang="fr">La page d'erreur, puis coller son adresse</span></h3>
+          <p lang="en">After the authorisation, the browser shows an <strong>error page</strong>: “cannot provide a secure connection” or “unable to connect”. That is expected. Copy the address of this page from the address bar (<kbd>Cmd</kbd>+<kbd>L</kbd> then <kbd>Cmd</kbd>+<kbd>C</kbd> on a Mac, <kbd>Ctrl</kbd>+<kbd>L</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd> elsewhere): it starts with <code>https://localhost</code> and contains <code>code=</code>. Paste it in Paraige, then <span class="ui">“Confirm”</span>.</p>
+          <p lang="fr">Après l'autorisation, le navigateur affiche une <strong>page d'erreur</strong> : « connexion sécurisée impossible » ou « impossible de se connecter ». C'est normal. Copiez l'adresse de cette page dans la barre d'adresse (<kbd>Cmd</kbd>+<kbd>L</kbd> puis <kbd>Cmd</kbd>+<kbd>C</kbd> sur Mac, <kbd>Ctrl</kbd>+<kbd>L</kbd> puis <kbd>Ctrl</kbd>+<kbd>C</kbd> ailleurs) : elle commence par <code>https://localhost</code> et contient <code>code=</code>. Collez-la dans Paraige, puis <span class="ui">« Valider »</span>.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Match the accounts</span><span lang="fr">Associer les comptes</span></h3>
+          <p lang="en">The bank lists the accounts it gives access to. Link each one to a Paraige account of this bank, or <span class="ui">“Ignore”</span> it (a relative's account, for instance). Then <span class="ui">“Link and synchronise”</span>.</p>
+          <p lang="fr">La banque liste les comptes auxquels elle donne accès. Reliez chacun à un compte de Paraige de cette banque, ou <span class="ui">« Ignorer »</span> (le compte d'un proche, par exemple). Puis <span class="ui">« Relier et synchroniser »</span>.</p>
+        </li>
+      </ol>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Why an error page?</span><span lang="fr">Pourquoi une page d'erreur ?</span></p>
+        <p lang="en">At the end of the authorisation, the bank sends the browser back to the redirect address, on your own computer. A production application must use https, and the browser requires a certificate for <code>https://localhost</code>, which Paraige does not have: hence the error. The authorisation code is in the address all the same. It works only once, and only with your private key: nothing else leaves your computer.</p>
+        <p lang="fr">À la fin de l'autorisation, la banque renvoie le navigateur vers l'adresse de retour, sur votre propre ordinateur. Une application de production doit utiliser https, et le navigateur exige un certificat pour <code>https://localhost</code>, que Paraige n'a pas : d'où l'erreur. Le code d'autorisation est quand même dans l'adresse. Il ne sert qu'une fois, et seulement avec votre clé privée : rien d'autre ne quitte votre ordinateur.</p>
+      </aside>
+      <p lang="en">The first sync fetches the history the bank gives, often 90 days, sometimes more right after the authorisation. If the account already has transactions (from a CSV, for instance), only the period from the last one is fetched.</p>
+      <p lang="fr">La première synchronisation récupère l'historique que donne la banque, souvent 90 jours, parfois davantage juste après l'autorisation. Si le compte a déjà des mouvements (venus d'un CSV, par exemple), seule la période depuis le dernier est récupérée.</p>
+
+      <h2 id="sync"><span lang="en">Day to day</span><span lang="fr">Au quotidien</span></h2>
+      <p lang="en"><span class="ui">“Synchronise”</span> on an account's page, or <span class="ui">“Synchronise all”</span> on the <a href="import.html">Import</a> page for every linked account. Each sync fetches the balance and the transactions since the last sync, with a week of overlap; what is already there is recognized, as on an import. A notification sums it up: <span class="ui">“Joint account: 12 transaction(s) imported.”</span>, plus, if needed, the <a href="import.html#duplicates">probable duplicates</a> left aside and a balance gap.</p>
+      <p lang="fr"><span class="ui">« Synchroniser »</span> sur la page d'un compte, ou <span class="ui">« Synchroniser tout »</span> sur la page <a href="import.html">Import</a> pour tous les comptes reliés. Chaque synchronisation récupère le solde et les mouvements depuis la dernière, avec une semaine de chevauchement ; ce qui est déjà là est reconnu, comme pour un import. Une notification résume : <span class="ui">« Compte joint : 12 mouvement(s) importé(s). »</span>, plus, s'il y a lieu, les <a href="import.html#duplicates">doublons probables</a> laissés de côté et un écart de solde.</p>
+      <ul>
+        <li lang="en">The bank's balance is kept. A gap with the transactions often means some were not imported. <a href="balances.html#gap">When the balance and the transactions disagree</a></li>
+        <li lang="fr">Le solde de la banque est retenu. Un écart avec les mouvements veut souvent dire que certains n'ont pas été importés. <a href="balances.html#gap">Quand le solde et les mouvements ne collent pas</a></li>
+        <li lang="en">The new transactions are categorized like an import; those left without a category wait in <a href="categorization.html">Categorization</a>.</li>
+        <li lang="fr">Les nouveaux mouvements sont catégorisés comme à l'import ; ceux restés sans catégorie attendent dans <a href="categorization.html">Catégorisation</a>.</li>
+        <li lang="en">Each sync that brings transactions appears in the history of the Import page, under <span class="ui">“Bank sync”</span>. Unlike a file import, it cannot be undone.</li>
+        <li lang="fr">Chaque synchronisation qui apporte des mouvements apparaît dans l'historique de la page Import, sous <span class="ui">« Synchronisation bancaire »</span>. Contrairement à un import de fichier, elle ne s'annule pas.</li>
+      </ul>
+      <p lang="en">The account's page shows the link: <span class="ui">“Linked to … · authorisation valid until …”</span> and the last sync.</p>
+      <p lang="fr">La page du compte montre la liaison : <span class="ui">« Relié à … · autorisation valable jusqu'au … »</span> et la dernière synchronisation.</p>
+
+      <h2 id="renew"><span lang="en">Renew the authorisation</span><span lang="fr">Renouveler l'autorisation</span></h2>
+      <p lang="en">An <a href="alerts.html">alert</a> warns before the end: <span class="ui">“The sync authorisation of … ends on … (in 12 days)”</span>, 15 days ahead by default (Settings › Alerts). On the page of one of the bank's accounts, <span class="ui">“Renew the authorisation”</span>: you authorise again at the bank, and the accounts already linked stay linked. After the end, the button is <span class="ui">“Connect again”</span>.</p>
+      <p lang="fr">Une <a href="alerts.html">alerte</a> prévient avant l'échéance : <span class="ui">« L'autorisation de synchronisation de … prend fin le … (dans 12 j) »</span>, 15 jours avant par défaut (Paramètres › Alertes). Sur la page d'un des comptes de la banque, <span class="ui">« Renouveler l'autorisation »</span> : vous autorisez à nouveau chez la banque, et les comptes déjà reliés le restent. Après l'échéance, le bouton devient <span class="ui">« Reconnecter »</span>.</p>
+      <p lang="en">An account is missing? In the link window, <span class="ui">“Authorise other accounts”</span> asks the bank for a new authorisation; the previous one is closed. With a production application in restricted mode, link the account in the Control Panel first.</p>
+      <p lang="fr">Un compte manque ? Dans la fenêtre de liaison, <span class="ui">« Autoriser d'autres comptes »</span> demande une nouvelle autorisation à la banque ; l'ancienne est fermée. Avec une application de production en mode restreint, reliez d'abord le compte dans le Control Panel.</p>
+
+      <h2 id="unlink"><span lang="en">Unlink, stop</span><span lang="fr">Délier, arrêter</span></h2>
+      <p lang="en"><span class="ui">“Unlink”</span> on an account's page: the transactions already imported stay. Unlinking the bank's last account also closes its authorisation. To stop for good, untick <span class="ui">“Enable bank sync”</span>, and delete the application in the Control Panel.</p>
+      <p lang="fr"><span class="ui">« Délier »</span> sur la page d'un compte : les mouvements déjà importés restent. Délier le dernier compte de la banque ferme aussi son autorisation. Pour arrêter tout à fait, décochez <span class="ui">« Activer la synchronisation bancaire »</span>, et supprimez l'application dans le Control Panel.</p>
+
+      <h2 id="troubleshooting"><span lang="en">Troubleshooting</span><span lang="fr">Dépannage</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Symptom</span><span lang="fr">Symptôme</span></th><th><span lang="en">Cause</span><span lang="fr">Cause</span></th><th><span lang="en">What to do</span><span lang="fr">Que faire</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="ui" lang="en">“Enable Banking refuses the redirect address…”</span><span class="ui" lang="fr">« Enable Banking refuse l'adresse de retour… »</span></td>
+              <td><span lang="en">The address set in Paraige differs from those registered in the application: <code>/callback</code> forgotten, http instead of https, a trailing slash…</span><span lang="fr">L'adresse réglée dans Paraige diffère de celles déclarées dans l'application : <code>/callback</code> oublié, http au lieu de https, une barre finale…</span></td>
+              <td><span lang="en">Paraige lists the registered addresses: <span class="ui">“Use …”</span> in one click, or register Paraige's in the Control Panel (Redirect URLs).</span><span lang="fr">Paraige liste les adresses déclarées : <span class="ui">« Utiliser … »</span> en un clic, ou déclarez celle de Paraige dans le Control Panel (Redirect URLs).</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“The bank gave access to no account.”</span><span class="ui" lang="fr">« La banque n'a donné accès à aucun compte. »</span></td>
+              <td><span lang="en">No account linked in the Control Panel.</span><span lang="fr">Aucun compte relié dans le Control Panel.</span></td>
+              <td><span lang="en"><a href="#setup">Step 3</a>, then start again.</span><span lang="fr"><a href="#setup">Étape 3</a>, puis recommencez.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en"><span class="ui">“Test”</span>: <span class="ui">“inactive”</span></span><span lang="fr"><span class="ui">« Tester »</span> : <span class="ui">« inactive »</span></span></td>
+              <td><span lang="en">The application is not activated yet.</span><span lang="fr">L'application n'est pas encore activée.</span></td>
+              <td><span lang="en"><a href="#setup">Step 3</a>.</span><span lang="fr"><a href="#setup">Étape 3</a>.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“authorisation expired”</span><span class="ui" lang="fr">« autorisation expirée »</span></td>
+              <td><span lang="en">90 to 180 days have passed, or the access was withdrawn at the bank.</span><span lang="fr">90 à 180 jours sont passés, ou l'accès a été retiré chez la banque.</span></td>
+              <td><span lang="en"><span class="ui">“Connect again”</span>.</span><span lang="fr"><span class="ui">« Reconnecter »</span>.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui" lang="en">“This address comes from another authorisation request…”</span><span class="ui" lang="fr">« Cette adresse vient d'une autre demande d'autorisation… »</span></td>
+              <td><span lang="en">The address of an earlier attempt.</span><span lang="fr">L'adresse d'une tentative précédente.</span></td>
+              <td><span lang="en">Paste the address of the latest one.</span><span lang="fr">Collez l'adresse de la dernière.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Less history than expected</span><span lang="fr">Moins d'historique qu'attendu</span></td>
+              <td><span lang="en">The bank's limit.</span><span lang="fr">La limite de la banque.</span></td>
+              <td><span lang="en">Complete with a <a href="import.html">CSV import</a>: duplicates are recognized.</span><span lang="fr">Complétez par un <a href="import.html">import CSV</a> : les doublons sont reconnus.</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">A savings account is missing</span><span lang="fr">Un livret manque</span></td>
+              <td><span lang="en">The bank does not give access to it.</span><span lang="fr">La banque n'y donne pas accès.</span></td>
+              <td><span lang="en">Enter its balances <a href="balances.html#add">by hand</a> or import a statement.</span><span lang="fr">Saisissez ses soldes <a href="balances.html#add">à la main</a> ou importez un relevé.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="sandbox"><span lang="en">Try without a real bank</span><span lang="fr">Essayer sans vraie banque</span></h2>
+      <p lang="en">Register a <strong>Sandbox</strong> application in the Control Panel, with the redirect URL <code>http://localhost:9999/callback</code>, and choose <span class="ui">“Sandbox (http://localhost)”</span> in Paraige. The bank “Mock ASPSP” gives test accounts, and the browser comes back to Paraige on its own: no address to paste.</p>
+      <p lang="fr">Enregistrez une application <strong>Sandbox</strong> dans le Control Panel, avec l'adresse de retour <code>http://localhost:9999/callback</code>, et choisissez <span class="ui">« Sandbox (http://localhost) »</span> dans Paraige. La banque « Mock ASPSP » donne des comptes de test, et le navigateur revient dans Paraige tout seul : pas d'adresse à coller.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

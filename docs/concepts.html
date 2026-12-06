@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Key concepts — Paraige documentation" data-title-fr="Les notions de Paraige — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Key concepts — Paraige documentation</title>
+  <meta name="description" content="Owners, banks, accounts, shares, balances, transactions, assets, categories: the vocabulary on one page.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="concepts">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Getting started</span><span lang="fr">Démarrer</span></p>
+      <h1><span lang="en">Key concepts</span><span lang="fr">Les notions de Paraige</span></h1>
+      <p class="lede"><span lang="en">A few words come back on every page of Paraige and of this documentation. Here they are on one page, with what they change to the figures.</span><span lang="fr">Quelques mots reviennent sur toutes les pages de Paraige et de cette documentation. Les voici en une page, avec ce qu'ils changent aux chiffres.</span></p>
+
+      <figure>
+        <div class="diagram">
+          <svg viewBox="0 0 720 330" aria-hidden="true">
+            <g class="links">
+              <path d="M200 103 C 320 103, 320 48, 440 48"/>
+              <path d="M200 103 C 320 103, 320 128, 440 128"/>
+              <path d="M200 103 C 320 103, 320 288, 440 288"/>
+              <path d="M200 233 C 320 233, 320 48, 440 48"/>
+              <path d="M200 233 C 320 233, 320 208, 440 208"/>
+              <path d="M200 233 C 320 233, 320 288, 440 288"/>
+            </g>
+            <g class="owner">
+              <rect x="30" y="75" width="170" height="56" rx="10"/>
+              <text x="115" y="101" class="name">Camille</text>
+              <text x="115" y="120" class="kind"><tspan lang="en">owner</tspan><tspan lang="fr">détentrice</tspan></text>
+              <rect x="30" y="205" width="170" height="56" rx="10"/>
+              <text x="115" y="231" class="name">Thomas</text>
+              <text x="115" y="250" class="kind"><tspan lang="en">owner</tspan><tspan lang="fr">détenteur</tspan></text>
+            </g>
+            <g class="item">
+              <rect x="440" y="20" width="260" height="56" rx="10"/>
+              <text x="458" y="44" class="name"><tspan lang="en">Joint account</tspan><tspan lang="fr">Compte joint</tspan></text>
+              <text x="458" y="63" class="kind"><tspan lang="en">Account · Camille 50%, Thomas 50%</tspan><tspan lang="fr">Compte · Camille 50 %, Thomas 50 %</tspan></text>
+              <rect x="440" y="100" width="260" height="56" rx="10"/>
+              <text x="458" y="124" class="name"><tspan lang="en">Camille's savings</tspan><tspan lang="fr">Livret de Camille</tspan></text>
+              <text x="458" y="143" class="kind"><tspan lang="en">Account · Camille 100%</tspan><tspan lang="fr">Compte · Camille 100 %</tspan></text>
+              <rect x="440" y="180" width="260" height="56" rx="10"/>
+              <text x="458" y="204" class="name"><tspan lang="en">World ETF</tspan><tspan lang="fr">ETF Monde</tspan></text>
+              <text x="458" y="223" class="kind"><tspan lang="en">Asset · bought by Thomas, 100%</tspan><tspan lang="fr">Actif · acheté par Thomas, 100 %</tspan></text>
+              <rect x="440" y="260" width="260" height="56" rx="10" class="debt"/>
+              <text x="458" y="284" class="name"><tspan lang="en">Mortgage</tspan><tspan lang="fr">Prêt immobilier</tspan></text>
+              <text x="458" y="303" class="kind"><tspan lang="en">Loan · Camille 50%, Thomas 50%</tspan><tspan lang="fr">Emprunt · Camille 50 %, Thomas 50 %</tspan></text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><span lang="en">A household of two. With “Owner: Camille”, Paraige counts half of the joint account and of the mortgage, all of her savings, and none of the ETF. With “All”, everything once.</span><span lang="fr">Un foyer de deux personnes. Avec « Détenteur : Camille », Paraige compte la moitié du compte joint et du prêt, tout son livret, et rien de l'ETF. Avec « Tous », tout, une seule fois.</span></figcaption>
+      </figure>
+
+      <h2 id="owners"><span lang="en">Owners</span><span lang="fr">Détenteurs</span></h2>
+      <p lang="en">An <strong>owner</strong> is a person whose wealth you follow: you, your partner, a child. Alone, you are the only owner; as a household, each person is one.</p>
+      <p lang="fr">Un <strong>détenteur</strong> est une personne dont vous suivez le patrimoine : vous, votre conjoint, un enfant. Seul, vous êtes l'unique détenteur ; en foyer, chaque personne en est un.</p>
+      <p lang="en">Most pages (Home, Cash flow, Recap, Projection, Accounts, Assets, Loans, Fixed charges) have a filter at the top right, <span class="ui">“Owner: All | Camille | Thomas”</span>, to see the whole household or one person. Owners are not user accounts: anyone who opens Paraige sees everything. <a href="owners.html">Owners and shares</a></p>
+      <p lang="fr">La plupart des pages (Accueil, Flux, Récap, Projection, Comptes, Actifs, Emprunts, Frais fixes) ont un filtre en haut à droite, <span class="ui">« Détenteur : Tous | Camille | Thomas »</span>, pour voir le foyer entier ou une seule personne. Les détenteurs ne sont pas des comptes utilisateurs : quiconque ouvre Paraige voit tout. <a href="owners.html">Détenteurs et quotes-parts</a></p>
+
+      <h2 id="shares"><span lang="en">Shares</span><span lang="fr">Quotes-parts</span></h2>
+      <p lang="en">An account, a loan or the purchase of an asset belongs to one or more owners, each with a <strong>share</strong>: 100% for a personal account, 50 / 50 for a joint account, 60 / 40 for a house bought together. Shares add up to 100%, with up to two decimals (33.33%).</p>
+      <p lang="fr">Un compte, un emprunt ou l'achat d'un actif appartient à un ou plusieurs détenteurs, chacun avec une <strong>quote-part</strong> : 100 % pour un compte personnel, 50 / 50 pour un compte joint, 60 / 40 pour une maison achetée à deux. Les quotes-parts font 100 % au total, avec au plus deux décimales (33,33 %).</p>
+      <p lang="en">They only matter when you look at one owner: a joint account holding €2,000 counts for €1,000 for each of them, and for €2,000 for the household.</p>
+      <p lang="fr">Elles ne comptent que quand on regarde un détenteur : un compte joint de 2 000 € compte pour 1 000 € pour chacun, et pour 2 000 € pour le foyer.</p>
+
+      <h2 id="accounts"><span lang="en">Banks and accounts</span><span lang="fr">Banques et comptes</span></h2>
+      <p lang="en">A <strong>bank</strong> is the institution; Paraige keeps its CSV formats and, if you use it, its sync. An <strong>account</strong> belongs to a bank and has a type, a currency and owners. The types: checking accounts, savings, brokerage accounts, cards and cash. <a href="accounts.html">Banks and accounts</a></p>
+      <p lang="fr">Une <strong>banque</strong> est l'établissement ; Paraige garde ses formats CSV et, si vous vous en servez, sa synchronisation. Un <strong>compte</strong> dépend d'une banque et a un type, une devise et des détenteurs. Les types : comptes courants, livrets, comptes titres, cartes et espèces. <a href="accounts.html">Banques et comptes</a></p>
+
+      <h2 id="balances"><span lang="en">Transactions and balances</span><span lang="fr">Mouvements et soldes</span></h2>
+      <p lang="en">A <strong>transaction</strong> is a line of a statement: a date, an amount, a label, and a category. A <strong>balance</strong> is what an account holds on a date, given by your bank (in its statements or through sync) or entered by you.</p>
+      <p lang="fr">Un <strong>mouvement</strong> est une ligne de relevé : une date, un montant, un libellé, et une catégorie. Un <strong>solde</strong> est ce qu'un compte contient à une date, donné par votre banque (dans ses relevés ou par la synchronisation) ou saisi par vous.</p>
+      <p lang="en">The value of an account is <strong>its last balance</strong>, never the sum of its transactions. A missing statement, a fee you did not import, or an account opened long before your first import would make the sum wrong; the bank's balance is right. Transactions are used for everything else: cash flow, categories, budgets, holidays. One exception: an account holding assets is worth those assets (<a href="#held-in-an-account">see below</a>). <a href="balances.html">Balances</a></p>
+      <p lang="fr">La valeur d'un compte est <strong>son dernier solde</strong>, jamais la somme de ses mouvements. Un relevé manquant, des frais non importés ou un compte ouvert bien avant votre premier import fausseraient la somme ; le solde de la banque, lui, est juste. Les mouvements servent à tout le reste : flux, catégories, budgets, vacances. Une exception : un compte qui détient des actifs vaut ces actifs (<a href="#held-in-an-account">voir plus bas</a>). <a href="balances.html">Soldes</a></p>
+
+      <h2 id="assets"><span lang="en">Assets</span><span lang="fr">Actifs</span></h2>
+      <p lang="en">An <strong>asset</strong> is what you own outside the money of your accounts: ETFs, stocks, crypto, gold, silver, watches, cars, real estate. You record its purchases and sales, each with its owners; the quantity held is purchases minus sales, and its value is that quantity × its last known price. Prices are fetched automatically for listed assets and entered by hand for the others. <a href="assets.html">Assets</a> · <a href="prices.html">Asset prices</a></p>
+      <p lang="fr">Un <strong>actif</strong> est ce que vous possédez en dehors de l'argent de vos comptes : ETF, actions, crypto, or, argent, montres, voitures, immobilier. Vous en notez les achats et les ventes, chacun avec ses détenteurs ; la quantité détenue est les achats moins les ventes, et sa valeur cette quantité × son dernier cours connu. Les cours se récupèrent automatiquement pour les actifs cotés et se saisissent à la main pour les autres. <a href="assets.html">Actifs</a> · <a href="prices.html">Cours des actifs</a></p>
+      <h3 id="held-in-an-account"><span lang="en">An account holding assets</span><span lang="fr">Un compte qui détient des actifs</span></h3>
+      <p lang="en">ETFs, stocks and crypto can be attached to the account that holds them: a brokerage account, a crypto platform… That account is then <strong>worth the value of its assets</strong>, at the latest prices. The balance given by the bank (statement, sync or entered by you) stays next to it, for comparison: if the two differ by a euro or more, Paraige shows the gap, worked out on the day of the bank's balance.</p>
+      <p lang="fr">Les ETF, les actions et les cryptos peuvent être rattachés au compte qui les détient : PEA, compte titres, plateforme crypto… Ce compte <strong>vaut alors la valeur de ses actifs</strong>, aux derniers cours. Le solde donné par la banque (relevé, synchronisation ou saisi par vous) reste à côté, pour comparer : si les deux diffèrent d'un euro ou plus, Paraige montre l'écart, calculé au jour du solde de la banque.</p>
+      <p lang="en">In your wealth, these assets count <strong>once</strong>, under their type (ETF, stocks…); the account adds nothing of its own. That is why the Home page shows them under “ETF” and the Accounts page under their account. <a href="accounts.html">Banks and accounts</a></p>
+      <p lang="fr">Dans le patrimoine, ces actifs comptent <strong>une seule fois</strong>, sous leur type (ETF, actions…) ; le compte n'ajoute rien de lui-même. C'est pourquoi l'Accueil les range sous « ETF », et la page Comptes sous leur compte. <a href="accounts.html">Banques et comptes</a></p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">The cash waiting in the account</span><span lang="fr">L'argent qui attend sur le compte</span></p>
+        <p lang="en">An account holding assets is worth those assets only. If cash waits in it (a dividend, a payment not invested yet), describe it as a separate account, “PEA cash” for example, with no asset attached: many brokers keep it that way too.</p>
+        <p lang="fr">Un compte qui détient des actifs ne vaut que ces actifs. Si de l'argent y attend (un dividende, un versement pas encore investi), décrivez-le comme un compte à part, « PEA espèces » par exemple, sans actif rattaché : beaucoup de courtiers le séparent ainsi eux aussi.</p>
+      </aside>
+
+      <h2 id="loans"><span lang="en">Loans</span><span lang="fr">Emprunts</span></h2>
+      <p lang="en">A <strong>loan</strong> is described by its amount, its rate, its length and its start date: Paraige rebuilds its schedule. What is still owed on a date is a debt, shared between the borrowers by their shares. <a href="loans.html">Loans</a></p>
+      <p lang="fr">Un <strong>emprunt</strong> se décrit par son montant, son taux, sa durée et sa date de début : Paraige en refait le tableau d'amortissement. Ce qui reste dû à une date est une dette, répartie entre les emprunteurs selon leurs quotes-parts. <a href="loans.html">Emprunts</a></p>
+
+      <h2 id="net-worth"><span lang="en">Gross wealth, debts, net worth</span><span lang="fr">Patrimoine brut, dettes, patrimoine net</span></h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><th scope="row"><span lang="en">Gross wealth</span><span lang="fr">Patrimoine brut</span></th><td><span lang="en">Accounts with a positive balance + assets.</span><span lang="fr">Comptes au solde positif + actifs.</span></td></tr>
+            <tr><th scope="row"><span lang="en">Debts</span><span lang="fr">Dettes</span></th><td><span lang="en">What is still owed on loans + accounts with a negative balance (<span class="ui">“Cards and overdrafts”</span>).</span><span lang="fr">Ce qui reste dû sur les emprunts + comptes au solde négatif (<span class="ui">« Cartes et découverts »</span>).</span></td></tr>
+            <tr><th scope="row"><span lang="en">Net worth</span><span lang="fr">Patrimoine net</span></th><td><span lang="en">Gross wealth − debts.</span><span lang="fr">Patrimoine brut − dettes.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">The three appear at the top of the <a href="home.html">Home</a> page, for the household or one owner.</p>
+      <p lang="fr">Les trois apparaissent en haut de l'<a href="home.html">Accueil</a>, pour le foyer ou un détenteur.</p>
+
+      <h2 id="categories"><span lang="en">Categories and rules</span><span lang="fr">Catégories et règles</span></h2>
+      <p lang="en">Each transaction gets a <strong>category</strong> (Groceries, Rent, Salary…); without one, it waits in Categorization › <span class="ui">“To categorize”</span>. A <strong>rule</strong> categorizes on its own the labels that match it (<span class="ui">“Equals”</span>, <span class="ui">“Starts with”</span>, <span class="ui">“Ends with”</span>, <span class="ui">“Contains”</span>), and Paraige also suggests categories learned from your history. A category you set by hand is never overwritten. <a href="categorization.html">Categories and rules</a></p>
+      <p lang="fr">Chaque mouvement reçoit une <strong>catégorie</strong> (Courses, Loyer, Salaire…) ; sans catégorie, il attend dans Catégorisation › <span class="ui">« À catégoriser »</span>. Une <strong>règle</strong> catégorise toute seule les libellés qui lui correspondent (<span class="ui">« Égal à »</span>, <span class="ui">« Commence par »</span>, <span class="ui">« Finit par »</span>, <span class="ui">« Contient »</span>), et Paraige propose aussi des catégories apprises de votre historique. Une catégorie choisie à la main n'est jamais écrasée. <a href="categorization.html">Catégories et règles</a></p>
+
+      <h2 id="currency"><span lang="en">Reference currency</span><span lang="fr">Devise de référence</span></h2>
+      <p lang="en">Each account, asset and loan keeps its own currency. Totals are shown in the <strong>reference currency</strong> (the euro by default, Settings › General): amounts in another currency are converted at the European Central Bank rate of their day. <a href="currencies.html">Currencies</a></p>
+      <p lang="fr">Chaque compte, actif et emprunt garde sa devise. Les totaux s'affichent dans la <strong>devise de référence</strong> (l'euro par défaut, Paramètres › Général) : les montants dans une autre devise sont convertis au taux de la Banque centrale européenne de leur jour. <a href="currencies.html">Devises</a></p>
+
+      <h2 id="sidebar"><span lang="en">Find your way in the app</span><span lang="fr">S'y retrouver dans l'application</span></h2>
+      <p lang="en">The sidebar of Paraige has three parts:</p>
+      <p lang="fr">La barre latérale de Paraige a trois parties :</p>
+      <ul>
+        <li lang="en"><strong>Pages</strong>, to look: Home, Cash flow, Recap, Projection, Accounts, Assets, Holidays, Fixed charges, Loans.</li>
+        <li lang="fr"><strong>Pages</strong>, pour consulter : Accueil, Flux, Récap, Projection, Comptes, Actifs, Vacances, Frais fixes, Emprunts.</li>
+        <li lang="en"><strong>Transactions</strong>, the everyday: All transactions, Categorization, Import.</li>
+        <li lang="fr"><strong>Mouvements</strong>, le quotidien : Tous les mouvements, Catégorisation, Import.</li>
+        <li lang="en"><strong>Administration</strong>, to describe: Owners, Banks &amp; CSV formats, Accounts, Assets, Loans, Categories, Budget targets, Alerts and Settings.</li>
+        <li lang="fr"><strong>Administration</strong>, pour décrire : Détenteurs, Banques &amp; formats CSV, Comptes, Actifs, Emprunts, Catégories, Objectifs budgétaires, Alertes et Paramètres.</li>
+      </ul>
+      <p lang="en">At the very bottom of the sidebar: the theme (light, dark, system) and the language (FR / EN).</p>
+      <p lang="fr">Tout en bas de la barre latérale : le thème (clair, sombre, système) et la langue (FR / EN).</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

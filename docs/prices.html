@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Asset prices — Paraige documentation" data-title-fr="Cours des actifs — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asset prices — Paraige documentation</title>
+  <meta name="description" content="Automatic price sources, API keys, scripts and programs, and what to do when a price fails.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="prices">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Asset prices</span><span lang="fr">Cours des actifs</span></h1>
+      <p class="lede"><span lang="en">Automatic price sources, API keys, scripts and programs, and what to do when a price fails.</span><span lang="fr">Les sources de cours automatiques, les clés d'API, les scripts et programmes, et que faire en cas d'erreur.</span></p>
+      <p lang="en">The <strong>price</strong> of an asset is the price of one unit on a given day. An asset is worth its quantity × its last known price. Prices can be fetched automatically for listed assets and metals, or entered by hand for everything else.</p>
+      <p lang="fr">Le <strong>cours</strong> d'un actif est le prix d'une unité à une date. Un actif vaut sa quantité × son dernier cours connu. Les cours se récupèrent automatiquement pour les actifs cotés et les métaux, ou se saisissent à la main pour tout le reste.</p>
+
+      <h2 id="sources"><span lang="en">Price sources</span><span lang="fr">Les sources de cours</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="en">Source</span><span lang="fr">Source</span></th>
+              <th><span lang="en">For</span><span lang="fr">Pour</span></th>
+              <th><span lang="en">Code to give</span><span lang="fr">Code à donner</span></th>
+              <th><span lang="en">Key</span><span lang="fr">Clé</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ui">JustETF</span></td>
+              <td><span lang="en">European ETFs, in euros, with their whole history</span><span lang="fr">ETF européens, en euros, avec tout leur historique</span></td>
+              <td><span lang="en">ISIN: <code>LU1681043599</code></span><span lang="fr">ISIN : <code>LU1681043599</code></span></td>
+              <td><span lang="en">None</span><span lang="fr">Aucune</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">EODHD</span></td>
+              <td><span lang="en">Stocks, ETFs, funds and indices worldwide</span><span lang="fr">Actions, ETF, fonds et indices du monde entier</span></td>
+              <td><span lang="en">Ticker and exchange: <code>MC.PA</code>, <code>AAPL.US</code>, <code>SAP.XETRA</code></span><span lang="fr">Symbole et place : <code>MC.PA</code>, <code>AAPL.US</code>, <code>SAP.XETRA</code></span></td>
+              <td><span lang="en">Required, free (20 requests a day, one year of history)</span><span lang="fr">Obligatoire, gratuite (20 requêtes par jour, un an d'historique)</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">CoinGecko</span></td>
+              <td><span lang="en">Crypto, in euros, 365 days of history</span><span lang="fr">Cryptos, en euros, 365 jours d'historique</span></td>
+              <td><span lang="en">Symbol: <code>BTC</code></span><span lang="fr">Symbole : <code>BTC</code></span></td>
+              <td><span lang="en">Optional: faster with a free “Demo” key</span><span lang="fr">Facultative : plus rapide avec une clé « Demo » gratuite</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Spot × fine weight</span><span lang="fr">Spot × poids fin</span></span></td>
+              <td><span lang="en">Gold and silver: the value of the metal, without the coin's premium (gold-api.com)</span><span lang="fr">Or et argent : la valeur du métal, sans la prime de la pièce (gold-api.com)</span></td>
+              <td><span lang="en">The product chosen in the list</span><span lang="fr">Le produit choisi dans la liste</span></td>
+              <td><span lang="en">None</span><span lang="fr">Aucune</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">Script boursorama</span></td>
+              <td><span lang="en">Stocks and ETFs, from boursorama.com</span><span lang="fr">Actions et ETF, sur boursorama.com</span></td>
+              <td><span lang="en">The code in the page's address: <code>1rPMC</code> for boursorama.com/cours/1rPMC/</span><span lang="fr">Le code dans l'adresse de la page : <code>1rPMC</code> pour boursorama.com/cours/1rPMC/</span></td>
+              <td><span lang="en">None</span><span lang="fr">Aucune</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">Script goldfr</span></td>
+              <td><span lang="en">Gold and silver coins and bars, premium included, from gold.fr</span><span lang="fr">Pièces et lingots d'or et d'argent, prime comprise, sur gold.fr</span></td>
+              <td><span lang="en">The product chosen in the list</span><span lang="fr">Le produit choisi dans la liste</span></td>
+              <td><span lang="en">None</span><span lang="fr">Aucune</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Your scripts and programs</span><span lang="fr">Vos scripts et programmes</span></td>
+              <td><span lang="en">Anything else: a watch's value, a fund missing elsewhere… (<a href="#scripts">below</a>)</span><span lang="fr">Tout le reste : la cote d'une montre, un fonds introuvable ailleurs… (<a href="#scripts">plus bas</a>)</span></td>
+              <td><span lang="en">What they expect</span><span lang="fr">Ce qu'ils attendent</span></td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Manual</span><span lang="fr">Manuel</span></span></td>
+              <td><span lang="en">Everything, and the only choice for real estate, cars and watches</span><span lang="fr">Tout, et le seul choix pour l'immobilier, les voitures et les montres</span></td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">Paraige is not affiliated with any of these services; they can change or stop at any time.</p>
+      <p lang="fr">Paraige n'est affiliée à aucun de ces services ; ils peuvent changer ou s'arrêter à tout moment.</p>
+
+      <h2 id="choose"><span lang="en">Choose an asset's source</span><span lang="fr">Choisir la source d'un actif</span></h2>
+      <p lang="en">In the asset's form (<span class="ui">“New asset”</span>, or <span class="ui">“Edit”</span> on its page), <span class="ui">“Price source”</span> offers the sources that suit its type, with a line of help under each.</p>
+      <p lang="fr">Dans le formulaire de l'actif (<span class="ui">« Nouvel actif »</span>, ou <span class="ui">« Modifier »</span> sur sa page), <span class="ui">« Source du cours »</span> propose les sources qui conviennent à son type, avec une ligne d'aide sous chacune.</p>
+      <ul>
+        <li lang="en"><span class="ui">“Code for the source”</span>: only if the source knows the asset by another code than its own. Left empty, the asset's code is used.</li>
+        <li lang="fr"><span class="ui">« Code pour la source »</span> : seulement si la source connaît l'actif sous un autre code que le sien. Laissé vide, c'est le code de l'actif.</li>
+        <li lang="en"><span class="ui">“Fine weight (g)”</span>, with <span class="ui">“Spot × fine weight”</span>: the grams of pure metal in one coin or bar. Left empty, the weight from the list is used (5.806 g for a Napoléon 20 F).</li>
+        <li lang="fr"><span class="ui">« Poids fin (g) »</span>, avec <span class="ui">« Spot × poids fin »</span> : les grammes de métal pur d'une pièce ou d'un lingot. Laissé vide, c'est le poids de la liste (5,806 g pour un Napoléon 20 F).</li>
+        <li lang="en"><span class="ui">“Test”</span> fetches the price with these choices, without saving anything: the price found, or the error.</li>
+        <li lang="fr"><span class="ui">« Tester »</span> récupère le cours avec ces choix, sans rien enregistrer : le cours trouvé, ou l'erreur.</li>
+      </ul>
+
+      <h2 id="updates"><span lang="en">Automatic updates</span><span lang="fr">La mise à jour automatique</span></h2>
+      <p lang="en">In Settings › Asset prices, <span class="ui">“Update prices automatically (at start-up, then regularly)”</span> is on by default; <span class="ui">“Every”</span> sets the delay: 1, 2, 4 (by default), 8 or 24 hours. An update:</p>
+      <p lang="fr">Dans Paramètres › Cours des actifs, <span class="ui">« Mettre à jour les cours automatiquement (au démarrage, puis régulièrement) »</span> est activé par défaut ; <span class="ui">« Toutes les »</span> règle le délai : 1, 2, 4 (par défaut), 8 ou 24 heures. Une mise à jour :</p>
+      <ul>
+        <li lang="en">only concerns the assets held today whose source is automatic, and skips those already updated today;</li>
+        <li lang="fr">ne concerne que les actifs détenus aujourd'hui dont la source est automatique, et passe ceux déjà mis à jour aujourd'hui ;</li>
+        <li lang="en">fetches the days since the last price; the first time, since the first purchase, as far back as the source's history goes;</li>
+        <li lang="fr">fait venir les jours depuis le dernier cours ; la première fois, depuis le premier achat, aussi loin que va l'historique de la source ;</li>
+        <li lang="en">never replaces a price you entered by hand.</li>
+        <li lang="fr">ne remplace jamais un cours saisi à la main.</li>
+      </ul>
+      <p lang="en">To update without waiting: <span class="ui">“Update prices”</span> in Administration › Assets for all of them, <span class="ui">“Update the price”</span> on an asset's page for that one (even if no longer held). Settings shows the result of the last update: <span class="ui">“Last update: … — 6 up to date, 0 in error”</span>.</p>
+      <p lang="fr">Pour mettre à jour sans attendre : <span class="ui">« Mettre à jour les cours »</span> dans Administration › Actifs pour tous, <span class="ui">« Mettre à jour le cours »</span> sur la page d'un actif pour celui-là (même s'il n'est plus détenu). Les Paramètres donnent le résultat de la dernière mise à jour : <span class="ui">« Dernière mise à jour : … — 6 à jour, 0 en erreur »</span>.</p>
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">What the sources receive</span><span lang="fr">Ce que reçoivent les sources</span></p>
+        <p lang="en">Your IP address and the identifier of the asset asked for (an ISIN, a symbol), plus your key for EODHD and CoinGecko. Never your quantities, your amounts or anything else from your database.</p>
+        <p lang="fr">Votre adresse IP et l'identifiant de l'actif demandé (un ISIN, un symbole), plus votre clé pour EODHD et CoinGecko. Jamais vos quantités, vos montants ni rien d'autre de votre base.</p>
+      </aside>
+
+      <h2 id="keys"><span lang="en">API keys</span><span lang="fr">Les clés d'API</span></h2>
+      <p lang="en">EODHD needs a key; CoinGecko works without one, slowly (about 5 requests a minute). In Settings › Asset prices › <span class="ui">“API keys”</span>:</p>
+      <p lang="fr">EODHD demande une clé ; CoinGecko fonctionne sans, lentement (environ 5 requêtes par minute). Dans Paramètres › Cours des actifs › <span class="ui">« Clés d'API »</span> :</p>
+      <ol class="steps">
+        <li>
+          <h3><span lang="en">“Create a key”</span><span lang="fr">« Créer une clé »</span></h3>
+          <p lang="en">Opens the provider's site. Create a free account, then copy the key: the “API Token” of the EODHD dashboard, or “Add new key” in CoinGecko's developer dashboard.</p>
+          <p lang="fr">Ouvre le site du fournisseur. Créez un compte gratuit, puis copiez la clé : l'« API Token » du tableau de bord EODHD, ou « Add new key » dans le tableau de bord développeur de CoinGecko.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Paste it</span><span lang="fr">La coller</span></h3>
+          <p lang="en">In <span class="ui">“Paste the key here”</span>. Paraige then shows only its last characters: <span class="ui">“Saved key: ••••a1b2”</span>.</p>
+          <p lang="fr">Dans <span class="ui">« Coller la clé ici »</span>. Paraige n'en montre ensuite que les derniers caractères : <span class="ui">« Clé enregistrée : ••••a1b2 »</span>.</p>
+        </li>
+      </ol>
+      <p lang="en">Keys stay on this computer, never in the database: a backup or a copy of the database does not carry them. When the system has a keychain, they are locked in it. <a href="security.html">Security and encryption</a></p>
+      <p lang="fr">Les clés restent sur cet ordinateur, jamais dans la base : une sauvegarde ou une copie de la base ne les emporte pas. Quand le système a un trousseau, elles y sont mises sous clé. <a href="security.html">Sécurité et chiffrement</a></p>
+
+      <h2 id="scripts"><span lang="en">Lua scripts and external programs</span><span lang="fr">Scripts Lua et programmes externes</span></h2>
+      <p lang="en">For a price no source offers (a coin with its premium, a watch's value, a fund), Paraige can call a script or a program. Both are set in Settings › Asset prices, then offered in the <span class="ui">“Price source”</span> of assets.</p>
+      <p lang="fr">Pour un cours qu'aucune source ne donne (une pièce avec sa prime, la cote d'une montre, un fonds), Paraige peut appeler un script ou un programme. Les deux se règlent dans Paramètres › Cours des actifs, puis sont proposés dans la <span class="ui">« Source du cours »</span> des actifs.</p>
+      <h3 id="lua"><span lang="en">Lua scripts</span><span lang="fr">Scripts Lua</span></h3>
+      <p lang="en">A Lua script fetches a price from a website. Two come with Paraige (<span class="ui">“Bundled”</span>): <code>boursorama</code> and <code>goldfr</code>. To change one, Paraige creates an editable copy in the scripts folder, which replaces the bundled one (<span class="ui">“Yours”</span>); <span class="ui">“Open the scripts folder”</span> shows where. Scripts run without any access to the computer's files.</p>
+      <p lang="fr">Un script Lua récupère un cours sur un site web. Deux sont fournis avec Paraige (<span class="ui">« Fourni »</span>) : <code>boursorama</code> et <code>goldfr</code>. Pour en modifier un, Paraige crée une copie modifiable dans le dossier des scripts, qui remplace celui fourni (<span class="ui">« Personnel »</span>) ; <span class="ui">« Ouvrir le dossier des scripts »</span> montre où. Les scripts s'exécutent sans aucun accès aux fichiers de l'ordinateur.</p>
+      <h3 id="programs"><span lang="en">External programs</span><span lang="fr">Programmes externes</span></h3>
+      <p lang="en">Any program of this computer (Python, Ruby, a shell script, a call through a VPN…) can give prices. Declare it with a <span class="ui">“Name”</span> (letters, digits, - and _, fixed afterwards), the <span class="ui">“Program”</span> to run, its <span class="ui">“Arguments”</span> and a <span class="ui">“Time limit (seconds)”</span>. Paraige sends it the asset as JSON on its standard input, and reads the prices as JSON on its standard output:</p>
+      <p lang="fr">N'importe quel programme de cet ordinateur (Python, Ruby, un script shell, un appel par un VPN…) peut donner des cours. Déclarez-le avec un <span class="ui">« Nom »</span> (lettres, chiffres, - et _, définitif), le <span class="ui">« Programme »</span> à lancer, ses <span class="ui">« Arguments »</span> et un <span class="ui">« Délai maximal (secondes) »</span>. Paraige lui envoie l'actif en JSON sur son entrée standard, et lit les cours en JSON sur sa sortie standard :</p>
+      <ul>
+        <li lang="en">input: <code>{"version":1, "asset":{"id":12, "code":"…", "name":"…", "type":"GOLD", "currency":"EUR"}, "from":"2026-11-18", "to":"2026-12-02"}</code></li>
+        <li lang="fr">entrée : <code>{"version":1, "asset":{"id":12, "code":"…", "name":"…", "type":"GOLD", "currency":"EUR"}, "from":"2026-11-18", "to":"2026-12-02"}</code></li>
+        <li lang="en">output: <code>{"price":"515.10"}</code>, or <code>{"prices":[{"date":"2026-12-01", "price":"512.40"}]}</code></li>
+        <li lang="fr">sortie : <code>{"price":"515.10"}</code>, ou <code>{"prices":[{"date":"2026-12-01", "price":"512.40"}]}</code></li>
+        <li lang="en">error: a non-zero exit code, with the message on the standard error.</li>
+        <li lang="fr">erreur : un code de sortie non nul, avec le message sur la sortie d'erreur.</li>
+      </ul>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Only programs you trust</span><span lang="fr">Seulement des programmes de confiance</span></p>
+        <p lang="en">A program runs with your rights. Programs are declared on this computer only (in <code>local.json</code>), never in the database: a database you open, a backup or someone else's, can never run a program on your computer.</p>
+        <p lang="fr">Un programme s'exécute avec vos droits. Les programmes sont déclarés sur cet ordinateur seulement (dans <code>local.json</code>), jamais dans la base : une base que vous ouvrez, une sauvegarde ou celle de quelqu'un d'autre, ne peut jamais lancer un programme sur votre ordinateur.</p>
+      </aside>
+
+      <h2 id="manual"><span lang="en">Enter a price by hand</span><span lang="fr">Saisir un cours à la main</span></h2>
+      <p lang="en">On the asset's page, in the <span class="ui">“Prices”</span> card: the date, the unit price, its currency, then <span class="ui">“Save”</span>. A price on a day that already has one replaces it (<span class="ui">“A price already exists on 2026-12-05: it will be replaced.”</span>). The list below shows every price with its source; select some to delete them.</p>
+      <p lang="fr">Sur la page de l'actif, dans la carte <span class="ui">« Cours »</span> : la date, le prix unitaire, sa devise, puis <span class="ui">« Enregistrer »</span>. Un cours un jour qui en a déjà un le remplace (<span class="ui">« Un cours existe déjà au 05/12/2026 : il sera remplacé. »</span>). La liste dessous montre chaque cours avec sa source ; sélectionnez-en pour les supprimer.</p>
+      <p lang="en">Manual prices also work alongside an automatic source: to fill a gap, or to correct a wrong price, which the next updates will leave alone.</p>
+      <p lang="fr">Les cours manuels fonctionnent aussi à côté d'une source automatique : pour combler un trou, ou corriger un cours faux, que les mises à jour suivantes laisseront tranquille.</p>
+
+      <h2 id="problems"><span lang="en">When a price does not come</span><span lang="fr">Quand un cours ne vient pas</span></h2>
+      <p lang="en">Two <a href="alerts.html">alerts</a> warn you:</p>
+      <p lang="fr">Deux <a href="alerts.html">alertes</a> préviennent :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Price update failure”</span>, with the source's message: <span class="ui">“Price update failed for Bitcoin: HTTP 429”</span>.</li>
+        <li lang="fr"><span class="ui">« Échec de récupération d'un cours »</span>, avec le message de la source : <span class="ui">« Échec de récupération du cours de Bitcoin : HTTP 429 »</span>.</li>
+        <li lang="en"><span class="ui">“Automatic price too old”</span>: no new price for 7 days, a delay set in Settings (<span class="ui">“Automatic price old after”</span>). Administration › Assets also shows such a price in orange.</li>
+        <li lang="fr"><span class="ui">« Cours automatique trop ancien »</span> : pas de nouveau cours depuis 7 jours, un délai réglable dans les Paramètres (<span class="ui">« Cours automatique ancien après »</span>). Administration › Actifs montre aussi un tel cours en orange.</li>
+      </ul>
+      <p lang="en">What to do: open the asset's form and click <span class="ui">“Test”</span>. An unknown code means the code, or the code for the source, is wrong; a missing or refused key means checking it in Settings; HTTP 429 means too many requests: wait, or add a key. A source that changes its website can also break a script. Meanwhile, the last price is kept, and you can enter one by hand.</p>
+      <p lang="fr">Que faire : ouvrez le formulaire de l'actif et cliquez sur <span class="ui">« Tester »</span>. Un code inconnu veut dire que le code, ou le code pour la source, est faux ; une clé absente ou refusée, qu'il faut la vérifier dans les Paramètres ; HTTP 429, trop de requêtes : patientez, ou ajoutez une clé. Un site qui change peut aussi casser un script. En attendant, le dernier cours est gardé, et vous pouvez en saisir un à la main.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

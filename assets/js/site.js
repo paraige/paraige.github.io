@@ -2,6 +2,9 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // Screenshots next to this script (assets/img/), from the home page as from docs/.
+  var script = document.currentScript;
+  var images = script ? new URL('../img/', script.src).href : 'assets/img/';
 
   // ---------- Language ----------
 
@@ -16,7 +19,7 @@
     });
     // Screenshots in the chosen language.
     document.querySelectorAll('img[data-shot]').forEach(function (img) {
-      img.src = 'assets/img/' + img.dataset.shot + '-' + lang + '.webp';
+      img.src = images + img.dataset.shot + '-' + lang + '.webp';
     });
     // Each page gives its titles on <html data-title-en data-title-fr>.
     var title = root.getAttribute('data-title-' + lang);
@@ -39,7 +42,7 @@
   // Warm the cache so switching pages does not flash.
   tabs.forEach(function (tab) {
     var preload = new Image();
-    preload.src = 'assets/img/' + tab.dataset.page + '-' + root.dataset.lang + '.webp';
+    preload.src = images + tab.dataset.page + '-' + root.dataset.lang + '.webp';
   });
 
   function select(tab, focus) {
@@ -50,7 +53,7 @@
     });
     var page = tab.dataset.page;
     shot.dataset.shot = page;
-    shot.src = 'assets/img/' + page + '-' + root.dataset.lang + '.webp';
+    shot.src = images + page + '-' + root.dataset.lang + '.webp';
     texts.forEach(function (text) { text.hidden = text.dataset.page !== page; });
     var name = tab.querySelector('[lang="' + root.dataset.lang + '"]');
     shot.alt = name ? name.textContent : '';

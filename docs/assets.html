@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Assets — Paraige documentation" data-title-fr="Actifs — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assets — Paraige documentation</title>
+  <meta name="description" content="ETFs, stocks, crypto, gold, silver, watches, cars, real estate: describe, hold and value them.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="assets">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Assets</span><span lang="fr">Actifs</span></h1>
+      <p class="lede"><span lang="en">ETFs, stocks, crypto, gold, silver, watches, cars, real estate: describe, hold and value them.</span><span lang="fr">ETF, actions, crypto, or, argent, montres, voitures, immobilier : les décrire, les détenir, les valoriser.</span></p>
+      <p lang="en">An <strong>asset</strong> is what you own outside the money in your accounts: ETFs, stocks, crypto, gold, silver, watches, cars, real estate. You record its purchases and sales; Paraige works out the quantity you hold, and its value at the latest known price.</p>
+      <p lang="fr">Un <strong>actif</strong> est ce que vous possédez en dehors de l'argent de vos comptes : ETF, actions, crypto, or, argent, montres, voitures, immobilier. Vous notez ses achats et ses ventes ; Paraige en déduit la quantité détenue, et sa valeur au dernier cours connu.</p>
+
+      <h2 id="types"><span lang="en">Asset types</span><span lang="fr">Les types d'actifs</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th><span lang="en">Code</span><span lang="fr">Code</span></th>
+              <th><span lang="en">Price</span><span lang="fr">Cours</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ui">ETF</span></td>
+              <td><span lang="en">ISIN: <code>LU1681043599</code></span><span lang="fr">ISIN : <code>LU1681043599</code></span></td>
+              <td rowspan="3"><span lang="en">Automatic, or entered by hand. <a href="prices.html">Asset prices</a></span><span lang="fr">Automatique, ou saisi à la main. <a href="prices.html">Cours des actifs</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Stocks</span><span lang="fr">Actions</span></span></td>
+              <td><span lang="en">Depends on the price source: <code>MC.PA</code>, <code>AAPL</code>…</span><span lang="fr">Selon la source du cours : <code>MC.PA</code>, <code>AAPL</code>…</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">Crypto</span></td>
+              <td><span lang="en">Symbol: <code>BTC</code>, <code>ETH</code></span><span lang="fr">Symbole : <code>BTC</code>, <code>ETH</code></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Gold</span><span lang="fr">Or</span></span>, <span class="ui"><span lang="en">Silver</span><span lang="fr">Argent</span></span></td>
+              <td><span lang="en">A coin or a bar chosen in a list (<span class="ui">“Choose a product”</span>): Napoléon 20 F, Krugerrand…</span><span lang="fr">Une pièce ou un lingot choisi dans une liste (<span class="ui">« Choisir un produit »</span>) : Napoléon 20 Frs, Krugerrand…</span></td>
+              <td><span lang="en">The coin's price, or the metal's spot price × its fine weight</span><span lang="fr">Le cours de la pièce, ou le cours spot du métal × son poids fin</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Watches</span><span lang="fr">Montres</span></span>, <span class="ui"><span lang="en">Cars</span><span lang="fr">Voitures</span></span>, <span class="ui"><span lang="en">Real estate</span><span lang="fr">Immobilier</span></span></td>
+              <td><span lang="en">Free identifier: <code>HOME</code>, <code>CAR-2022</code></span><span lang="fr">Identifiant libre : <code>MAISON</code>, <code>VOITURE-2022</code></span></td>
+              <td><span lang="en">An estimate entered by hand, from time to time (<a href="#estimates">below</a>)</span><span lang="fr">Une estimation saisie à la main, de temps en temps (<a href="#estimates">plus bas</a>)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="create"><span lang="en">Create an asset</span><span lang="fr">Créer un actif</span></h2>
+      <p lang="en">Administration › Assets › <span class="ui">“New asset”</span>:</p>
+      <p lang="fr">Administration › Actifs › <span class="ui">« Nouvel actif »</span> :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Type”</span>, then <span class="ui">“Code”</span>: the help under the field says what is expected for that type. Two assets of the same type cannot share a code.</li>
+        <li lang="fr"><span class="ui">« Type »</span>, puis <span class="ui">« Code »</span> : l'aide sous le champ dit ce qui est attendu pour ce type. Deux actifs du même type ne peuvent pas avoir le même code.</li>
+        <li lang="en"><span class="ui">“Label”</span>: the name shown everywhere. Left empty, Paraige proposes one.</li>
+        <li lang="fr"><span class="ui">« Libellé »</span> : le nom affiché partout. Laissé vide, Paraige en propose un.</li>
+        <li lang="en"><span class="ui">“Price source”</span>: where its price comes from. <a href="prices.html">Asset prices</a></li>
+        <li lang="fr"><span class="ui">« Source du cours »</span> : d'où vient son cours. <a href="prices.html">Cours des actifs</a></li>
+        <li lang="en"><span class="ui">“Account”</span>, for ETFs, stocks and crypto: the account holding it, if any (<a href="#account">below</a>).</li>
+        <li lang="fr"><span class="ui">« Compte »</span>, pour les ETF, les actions et les cryptos : le compte qui le détient, s'il y en a un (<a href="#account">plus bas</a>).</li>
+      </ul>
+      <p lang="en">The asset is created with no quantity: add its purchases next.</p>
+      <p lang="fr">L'actif est créé sans quantité : ajoutez ensuite ses achats.</p>
+
+      <h2 id="trades"><span lang="en">Purchases and sales</span><span lang="fr">Achats et ventes</span></h2>
+      <p lang="en">On the asset's page, <span class="ui">“Add a trade”</span>:</p>
+      <p lang="fr">Sur la page de l'actif, <span class="ui">« Ajouter une opération »</span> :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Owners”</span>: who buys or sells, and in what share. <a href="owners.html#shares">Give the shares</a></li>
+        <li lang="fr"><span class="ui">« Détenteurs »</span> : qui achète ou vend, et pour quelle part. <a href="owners.html#shares">Donner les quotes-parts</a></li>
+        <li lang="en"><span class="ui">“Side”</span> (<span class="ui">“Buy”</span> or <span class="ui">“Sell”</span>), <span class="ui">“Date”</span>, <span class="ui">“Quantity”</span>: 0.0125 bitcoin, 3 shares, 1 house.</li>
+        <li lang="fr"><span class="ui">« Sens »</span> (<span class="ui">« Achat »</span> ou <span class="ui">« Vente »</span>), <span class="ui">« Date »</span>, <span class="ui">« Quantité »</span> : 0,0125 bitcoin, 3 parts, 1 maison.</li>
+        <li lang="en"><span class="ui">“Unit price”</span> and its <span class="ui">“Currency”</span>: the price of one unit, as on your broker's statement.</li>
+        <li lang="fr"><span class="ui">« Prix unitaire »</span> et sa <span class="ui">« Devise »</span> : le prix d'une unité, comme sur l'avis d'opéré de votre courtier.</li>
+        <li lang="en"><span class="ui">“Fees”</span>: the total amount of the fees for this trade, brokerage included, not a percentage.</li>
+        <li lang="fr"><span class="ui">« Frais »</span> : le montant total des frais de l'opération, courtage compris, pas un pourcentage.</li>
+      </ul>
+      <p lang="en">Paraige refuses a quantity of zero, a negative price or fees, and a sale for more than an owner holds on that date (<span class="ui">“Sale refused: an owner would sell more than they hold on that date.”</span>). For the same reason, a purchase cannot be deleted if a later sale relies on it: delete the sale first.</p>
+      <p lang="fr">Paraige refuse une quantité nulle, un prix ou des frais négatifs, et une vente de plus que ce qu'un détenteur possède à cette date (<span class="ui">« Vente refusée : un détenteur vendrait plus qu'il ne détient à cette date. »</span>). Pour la même raison, un achat ne peut pas être supprimé si une vente ultérieure en dépend : supprimez d'abord la vente.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Regular investments</span><span lang="fr">Les versements programmés</span></p>
+        <p lang="en">For an ETF bought every month, enter each purchase as it shows on your statements: Paraige needs the date, quantity and price of each one to know what you hold at any date, and what you invested.</p>
+        <p lang="fr">Pour un ETF acheté chaque mois, saisissez chaque achat comme il apparaît sur vos relevés : Paraige a besoin de la date, de la quantité et du prix de chacun pour savoir ce que vous détenez à toute date, et ce que vous avez investi.</p>
+      </aside>
+
+      <h2 id="value"><span lang="en">Value, amount invested and gain</span><span lang="fr">Valeur, investi et plus-value</span></h2>
+      <ul>
+        <li lang="en"><strong><span class="ui">“Value”</span></strong> = quantity held × last known price. An asset with no price at all is worth 0.</li>
+        <li lang="fr"><strong><span class="ui">« Valeur »</span></strong> = quantité détenue × dernier cours connu. Un actif sans aucun cours vaut 0.</li>
+        <li lang="en"><strong><span class="ui">“Invested”</span></strong>, by the average cost method: each purchase adds its quantity × price, plus its fees; each sale removes its share of the cost (selling a quarter of the quantity removes a quarter of the amount invested).</li>
+        <li lang="fr"><strong><span class="ui">« Investi »</span></strong>, selon la méthode du prix de revient moyen : chaque achat ajoute sa quantité × son prix, plus ses frais ; chaque vente retire sa part du coût (vendre le quart de la quantité retire le quart de l'investi).</li>
+        <li lang="en"><strong><span class="ui">“Unrealized gain”</span></strong> = value − invested, before taxes.</li>
+        <li lang="fr"><strong><span class="ui">« +/- latente »</span></strong> = valeur − investi, avant impôts.</li>
+      </ul>
+      <p lang="en">For an asset priced in another currency, each purchase is converted at the rate of its own day, and the value at today's rate: the gain includes the currency's move. <a href="currencies.html">Currencies</a></p>
+      <p lang="fr">Pour un actif coté dans une autre devise, chaque achat est converti au taux de son jour, et la valeur au taux du jour : la plus-value comprend l'évolution de la devise. <a href="currencies.html">Devises</a></p>
+
+      <h2 id="estimates"><span lang="en">Real estate, cars, watches</span><span lang="fr">Immobilier, voitures, montres</span></h2>
+      <p lang="en">Their purchase is a trade like any other: quantity 1, the purchase price as unit price, and the costs (notary, agency) as fees. Their value is an <strong>estimate you enter</strong> on the asset's page, in the <span class="ui">“Prices”</span> card: a date, an amount, <span class="ui">“Save”</span>. Once or twice a year is enough; until then, the last estimate is kept.</p>
+      <p lang="fr">Leur achat est une opération comme les autres : quantité 1, le prix d'achat comme prix unitaire, et les frais (notaire, agence) en frais. Leur valeur est une <strong>estimation que vous saisissez</strong> sur la page de l'actif, dans la carte <span class="ui">« Cours »</span> : une date, un montant, <span class="ui">« Enregistrer »</span>. Une ou deux fois par an suffit ; d'ici là, la dernière estimation est gardée.</p>
+      <p lang="en">If an asset you hold has no price at all in the current year, an <a href="alerts.html">alert</a> reminds you: <span class="ui">“Apartment: no price in 2026”</span>.</p>
+      <p lang="fr">Si un actif détenu n'a aucun cours dans l'année en cours, une <a href="alerts.html">alerte</a> le rappelle : <span class="ui">« Appartement : aucun cours en 2026 »</span>.</p>
+
+      <h2 id="account"><span lang="en">The account holding an asset</span><span lang="fr">Le compte qui détient un actif</span></h2>
+      <p lang="en">ETFs and stocks are usually held in a brokerage account, crypto on a platform. Attach the asset to that account: <span class="ui">“Edit”</span> › <span class="ui">“Account”</span>, or <span class="ui">“Attach to an account…”</span> under the asset's name. The account is then worth the value of its assets, and the balance given by the bank is shown next to it for comparison. The asset still counts once in your wealth, under its type. <a href="accounts.html#held-assets">An account holding assets</a></p>
+      <p lang="fr">Les ETF et les actions sont le plus souvent détenus dans un PEA ou un compte titres, les cryptos sur une plateforme. Rattachez l'actif à ce compte : <span class="ui">« Modifier »</span> › <span class="ui">« Compte »</span>, ou <span class="ui">« Rattacher à un compte… »</span> sous le nom de l'actif. Le compte vaut alors la valeur de ses actifs, et le solde donné par la banque s'affiche à côté pour comparaison. L'actif compte toujours une seule fois dans le patrimoine, sous son type. <a href="accounts.html#held-assets">Un compte qui détient des actifs</a></p>
+      <p lang="en">An asset is held in one account at most, and only ETFs, stocks and crypto can be: gold, silver, real estate, cars and watches are held directly. For crypto kept in your own wallet, leave <span class="ui">“None (held outside any account)”</span>.</p>
+      <p lang="fr">Un actif est détenu dans un compte au plus, et seuls les ETF, les actions et les cryptos peuvent l'être : l'or, l'argent, l'immobilier, les voitures et les montres sont détenus en direct. Pour des cryptos gardées dans votre propre portefeuille, laissez <span class="ui">« Aucun (détenu hors compte) »</span>.</p>
+
+      <h2 id="page"><span lang="en">An asset's page</span><span lang="fr">La page d'un actif</span></h2>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/asset-page" src="../assets/img/docs/asset-page-en.webp" width="1440" height="901" loading="lazy"
+               alt="Page of an ETF: quantity, last price, value, invested and unrealized gain, evolution chart, trades and prices">
+        </div>
+        <figcaption><span lang="en">An ETF bought every month, held in a brokerage account.</span><span lang="fr">Un ETF acheté chaque mois, détenu dans un PEA.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en">Under the name: its type, its code, the account holding it, and the <a href="owners.html#filter">owner</a> filter.</li>
+        <li lang="fr">Sous le nom : son type, son code, le compte qui le détient, et le filtre par <a href="owners.html#filter">détenteur</a>.</li>
+        <li lang="en">Its price source, the date of the last update and <span class="ui">“Update the price”</span>, for an automatic price.</li>
+        <li lang="fr">Sa source de cours, la date de la dernière mise à jour et <span class="ui">« Mettre à jour le cours »</span>, pour un cours automatique.</li>
+        <li lang="en">Quantity, last price, value, invested, unrealized gain.</li>
+        <li lang="fr">Quantité, dernier cours, valeur, investi, plus-value latente.</li>
+        <li lang="en"><span class="ui">“Evolution”</span>: the value of the holding, or the price (<span class="ui">“Value”</span> / <span class="ui">“Price”</span>).</li>
+        <li lang="fr"><span class="ui">« Évolution »</span> : la valeur de la position, ou le cours (<span class="ui">« Valeur »</span> / <span class="ui">« Cours »</span>).</li>
+        <li lang="en"><span class="ui">“Trades”</span> and <span class="ui">“Prices”</span>. The cross at the end of a trade deletes it: a trade is not edited, delete it and enter it again. Select prices to delete them.</li>
+        <li lang="fr"><span class="ui">« Opérations »</span> et <span class="ui">« Cours »</span>. La croix au bout d'une opération la supprime : une opération ne se modifie pas, supprimez-la et saisissez-la à nouveau. Sélectionnez des cours pour les supprimer.</li>
+      </ul>
+
+      <h2 id="overview"><span lang="en">The Assets pages</span><span lang="fr">Les pages Actifs</span></h2>
+      <p lang="en"><strong>Assets</strong> (in Pages) shows the value of your holdings today, by type, then asset by asset when you choose a type at the top: value, unrealized gain in euros and in percent, invested. Next to it, their breakdown; below, their evolution. Gains are before taxes.</p>
+      <p lang="fr"><strong>Actifs</strong> (dans Pages) montre la valeur de vos positions aujourd'hui, par type, puis actif par actif quand vous choisissez un type en haut : valeur, plus-value latente en euros et en pourcentage, investi. À côté, leur répartition ; dessous, leur évolution. Les plus-values sont avant impôts.</p>
+      <figure>
+        <div class="window">
+          <img data-shot="assets" src="../assets/img/assets-en.webp" width="1440" height="901" loading="lazy"
+               alt="Assets page: value, unrealized gain and amount invested by type, breakdown and evolution">
+        </div>
+        <figcaption><span lang="en">The assets of a fictitious household, by type.</span><span lang="fr">Les actifs d'un foyer fictif, par type.</span></figcaption>
+      </figure>
+      <p lang="en"><strong>Administration › Assets</strong> is where they are managed: the assets by type, with their holders, their last price (in orange when it is old), their price source and the result of its last update. <span class="ui">“Update prices”</span> fetches all the automatic prices at once.</p>
+      <p lang="fr"><strong>Administration › Actifs</strong> sert à les gérer : les actifs par type, avec leurs détenteurs, leur dernier cours (en orange s'il est ancien), leur source de cours et le résultat de sa dernière mise à jour. <span class="ui">« Mettre à jour les cours »</span> récupère tous les cours automatiques d'un coup.</p>
+
+      <h2 id="delete"><span lang="en">Delete an asset</span><span lang="fr">Supprimer un actif</span></h2>
+      <p lang="en">An asset can only be deleted without any trade left: <span class="ui">“Cannot delete: 37 trade(s). Delete the trades first.”</span> Its prices are deleted with it. An asset sold in full needs no deleting: with a quantity of zero, it no longer counts, and its history stays.</p>
+      <p lang="fr">Un actif ne se supprime que s'il ne lui reste aucune opération : <span class="ui">« Suppression impossible : 37 opération(s). Supprimez d'abord les opérations. »</span> Ses cours sont supprimés avec lui. Un actif vendu en totalité n'a pas besoin d'être supprimé : à quantité nulle, il ne compte plus, et son historique reste.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

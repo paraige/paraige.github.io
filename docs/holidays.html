@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Holidays — Paraige documentation" data-title-fr="Vacances — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holidays — Paraige documentation</title>
+  <meta name="description" content="The cost of each trip, taken automatically from the spending made during its dates.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="holidays">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Holidays</span><span lang="fr">Vacances</span></h1>
+      <p class="lede"><span lang="en">The cost of each trip, taken automatically from the spending made during its dates.</span><span lang="fr">Le coût de chaque séjour, repris automatiquement des dépenses faites pendant ses dates.</span></p>
+      <p lang="en">How much did the summer in Corsica really cost? Create a stay with its dates: Paraige gathers the spending of those days, from every account, and leaves out what would have been paid anyway.</p>
+      <p lang="fr">Combien a vraiment coûté l'été en Corse ? Créez un séjour avec ses dates : Paraige rassemble les dépenses de ces jours-là, sur tous les comptes, et laisse de côté ce qui aurait été payé de toute façon.</p>
+
+      <h2 id="create"><span lang="en">Create a stay</span><span lang="fr">Créer un séjour</span></h2>
+      <p lang="en">Pages › <span class="ui">“Holidays”</span>, then <span class="ui">“New stay”</span>:</p>
+      <p lang="fr">Pages › <span class="ui">« Vacances »</span>, puis <span class="ui">« Nouveau séjour »</span> :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Title”</span>, and the dates <span class="ui">“From”</span> and <span class="ui">“To”</span>, both included;</li>
+        <li lang="fr"><span class="ui">« Titre »</span>, et les dates <span class="ui">« Du »</span> et <span class="ui">« Au »</span>, toutes deux comprises ;</li>
+        <li lang="en"><span class="ui">“Owner”</span>: who went, or <span class="ui">“All (family)”</span>. It is a note: the cost still takes the spending of every account;</li>
+        <li lang="fr"><span class="ui">« Détenteur »</span> : qui est parti, ou <span class="ui">« Tous (famille) »</span>. C'est une indication : le coût reprend quand même les dépenses de tous les comptes ;</li>
+        <li lang="en">a <span class="ui">“Description”</span> and a <span class="ui">“Budget”</span>, both optional.</li>
+        <li lang="fr">une <span class="ui">« Description »</span> et un <span class="ui">« Budget »</span>, facultatifs.</li>
+      </ul>
+      <p lang="en">A stay can be created before leaving: with a budget, you follow it as the days go by.</p>
+      <p lang="fr">Un séjour peut se créer avant le départ : avec un budget, vous le suivez au fil des jours.</p>
+
+      <h2 id="automatic"><span lang="en">What is counted</span><span lang="fr">Ce qui est compté</span></h2>
+      <p lang="en">Every transaction of every account booked within the dates of the stay, <strong>except</strong> those of categories ticked <span class="ui">“Fixed”</span>, <span class="ui">“Income”</span> or <span class="ui">“Transfer”</span>: the rent, the salary and the money moved between your accounts are not part of the holidays. Uncategorized transactions are counted. <a href="categorization.html#categories">The four flags of a category</a></p>
+      <p lang="fr">Tous les mouvements de tous les comptes comptabilisés pendant les dates du séjour, <strong>sauf</strong> ceux des catégories cochées <span class="ui">« Fixe »</span>, <span class="ui">« Revenu »</span> ou <span class="ui">« Virement »</span> : le loyer, le salaire et l'argent déplacé entre vos comptes ne font pas partie des vacances. Les mouvements non catégorisés sont comptés. <a href="categorization.html#categories">Les quatre cases d'une catégorie</a></p>
+      <p lang="en">The amount spent is the total of the transactions counted, refunds deducted, converted into your reference currency at the rate of each day: a meal paid in dollars counts for what it cost in euros that day.</p>
+      <p lang="fr">Le montant dépensé est le total des mouvements comptés, remboursements déduits, converti dans votre devise de référence au taux de chaque jour : un repas payé en dollars compte pour ce qu'il a coûté en euros ce jour-là.</p>
+
+      <h2 id="list"><span lang="en">The list of stays</span><span lang="fr">La liste des séjours</span></h2>
+      <p lang="en">The page lists the stays with their dates, <span class="ui">“Length”</span> in days, what was <span class="ui">“Spent”</span>, the <span class="ui">“Budget”</span> and the <span class="ui">“Progress”</span>, with the gap: in green what is left, in red the overrun. Filter by year (of the start date), search a title, sort by date or title. The total sums the stays shown.</p>
+      <p lang="fr">La page liste les séjours avec leurs dates, leur <span class="ui">« Durée »</span> en jours, ce qui a été <span class="ui">« Dépensé »</span>, le <span class="ui">« Budget »</span> et l'<span class="ui">« Avancement »</span>, avec l'écart : en vert ce qui reste, en rouge le dépassement. Filtrez par année (celle du début), cherchez un titre, triez par date ou par titre. Le total additionne les séjours affichés.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/holidays" src="../assets/img/docs/holidays-en.webp" width="1440" height="901" loading="lazy" alt="Holidays: filters by year, search and sort, then five stays with dates, length, spent, budget and progress, and the total"></div>
+        <figcaption><span lang="en">Five stays: one to come, two over budget.</span><span lang="fr">Cinq séjours : un à venir, deux au-delà du budget.</span></figcaption>
+      </figure>
+
+      <h2 id="stay"><span lang="en">The page of a stay</span><span lang="fr">La page d'un séjour</span></h2>
+      <p lang="en">Click a stay to open it: its dates, length, what was spent against the budget, then the <span class="ui">“Transactions counted”</span>, and at the bottom the spending <span class="ui">“By category”</span> with each one's share.</p>
+      <p lang="fr">Cliquez sur un séjour pour l'ouvrir : ses dates, sa durée, ce qui a été dépensé face au budget, puis les <span class="ui">« Mouvements retenus »</span>, et en bas les dépenses <span class="ui">« Par catégorie »</span> avec la part de chacune.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/holiday-detail" src="../assets/img/docs/holiday-detail-en.webp" width="1440" height="901" loading="lazy" alt="The Corse stay: dates, length 15 days, spent 4,572.40 euros against a budget of 3,000, 152 %, then the 19 transactions counted, each with an Exclude button"></div>
+        <figcaption><span lang="en">A stay of 15 days: 19 transactions counted, from four accounts, one of them in dollars.</span><span lang="fr">Un séjour de 15 jours : 19 mouvements retenus, sur quatre comptes, dont un en dollars.</span></figcaption>
+      </figure>
+      <p lang="en">The automatic choice can be corrected:</p>
+      <p lang="fr">Le choix automatique se corrige :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Exclude”</span> takes out a transaction that has nothing to do with the trip (a bill paid during the stay). It goes into <span class="ui">“Excluded”</span>, where <span class="ui">“Restore”</span> brings it back.</li>
+        <li lang="fr"><span class="ui">« Exclure »</span> retire un mouvement qui n'a rien à voir avec le voyage (une facture réglée pendant le séjour). Il passe dans <span class="ui">« Exclus »</span>, où <span class="ui">« Restaurer »</span> le remet.</li>
+        <li lang="en"><span class="ui">“Add a transaction”</span> brings in one paid outside the dates: the rental booked in March, the train tickets. Search its label (2 characters at least), then <span class="ui">“Add”</span>. It is marked <span class="ui">“Added”</span>, and <span class="ui">“Remove”</span> takes it out again.</li>
+        <li lang="fr"><span class="ui">« Ajouter un mouvement »</span> fait entrer un paiement fait en dehors des dates : la location réservée en mars, les billets de train. Cherchez son libellé (2 caractères au moins), puis <span class="ui">« Ajouter »</span>. Il est marqué <span class="ui">« Ajouté »</span>, et <span class="ui">« Retirer »</span> le fait ressortir.</li>
+      </ul>
+      <p lang="en">Changing the dates later keeps these choices. <span class="ui">“Edit”</span> changes the stay; <span class="ui">“Delete”</span> deletes it, and the transactions stay. The details of a transaction say which stays it belongs to. <a href="transactions.html#details">The details of a transaction</a></p>
+      <p lang="fr">Changer les dates ensuite garde ces choix. <span class="ui">« Modifier »</span> change le séjour ; <span class="ui">« Supprimer »</span> le supprime, et les mouvements restent. Le détail d'un mouvement indique à quels séjours il appartient. <a href="transactions.html#details">Le détail d'un mouvement</a></p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

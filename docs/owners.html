@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Owners and shares — Paraige documentation" data-title-fr="Détenteurs et quotes-parts — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owners and shares — Paraige documentation</title>
+  <meta name="description" content="Follow a household: add owners, share an account or an asset, see each one&#x27;s wealth.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="owners">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Owners and shares</span><span lang="fr">Détenteurs et quotes-parts</span></h1>
+      <p class="lede"><span lang="en">Follow a household: add owners, share an account or an asset, see each one's wealth.</span><span lang="fr">Suivre un foyer : ajouter des détenteurs, partager un compte ou un actif, voir le patrimoine de chacun.</span></p>
+      <p lang="en">An <strong>owner</strong> is a person whose wealth you follow: you, your partner, a child. Each account, each asset purchase and each loan says who it belongs to, and in what <strong>share</strong>. Paraige can then show the wealth of the whole household, or of one person.</p>
+      <p lang="fr">Un <strong>détenteur</strong> est une personne dont vous suivez le patrimoine : vous, votre conjoint, un enfant. Chaque compte, chaque achat d'actif et chaque emprunt dit à qui il appartient, et pour quelle <strong>quote-part</strong>. Paraige peut alors montrer le patrimoine du foyer entier, ou d'une seule personne.</p>
+
+      <h2 id="add"><span lang="en">Add an owner</span><span lang="fr">Ajouter un détenteur</span></h2>
+      <p lang="en">The first owner is created on the welcome screen. For the others: Administration › Owners › <span class="ui">“New owner”</span>, a name, then <span class="ui">“Save”</span>. Two owners cannot have the same name.</p>
+      <p lang="fr">Le premier détenteur se crée sur l'écran de bienvenue. Pour les suivants : Administration › Détenteurs › <span class="ui">« Nouveau détenteur »</span>, un nom, puis <span class="ui">« Enregistrer »</span>. Deux détenteurs ne peuvent pas porter le même nom.</p>
+      <p lang="en">The list shows, for each owner, how many accounts, asset trades and loans they have a share of. Click a row to rename or delete the owner. Renaming changes nothing else: the shares stay as they are.</p>
+      <p lang="fr">La liste indique, pour chaque détenteur, de combien de comptes, d'opérations d'actifs et d'emprunts il a une part. Cliquez sur une ligne pour renommer ou supprimer le détenteur. Le renommer ne change rien d'autre : les quotes-parts restent les mêmes.</p>
+
+      <h2 id="shares"><span lang="en">Give the shares</span><span lang="fr">Donner les quotes-parts</span></h2>
+      <p lang="en">Shares are entered in three places, always with the same <span class="ui">“Owners”</span> field:</p>
+      <p lang="fr">Les quotes-parts se saisissent à trois endroits, toujours avec le même champ <span class="ui">« Détenteurs »</span> :</p>
+      <ul>
+        <li lang="en"><strong>An account</strong>: in its form (Administration › Accounts, then <span class="ui">“Edit”</span> on the account's page). <a href="accounts.html">Banks and accounts</a></li>
+        <li lang="fr"><strong>Un compte</strong> : dans son formulaire (Administration › Comptes, puis <span class="ui">« Modifier »</span> sur la page du compte). <a href="accounts.html">Banques et comptes</a></li>
+        <li lang="en"><strong>An asset</strong>: on each purchase and each sale, not on the asset itself. The same asset can thus be bought by one person, then by two. <a href="assets.html">Assets</a></li>
+        <li lang="fr"><strong>Un actif</strong> : sur chaque achat et chaque vente, pas sur l'actif lui-même. Un même actif peut ainsi être acheté par une personne, puis par deux. <a href="assets.html">Actifs</a></li>
+        <li lang="en"><strong>A loan</strong>: its borrowers, in the loan's form. <a href="loans.html">Loans</a></li>
+        <li lang="fr"><strong>Un emprunt</strong> : ses emprunteurs, dans le formulaire de l'emprunt. <a href="loans.html">Emprunts</a></li>
+      </ul>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/account-form" src="../assets/img/docs/account-form-en.webp" width="1440" height="901" loading="lazy"
+               alt="Form of a joint account: Camille 50 %, Thomas 50 %, total 100 %">
+        </div>
+        <figcaption><span lang="en">A joint account held half and half: one row per owner, the total under the rows.</span><span lang="fr">Un compte joint détenu à moitié chacun : une ligne par détenteur, le total sous les lignes.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en">One row per owner, with their share in percent: <code>50</code>, <code>33.33</code> (two decimals at most).</li>
+        <li lang="fr">Une ligne par détenteur, avec sa part en pourcentage : <code>50</code>, <code>33,33</code> (deux décimales au plus).</li>
+        <li lang="en"><span class="ui">“Add an owner”</span> adds a row; the cross removes one.</li>
+        <li lang="fr"><span class="ui">« Ajouter un détenteur »</span> ajoute une ligne ; la croix en retire une.</li>
+        <li lang="en"><span class="ui">“Equal shares”</span> splits 100 % between the rows: 50 / 50, or 33.34 / 33.33 / 33.33 for three.</li>
+        <li lang="fr"><span class="ui">« Parts égales »</span> partage 100 % entre les lignes : 50 / 50, ou 33,34 / 33,33 / 33,33 à trois.</li>
+        <li lang="en">The total is shown live, in red until it reaches 100 %.</li>
+        <li lang="fr">Le total s'affiche au fur et à mesure, en rouge tant qu'il n'atteint pas 100 %.</li>
+      </ul>
+      <p lang="en">Paraige refuses to save when no owner is chosen (<span class="ui">“Choose at least one owner”</span>), when the same person appears twice (<span class="ui">“An owner is listed twice”</span>) or when the shares do not add up to 100 % (<span class="ui">“Shares must add up to 100%”</span>).</p>
+      <p lang="fr">Paraige refuse d'enregistrer si aucun détenteur n'est choisi (<span class="ui">« Choisissez au moins un détenteur »</span>), si la même personne apparaît deux fois (<span class="ui">« Un détenteur apparaît deux fois »</span>) ou si les parts ne font pas 100 % (<span class="ui">« Le total des quotes-parts doit faire 100 % »</span>).</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">For a new purchase</span><span lang="fr">Pour un nouvel achat</span></p>
+        <p lang="en">The form of a purchase proposes the people who already hold the asset, in equal shares. If the asset's page is filtered on one owner, it proposes that owner at 100 %.</p>
+        <p lang="fr">Le formulaire d'un achat propose les personnes qui détiennent déjà l'actif, à parts égales. Si la page de l'actif est filtrée sur un détenteur, il propose ce détenteur à 100 %.</p>
+      </aside>
+
+      <h2 id="examples"><span lang="en">Common cases</span><span lang="fr">Cas courants</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="en">Situation</span><span lang="fr">Situation</span></th>
+              <th><span lang="en">Owners and shares</span><span lang="fr">Détenteurs et quotes-parts</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span lang="en">Personal account</span><span lang="fr">Compte personnel</span></td>
+              <td><span lang="en">Its holder, 100 %</span><span lang="fr">Son titulaire, 100 %</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">Joint account of a couple</span><span lang="fr">Compte joint d'un couple</span></td>
+              <td><span lang="en">Each partner, 50 %</span><span lang="fr">Chacun des deux, 50 %</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">A child's savings account</span><span lang="fr">Livret d'un enfant</span></td>
+              <td><span lang="en">The child, as an owner of their own, 100 %</span><span lang="fr">L'enfant, comme détenteur à part entière, 100 %</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">A house bought 60 / 40</span><span lang="fr">Une maison achetée à 60 / 40</span></td>
+              <td><span lang="en">On the purchase: 60 % and 40 %</span><span lang="fr">Sur l'achat : 60 % et 40 %</span></td>
+            </tr>
+            <tr>
+              <td><span lang="en">A mortgage taken out together</span><span lang="fr">Un prêt immobilier à deux</span></td>
+              <td><span lang="en">Each borrower's share of the debt, often 50 %</span><span lang="fr">La part de la dette de chaque emprunteur, souvent 50 %</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">Shares describe who owns what, not who pays: a joint account fed only by one salary is still held half and half if both partners own it.</p>
+      <p lang="fr">Les quotes-parts disent qui possède quoi, pas qui paie : un compte joint alimenté par un seul salaire reste détenu à moitié chacun si les deux en sont propriétaires.</p>
+
+      <h2 id="filter"><span lang="en">See one person's wealth</span><span lang="fr">Voir le patrimoine d'une personne</span></h2>
+      <p lang="en">At the top of most pages, <span class="ui">“Owner: All | Camille | Thomas”</span> chooses whose wealth is shown. <span class="ui">“All”</span> is the whole household. With one owner, each amount is multiplied by their share: a joint account held 50 / 50 counts for half of its balance, a loan for half of what is still owed.</p>
+      <p lang="fr">En haut de la plupart des pages, <span class="ui">« Détenteur : Tous | Camille | Thomas »</span> choisit le patrimoine affiché. <span class="ui">« Tous »</span>, c'est le foyer entier. Avec un détenteur, chaque montant est multiplié par sa quote-part : un compte joint détenu à 50 / 50 compte pour la moitié de son solde, un emprunt pour la moitié de ce qui reste dû.</p>
+      <p lang="en">The filter is on the Home, Cash flow, Recap, Projection, Accounts, Assets, Loans and Fixed charges pages, and on an asset's page. In All transactions, the <span class="ui">“Owner”</span> filter keeps the transactions of their accounts, and the totals count their share.</p>
+      <p lang="fr">Le filtre est sur les pages Accueil, Flux, Récap, Projection, Comptes, Actifs, Emprunts et Frais fixes, et sur la page d'un actif. Dans Tous les mouvements, le filtre <span class="ui">« Détenteur »</span> garde les mouvements de ses comptes, et les totaux comptent sa part.</p>
+      <p lang="en">The figures of each person always add up to the household's: Camille's net worth plus Thomas's equals the net worth of “All”, give or take a rounded cent.</p>
+      <p lang="fr">Les chiffres de chacun s'additionnent toujours pour donner ceux du foyer : le patrimoine net de Camille plus celui de Thomas égale celui de « Tous », à un centime d'arrondi près.</p>
+
+      <h2 id="delete"><span lang="en">Delete an owner</span><span lang="fr">Supprimer un détenteur</span></h2>
+      <p lang="en">An owner can only be deleted once nothing refers to them any more. Otherwise, their form says what is in the way: <span class="ui">“Cannot delete: 2 account(s), 5 asset trade(s) and 1 loan(s) attached.”</span> Give those shares to someone else first, or delete what is no longer needed. Deleting cannot be undone.</p>
+      <p lang="fr">Un détenteur ne se supprime que lorsque plus rien ne le désigne. Sinon, son formulaire dit ce qui l'en empêche : <span class="ui">« Suppression impossible : 2 compte(s), 5 opération(s) d'actifs et 1 emprunt(s) rattachés. »</span> Donnez d'abord ces quotes-parts à quelqu'un d'autre, ou supprimez ce qui ne sert plus. La suppression est définitive.</p>
+
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">Owners are not user accounts</span><span lang="fr">Les détenteurs ne sont pas des comptes d'utilisateur</span></p>
+        <p lang="en">There is no login per person: whoever opens Paraige on this computer sees the whole household. To keep the data from other users of the computer, <a href="security.html">encrypt the database</a>.</p>
+        <p lang="fr">Il n'y a pas de connexion par personne : qui ouvre Paraige sur cet ordinateur voit tout le foyer. Pour protéger les données des autres utilisateurs de l'ordinateur, <a href="security.html">chiffrez la base</a>.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

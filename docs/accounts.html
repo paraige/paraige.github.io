@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Banks and accounts — Paraige documentation" data-title-fr="Banques et comptes — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banks and accounts — Paraige documentation</title>
+  <meta name="description" content="Create banks and accounts, account types, close rather than delete, the account page.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="accounts">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Banks and accounts</span><span lang="fr">Banques et comptes</span></h1>
+      <p class="lede"><span lang="en">Create banks and accounts, account types, close rather than delete, the account page.</span><span lang="fr">Créer ses banques et ses comptes, les types de comptes, clôturer plutôt que supprimer, la page d'un compte.</span></p>
+      <p lang="en">An <strong>account</strong> is anything that holds money: a checking account, a savings account, a brokerage account, a card, the cash in your wallet. It belongs to one or more <a href="owners.html">owners</a>, usually at a <strong>bank</strong>, and its value is its last <a href="balances.html">balance</a>.</p>
+      <p lang="fr">Un <strong>compte</strong>, c'est tout ce qui contient de l'argent : un compte courant, un livret, un compte titres, une carte, les espèces de votre portefeuille. Il appartient à un ou plusieurs <a href="owners.html">détenteurs</a>, le plus souvent dans une <strong>banque</strong>, et sa valeur est son dernier <a href="balances.html">solde</a>.</p>
+
+      <h2 id="banks"><span lang="en">Banks</span><span lang="fr">Les banques</span></h2>
+      <p lang="en">Administration › Banks &amp; CSV formats › <span class="ui">“New bank”</span>: a name and a country. Paraige suggests the names of French banks as you type. A bank's page lists its accounts and the <a href="csv-formats.html">CSV formats</a> of its statements.</p>
+      <p lang="fr">Administration › Banques &amp; formats CSV › <span class="ui">« Nouvelle banque »</span> : un nom et un pays. Paraige propose les noms des banques françaises au fil de la frappe. La page d'une banque liste ses comptes et les <a href="csv-formats.html">formats CSV</a> de ses relevés.</p>
+      <p lang="en">A bank can also be created from an account's form: <span class="ui">“+ New bank…”</span> at the end of the <span class="ui">“Bank”</span> list. An account does not need one (<span class="ui">“No bank”</span>): cash, for example.</p>
+      <p lang="fr">Une banque peut aussi se créer depuis le formulaire d'un compte : <span class="ui">« + Nouvelle banque… »</span> en bas de la liste <span class="ui">« Banque »</span>. Un compte peut s'en passer (<span class="ui">« Aucune banque »</span>) : les espèces, par exemple.</p>
+
+      <h2 id="create"><span lang="en">Create an account</span><span lang="fr">Créer un compte</span></h2>
+      <p lang="en">Administration › Accounts lists the accounts by owner; a joint account appears in the group of each of its owners, with their share. <span class="ui">“New account”</span>, at the top, opens an empty form; <span class="ui">“Add an account”</span>, in an owner's group, opens one with that owner already chosen.</p>
+      <p lang="fr">Administration › Comptes liste les comptes par détenteur ; un compte joint apparaît dans le groupe de chacun de ses détenteurs, avec sa part. <span class="ui">« Nouveau compte »</span>, en haut, ouvre un formulaire vide ; <span class="ui">« Ajouter un compte »</span>, dans le groupe d'un détenteur, en ouvre un où ce détenteur est déjà choisi.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th><span lang="en">Field</span><span lang="fr">Champ</span></th>
+              <th><span lang="en">What to enter</span><span lang="fr">Ce qu'on y met</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="ui"><span lang="en">Owners</span><span lang="fr">Détenteurs</span></span></td>
+              <td><span lang="en">Who holds the account, and in what share. <a href="owners.html#shares">Give the shares</a></span><span lang="fr">Qui détient le compte, et pour quelle part. <a href="owners.html#shares">Donner les quotes-parts</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Bank</span><span lang="fr">Banque</span></span></td>
+              <td><span lang="en">Optional. Used to read its statements and to connect the bank.</span><span lang="fr">Facultative. Sert à lire ses relevés et à connecter la banque.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Account name</span><span lang="fr">Nom du compte</span></span></td>
+              <td><span lang="en">Required. Shown with the bank: “Livret A - BoursoBank”. Paraige warns if another account already has this name and these owners.</span><span lang="fr">Obligatoire. Affiché avec la banque : « Livret A - BoursoBank ». Paraige prévient si un autre compte a déjà ce nom et ces détenteurs.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">Type</span></td>
+              <td><span lang="en">See <a href="#types">below</a>.</span><span lang="fr">Voir <a href="#types">plus bas</a>.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui">IBAN</span></td>
+              <td><span lang="en">Optional, for your reference. Paraige points out an IBAN that looks unusual, and saves it anyway.</span><span lang="fr">Facultatif, pour mémoire. Paraige signale un IBAN qui semble inhabituel, et l'enregistre quand même.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Currency</span><span lang="fr">Devise</span></span></td>
+              <td><span lang="en">The account's currency. Changing it later does not convert the amounts already recorded. <a href="currencies.html">Currencies</a></span><span lang="fr">La devise du compte. La changer ensuite ne convertit pas les montants déjà enregistrés. <a href="currencies.html">Devises</a></span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Interest rate (%)</span><span lang="fr">Taux d'intérêt (%)</span></span></td>
+              <td><span lang="en">What the account earns a year, between 0 and 100 %. Used by the <a href="projection.html">projection</a> to grow your cash.</span><span lang="fr">Ce que le compte rapporte par an, entre 0 et 100 %. Sert à la <a href="projection.html">projection</a> pour faire fructifier la trésorerie.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Opened on, Closed on</span><span lang="fr">Ouvert le, Clôturé le</span></span></td>
+              <td><span lang="en">Optional. The account counts in your wealth until its closing date.</span><span lang="fr">Facultatifs. Le compte compte dans le patrimoine jusqu'à sa date de clôture.</span></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">Blocked until</span><span lang="fr">Bloqué jusqu'au</span></span></td>
+              <td><span lang="en">For money you cannot withdraw before a date. See <a href="#blocked">below</a>.</span><span lang="fr">Pour de l'argent qu'on ne peut pas retirer avant une date. Voir <a href="#blocked">plus bas</a>.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="types"><span lang="en">Account types</span><span lang="fr">Les types de comptes</span></h3>
+      <p lang="en">The type groups accounts on the Accounts page and in the breakdown of the Home page. It does not change how an account is valued.</p>
+      <p lang="fr">Le type regroupe les comptes sur la page Comptes et dans la répartition de l'Accueil. Il ne change pas la façon dont un compte est valorisé.</p>
+      <ul>
+        <li lang="en"><span class="ui">“Checking accounts”</span>: everyday accounts, where the transactions are.</li>
+        <li lang="fr"><span class="ui">« Comptes courants »</span> : les comptes du quotidien, ceux des mouvements.</li>
+        <li lang="en"><span class="ui">“Savings”</span>: savings accounts, term deposits, and anything valued by a balance the bank gives you.</li>
+        <li lang="fr"><span class="ui">« Livrets »</span> : livrets, comptes à terme, et tout ce qui se valorise par un solde donné par la banque.</li>
+        <li lang="en"><span class="ui">“Brokerage accounts”</span>: accounts that hold securities. Attach their assets to them (<a href="#held-assets">below</a>).</li>
+        <li lang="fr"><span class="ui">« Comptes titres »</span> : PEA, comptes titres, tout compte qui détient des titres. Rattachez-y leurs actifs (<a href="#held-assets">plus bas</a>).</li>
+        <li lang="en"><span class="ui">“Cards”</span>: a deferred debit card followed as an account of its own.</li>
+        <li lang="fr"><span class="ui">« Cartes »</span> : une carte à débit différé suivie comme un compte à part.</li>
+        <li lang="en"><span class="ui">“Cash”</span>: the notes and coins you keep.</li>
+        <li lang="fr"><span class="ui">« Espèces »</span> : les billets et pièces que vous gardez.</li>
+      </ul>
+
+      <h3 id="blocked"><span lang="en">Blocked until</span><span lang="fr">Bloqué jusqu'au</span></h3>
+      <p lang="en">For a retirement savings plan, a term deposit or any money locked until a date. The account still counts in your wealth; the Accounts page shows <span class="ui">“Blocked · 2054”</span> next to its name, and the <a href="assistant.html">assistant</a> sets it apart from the money you can spend now. Once the date has passed, nothing more is shown.</p>
+      <p lang="fr">Pour un PER, un compte à terme ou tout argent bloqué jusqu'à une date. Le compte compte toujours dans le patrimoine ; la page Comptes affiche <span class="ui">« Bloqué · 2054 »</span> à côté de son nom, et l'<a href="assistant.html">assistant</a> le distingue de l'argent disponible tout de suite. Une fois la date passée, plus rien n'est affiché.</p>
+
+      <h2 id="page"><span lang="en">An account's page</span><span lang="fr">La page d'un compte</span></h2>
+      <p lang="en">Click an account on the Accounts page, in Administration › Accounts or on its bank's page to open its page.</p>
+      <p lang="fr">Cliquez sur un compte dans la page Comptes, dans Administration › Comptes ou sur la page de sa banque pour ouvrir sa page.</p>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/account-page" src="../assets/img/docs/account-page-en.webp" width="1440" height="901" loading="lazy"
+               alt="Page of an account: details, add a balance, balances chart and balance history">
+        </div>
+        <figcaption><span lang="en">An account's page: its details, a balance to add, the chart and the history of its balances.</span><span lang="fr">La page d'un compte : ses détails, un solde à ajouter, le graphique et l'historique de ses soldes.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en"><strong><span class="ui">“Details”</span></strong>: type, owners, bank, IBAN, currency, rate, dates, last balance.</li>
+        <li lang="fr"><strong><span class="ui">« Détails »</span></strong> : type, détenteurs, banque, IBAN, devise, taux, dates, dernier solde.</li>
+        <li lang="en"><strong>Bank sync</strong>, when the account is connected to its bank. <a href="enable-banking.html">Bank sync</a></li>
+        <li lang="fr"><strong>La synchronisation bancaire</strong>, quand le compte est connecté à sa banque. <a href="enable-banking.html">Synchronisation bancaire</a></li>
+        <li lang="en"><strong><span class="ui">“Add a balance”</span></strong>, <strong><span class="ui">“Balances”</span></strong> (chart) and <strong><span class="ui">“Balance history”</span></strong>. <a href="balances.html">Balances</a></li>
+        <li lang="fr"><strong><span class="ui">« Ajouter un solde »</span></strong>, <strong><span class="ui">« Soldes »</span></strong> (graphique) et <strong><span class="ui">« Historique des soldes »</span></strong>. <a href="balances.html">Soldes</a></li>
+        <li lang="en"><strong><span class="ui">“Last transactions”</span></strong>, and <span class="ui">“All the account's transactions ›”</span> for the others.</li>
+        <li lang="fr"><strong><span class="ui">« Derniers mouvements »</span></strong>, et <span class="ui">« Tous les mouvements du compte › »</span> pour les autres.</li>
+      </ul>
+      <p lang="en">At the top right: <span class="ui">“Edit”</span> opens the account's form, <span class="ui">“Close”</span> and <span class="ui">“Delete”</span> are explained <a href="#close">below</a>.</p>
+      <p lang="fr">En haut à droite : <span class="ui">« Modifier »</span> ouvre le formulaire du compte, <span class="ui">« Clôturer »</span> et <span class="ui">« Supprimer »</span> sont expliqués <a href="#close">plus bas</a>.</p>
+
+      <h2 id="held-assets"><span lang="en">An account holding assets</span><span lang="fr">Un compte qui détient des actifs</span></h2>
+      <p lang="en">A brokerage account holds ETFs or stocks that Paraige follows as <a href="assets.html">assets</a>. Attach each of them to the account, on the asset's page (<span class="ui">“Edit”</span> › <span class="ui">“Account”</span>, or <span class="ui">“Attach to an account…”</span>): the account is then <strong>worth the value of its assets</strong>, at the latest prices.</p>
+      <p lang="fr">Un PEA ou un compte titres contient des ETF ou des actions que Paraige suit comme des <a href="assets.html">actifs</a>. Rattachez chacun d'eux au compte, sur la page de l'actif (<span class="ui">« Modifier »</span> › <span class="ui">« Compte »</span>, ou <span class="ui">« Rattacher à un compte… »</span>) : le compte <strong>vaut alors la valeur de ses actifs</strong>, aux derniers cours.</p>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/account-pea" src="../assets/img/docs/account-pea-en.webp" width="1440" height="901" loading="lazy"
+               alt="Page of a brokerage account: the card “Assets in this account” with the asset, its quantity, price and value, and the gap with the bank's balance">
+        </div>
+        <figcaption><span lang="en">The account's assets, and the balance given by the bank on 4 December: €80.11 more than the assets that day, the cash waiting in the account.</span><span lang="fr">Les actifs du compte, et le solde donné par la banque le 4 décembre : 80,11 € de plus que les actifs ce jour-là, l'argent qui attend sur le compte.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en">The card <span class="ui">“Assets in this account”</span> lists them, with their quantity, last price and value.</li>
+        <li lang="fr">La carte <span class="ui">« Actifs du compte »</span> les liste, avec leur quantité, leur dernier cours et leur valeur.</li>
+        <li lang="en">The balance given by the bank (statement, sync, or added by hand) is <strong>compared</strong>, not counted: with the value of the assets <em>on the day of that balance</em>, so that prices of another day do not create a gap. From one euro of difference, Paraige shows the gap, in orange.</li>
+        <li lang="fr">Le solde donné par la banque (relevé, synchronisation, ou ajouté à la main) est <strong>comparé</strong>, pas compté : avec la valeur des actifs <em>le jour de ce solde</em>, pour que des cours d'un autre jour ne créent pas d'écart. À partir d'un euro de différence, Paraige montre l'écart, en orange.</li>
+        <li lang="en">On the Accounts page, the account shows <span class="ui">“Assets”</span>, or <span class="ui">“Gap +€80”</span> when the bank disagrees.</li>
+        <li lang="fr">Sur la page Comptes, le compte affiche <span class="ui">« Actifs »</span>, ou <span class="ui">« Écart +80 € »</span> quand la banque n'est pas d'accord.</li>
+        <li lang="en">No “balance not updated” alert for such an account: its value comes from prices.</li>
+        <li lang="fr">Pas d'alerte « solde pas mis à jour » pour un tel compte : sa valeur vient des cours.</li>
+      </ul>
+      <p lang="en">A gap often has a simple cause: cash waiting in the account, a purchase or a sale not entered yet, a price missing on that day. In your wealth, the assets count only once, under their type (ETF, stocks…): that is why the Home page shows them under “ETF”, and the Accounts page under their account.</p>
+      <p lang="fr">Un écart a souvent une cause simple : de l'argent qui attend sur le compte, un achat ou une vente pas encore saisi, un cours manquant ce jour-là. Dans le patrimoine, les actifs ne comptent qu'une fois, sous leur type (ETF, actions…) : c'est pourquoi l'Accueil les range sous « ETF », et la page Comptes sous leur compte.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">The cash of a brokerage account</span><span lang="fr">Les espèces d'un PEA</span></p>
+        <p lang="en">An account holding assets is worth those assets only: the cash waiting in it is not counted. To follow it, create a separate account, “PEA cash” for example, with no asset attached, and give it its balance.</p>
+        <p lang="fr">Un compte qui détient des actifs ne vaut que ces actifs : l'argent qui y attend n'est pas compté. Pour le suivre, créez un compte à part, « PEA espèces » par exemple, sans actif rattaché, et donnez-lui son solde.</p>
+      </aside>
+      <p lang="en">An asset is held in one account at most. A brokerage account with no asset attached yet explains, on its page, how to attach them.</p>
+      <p lang="fr">Un actif est détenu dans un compte au plus. Un compte titres sans actif rattaché explique, sur sa page, comment les rattacher.</p>
+
+      <h2 id="overview"><span lang="en">The Accounts page</span><span lang="fr">La page Comptes</span></h2>
+      <p lang="en">The Accounts page (in Pages) shows what each open account is worth today.</p>
+      <p lang="fr">La page Comptes (dans Pages) montre ce que vaut aujourd'hui chaque compte ouvert.</p>
+      <figure>
+        <div class="window">
+          <img data-shot="docs/accounts-pea" src="../assets/img/docs/accounts-pea-en.webp" width="1440" height="901" loading="lazy"
+               alt="Accounts page: table of accounts with owners, date and amount, breakdown chart and evolution chart">
+        </div>
+        <figcaption><span lang="en">The accounts of a fictitious household, their breakdown and their evolution.</span><span lang="fr">Les comptes d'un foyer fictif, leur répartition et leur évolution.</span></figcaption>
+      </figure>
+      <ul>
+        <li lang="en">At the top, filters by type (<span class="ui">“All”</span>, <span class="ui">“Checking accounts”</span>…) and by <a href="owners.html#filter">owner</a>.</li>
+        <li lang="fr">En haut, les filtres par type (<span class="ui">« Tous »</span>, <span class="ui">« Comptes courants »</span>…) et par <a href="owners.html#filter">détenteur</a>.</li>
+        <li lang="en">The table: <span class="ui">“Owners”</span>, <span class="ui">“Account”</span>, <span class="ui">“As of”</span> (the date of the last balance) and <span class="ui">“Amount”</span>. A balance older than 45 days, or missing, shows in orange. An account in another currency shows its amount, then the converted amount.</li>
+        <li lang="fr">Le tableau : <span class="ui">« Détenteurs »</span>, <span class="ui">« Compte »</span>, <span class="ui">« Au »</span> (la date du dernier solde) et <span class="ui">« Montant »</span>. Un solde de plus de 45 jours, ou absent, s'affiche en orange. Un compte dans une autre devise montre son montant, puis le montant converti.</li>
+        <li lang="en">Accounts at 0 are hidden: <span class="ui">“2 account(s) at 0 hidden”</span> says how many.</li>
+        <li lang="fr">Les comptes à 0 sont masqués : <span class="ui">« 2 compte(s) à 0 masqué(s) »</span> dit combien.</li>
+        <li lang="en"><span class="ui">“Breakdown”</span>: the share of each account; <span class="ui">“Evolution”</span>: their balances over 1, 3 or 5 years, or since the beginning.</li>
+        <li lang="en">Click an account to open its page.</li>
+        <li lang="fr"><span class="ui">« Répartition »</span> : la part de chaque compte ; <span class="ui">« Évolution »</span> : leurs soldes sur 1, 3 ou 5 ans, ou depuis le début.</li>
+        <li lang="fr">Cliquez sur un compte pour ouvrir sa page.</li>
+      </ul>
+
+      <h2 id="close"><span lang="en">Close rather than delete</span><span lang="fr">Clôturer plutôt que supprimer</span></h2>
+      <p lang="en">When you close an account at your bank, close it in Paraige too: <span class="ui">“Close”</span> on its page closes it today (to give another date, fill in <span class="ui">“Closed on”</span> in its form). Its balances and transactions are kept: your past wealth and your past spending do not change. From its closing date on, the account no longer counts, and leaves the Accounts page.</p>
+      <p lang="fr">Quand vous fermez un compte à la banque, clôturez-le aussi dans Paraige : <span class="ui">« Clôturer »</span> sur sa page le clôture aujourd'hui (pour une autre date, remplissez <span class="ui">« Clôturé le »</span> dans son formulaire). Ses soldes et mouvements sont conservés : votre patrimoine et vos dépenses passés ne changent pas. À partir de sa date de clôture, le compte ne compte plus, et quitte la page Comptes.</p>
+      <p lang="en">To see closed accounts again in Administration › Accounts: <span class="ui">“Show closed accounts”</span>. <span class="ui">“Reopen”</span>, on the page of a closed account, opens it again.</p>
+      <p lang="fr">Pour revoir les comptes clôturés dans Administration › Comptes : <span class="ui">« Afficher les comptes clôturés »</span>. <span class="ui">« Rouvrir »</span>, sur la page d'un compte clôturé, le rouvre.</p>
+      <p lang="en"><span class="ui">“Delete”</span> is only possible for an account without any transaction or balance, one created by mistake for example; otherwise its page says why: <span class="ui">“Cannot delete: 531 transaction(s) and 365 balance(s) attached. Close the account instead.”</span> The assets attached to a deleted account are kept, outside any account.</p>
+      <p lang="fr"><span class="ui">« Supprimer »</span> n'est possible que pour un compte sans aucun mouvement ni solde, créé par erreur par exemple ; sinon, sa page dit pourquoi : <span class="ui">« Suppression impossible : 531 mouvement(s) et 365 solde(s) rattachés. Clôturez plutôt le compte. »</span> Les actifs rattachés à un compte supprimé sont gardés, hors de tout compte.</p>
+      <p lang="en">A bank can be deleted once it has no account and no CSV format left.</p>
+      <p lang="fr">Une banque se supprime une fois qu'il ne lui reste aucun compte ni format CSV.</p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

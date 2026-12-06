@@ -29,6 +29,7 @@
         <span>Paraige</span>
       </a>
       <nav class="top-nav" aria-label="Sections">
+        <a href="docs/index.html">Documentation</a>
         <a href="index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language / Langue">
@@ -75,8 +76,14 @@
           <li lang="fr">Vos comptes, mouvements et patrimoine sont enregistrés dans une base de données sur votre ordinateur. Il n'y a pas de compte à créer ni de serveur Paraige : rien n'est envoyé à l'auteur.</li>
           <li lang="en">No statistics and no tracking: Paraige does not report what you do with it.</li>
           <li lang="fr">Aucune statistique ni aucun suivi : Paraige ne rapporte pas ce que vous en faites.</li>
-          <li lang="en">To fetch the prices of your assets, Paraige contacts the sources you choose (JustETF, EODHD, CoinGecko, gold-api.com, gold.fr and Boursorama through the provided scripts, or your own scripts). They receive your IP address and the identifier of the asset asked for (an ISIN, a symbol), nothing else.</li>
-          <li lang="fr">Pour récupérer les cours de vos actifs, Paraige contacte les sources que vous choisissez (JustETF, EODHD, CoinGecko, gold-api.com, gold.fr et Boursorama via les scripts fournis, ou vos propres scripts). Elles reçoivent votre adresse IP et l'identifiant de l'actif demandé (un ISIN, un symbole), rien d'autre.</li>
+          <li lang="en">To fetch the prices of your assets, Paraige contacts the sources you choose (JustETF, EODHD, CoinGecko, gold-api.com, gold.fr and Boursorama through the provided scripts, or your own scripts). They receive your IP address, the identifier of the asset asked for (an ISIN, a symbol) and, for EODHD and CoinGecko, your API key; nothing else.</li>
+          <li lang="fr">Pour récupérer les cours de vos actifs, Paraige contacte les sources que vous choisissez (JustETF, EODHD, CoinGecko, gold-api.com, gold.fr et Boursorama via les scripts fournis, ou vos propres scripts). Elles reçoivent votre adresse IP, l'identifiant de l'actif demandé (un ISIN, un symbole) et, pour EODHD et CoinGecko, votre clé d'API ; rien d'autre.</li>
+          <li lang="en">If you use accounts or assets in another currency than your reference currency, Paraige fetches the European Central Bank's exchange rates from Frankfurter (api.frankfurter.dev), with the price updates. It receives your IP address and the currency codes asked for, nothing else.</li>
+          <li lang="fr">Si vous avez des comptes ou des actifs dans une autre devise que votre devise de référence, Paraige récupère les taux de change de la Banque centrale européenne auprès de Frankfurter (api.frankfurter.dev), avec la mise à jour des cours. Il reçoit votre adresse IP et les codes des devises demandées, rien d'autre.</li>
+          <li lang="en">To tell you when a new version is out, Paraige asks GitHub for the number of the latest version, at start-up and then once a day (setting “Check every day whether a new version is available”, on by default). GitHub receives your IP address; nothing about you or your data is sent.</li>
+          <li lang="fr">Pour vous prévenir d'une nouvelle version, Paraige demande à GitHub le numéro de la dernière version, au démarrage puis une fois par jour (réglage « Vérifier chaque jour si une nouvelle version est disponible », activé par défaut). GitHub reçoit votre adresse IP ; rien sur vous ni sur vos données n'est envoyé.</li>
+          <li lang="en">If you turn on bank sync (off by default), your accounts, balances and transactions go through Enable Banking, a licensed provider, between your bank and Paraige, with your own Enable Banking application. Nothing is sent anywhere else.</li>
+          <li lang="fr">Si vous activez la synchronisation bancaire (désactivée par défaut), vos comptes, soldes et mouvements transitent par Enable Banking, prestataire agréé, entre votre banque et Paraige, avec votre propre application Enable Banking. Rien n'est envoyé ailleurs.</li>
           <li lang="en">If you connect an assistant (off by default), what it asks Paraige is passed to it: with a local model, nothing leaves your computer; with an online service, it is sent to that service, under its terms.</li>
           <li lang="fr">Si vous branchez un assistant (désactivé par défaut), ce qu'il demande à Paraige lui est transmis : avec un modèle local, rien ne quitte votre ordinateur ; avec un service en ligne, ces informations sont envoyées à ce service, selon ses conditions.</li>
         </ul>

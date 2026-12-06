@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Import statements — Paraige documentation" data-title-fr="Importer des relevés — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import statements — Paraige documentation</title>
+  <meta name="description" content="CSV, OFX and QIF: the preview, duplicates, the file&#x27;s balance, the import folder and undoing a batch.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="import">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Import statements</span><span lang="fr">Importer des relevés</span></h1>
+      <p class="lede"><span lang="en">CSV, OFX and QIF: the preview, duplicates, the file's balance, the import folder and undoing a batch.</span><span lang="fr">CSV, OFX et QIF : l'aperçu, les doublons, le solde du fichier, le dossier d'import et l'annulation d'un lot.</span></p>
+      <p lang="en">Your transactions come from the statements you download from your bank's website. Paraige reads three kinds:</p>
+      <p lang="fr">Vos mouvements viennent des relevés que vous téléchargez sur le site de votre banque. Paraige en lit trois sortes :</p>
+      <ul>
+        <li lang="en"><strong>OFX</strong> (or QFX) and <strong>QIF</strong>: standard formats, read as they are. If your bank offers one, prefer it.</li>
+        <li lang="fr"><strong>OFX</strong> (ou QFX) et <strong>QIF</strong> : des formats standard, lus tels quels. Si votre banque en propose un, préférez-le.</li>
+        <li lang="en"><strong>CSV</strong>: every bank has its own layout, which Paraige reads with a <a href="csv-formats.html">CSV format</a>, described once per bank.</li>
+        <li lang="fr"><strong>CSV</strong> : chaque banque a sa présentation, que Paraige lit avec un <a href="csv-formats.html">format CSV</a>, décrit une fois par banque.</li>
+      </ul>
+      <p lang="en">To fetch transactions without downloading anything, see <a href="enable-banking.html">Bank sync</a>.</p>
+      <p lang="fr">Pour faire venir les mouvements sans rien télécharger, voir la <a href="enable-banking.html">synchronisation bancaire</a>.</p>
+
+      <h2 id="page"><span lang="en">The Import page</span><span lang="fr">La page Import</span></h2>
+      <p lang="en">Transactions › Import. Three ways to give it a statement:</p>
+      <p lang="fr">Mouvements › Import. Trois façons de lui donner un relevé :</p>
+      <ul>
+        <li lang="en"><strong>The statements folder</strong>: <span class="ui">“Choose the statements folder”</span>, the folder where you save your downloads. Paraige lists the CSV, OFX, QFX and QIF files it holds (sub-folders included) under <span class="ui">“To import”</span>, with the bank and format it recognized. Click a file to import it.</li>
+        <li lang="fr"><strong>Le dossier des relevés</strong> : <span class="ui">« Choisir le dossier des relevés »</span>, le dossier où vous enregistrez vos téléchargements. Paraige liste les fichiers CSV, OFX, QFX et QIF qu'il contient (sous-dossiers compris) dans <span class="ui">« À importer »</span>, avec la banque et le format reconnus. Cliquez sur un fichier pour l'importer.</li>
+        <li lang="en"><span class="ui">“Import a file…”</span>, for a statement saved elsewhere.</li>
+        <li lang="fr"><span class="ui">« Importer un fichier… »</span>, pour un relevé enregistré ailleurs.</li>
+        <li lang="en">Drop the file on the page.</li>
+        <li lang="fr">Glisser le fichier sur la page.</li>
+      </ul>
+      <p lang="en">Below, <span class="ui">“Already imported”</span> lists the imports made, with their date and number of transactions. A file is recognized by its content: renamed, it is still known as imported.</p>
+      <p lang="fr">Dessous, <span class="ui">« Déjà importés »</span> liste les imports faits, avec leur date et leur nombre de mouvements. Un fichier est reconnu à son contenu : renommé, il reste connu comme importé.</p>
+
+      <h2 id="preview"><span lang="en">The preview</span><span lang="fr">L'aperçu</span></h2>
+      <p lang="en">Nothing is written before you confirm. The preview shows, at the top, the <span class="ui">“Bank”</span>, the <span class="ui">“Format”</span> and the <span class="ui">“Account”</span> to import into: Paraige proposes the account last used with this format, or, for an OFX statement, the account recognized by its number. Then:</p>
+      <p lang="fr">Rien n'est écrit avant que vous confirmiez. L'aperçu montre en haut la <span class="ui">« Banque »</span>, le <span class="ui">« Format »</span> et le <span class="ui">« Compte »</span> où importer : Paraige propose le compte utilisé la dernière fois avec ce format, ou, pour un relevé OFX, le compte reconnu d'après son numéro. Ensuite :</p>
+      <ul>
+        <li lang="en">a summary: <span class="ui">“20 row(s) read · 15 new · 5 already present · 0 skipped · 1 probable duplicate(s)”</span>, the money in and out, and the statement's balance;</li>
+        <li lang="fr">un résumé : <span class="ui">« 20 ligne(s) lue(s) · 15 nouvelle(s) · 5 déjà présente(s) · 0 ignorée(s) · 1 doublon(s) probable(s) »</span>, les entrées, les sorties et le solde du relevé ;</li>
+        <li lang="en"><span class="ui">“To categorize”</span>: the new rows Paraige is not sure about. When it has an idea, <span class="ui">“Use “Groceries””</span> applies it; otherwise choose the category in the list, or leave it for later;</li>
+        <li lang="fr"><span class="ui">« À catégoriser »</span> : les nouvelles lignes dont Paraige n'est pas sûr. Quand il a une idée, <span class="ui">« Utiliser « Courses » »</span> l'applique ; sinon, choisissez la catégorie dans la liste, ou laissez-la pour plus tard ;</li>
+        <li lang="en"><span class="ui">“Categorized automatically”</span>: the rows a rule categorizes, or whose label always went to the same category. Each one says why (the rule, or “36/36 identical”); you can still change it;</li>
+        <li lang="fr"><span class="ui">« Catégorisés automatiquement »</span> : les lignes qu'une règle catégorise, ou dont le libellé est toujours allé dans la même catégorie. Chacune dit pourquoi (la règle, ou « 36/36 identiques ») ; vous pouvez encore la changer ;</li>
+        <li lang="en"><span class="ui">“Probable duplicates”</span>, <span class="ui">“Already present”</span> and <span class="ui">“Skipped rows”</span>: see <a href="#duplicates">below</a>.</li>
+        <li lang="fr"><span class="ui">« Doublons probables »</span>, <span class="ui">« Déjà présents »</span> et <span class="ui">« Lignes ignorées »</span> : voir <a href="#duplicates">plus bas</a>.</li>
+      </ul>
+      <figure>
+        <div class="window"><img data-shot="docs/import-preview" src="../assets/img/docs/import-preview-en.webp" width="1440" height="901" loading="lazy" alt="Import preview of a statement: summary with a balance gap, quick rule, one probable duplicate, one row to categorize, rows categorized automatically"></div>
+        <figcaption><span lang="en">A statement that overlaps the last import: 5 rows already present, one probable duplicate left out, one row to categorize.</span><span lang="fr">Un relevé qui chevauche le dernier import : 5 lignes déjà présentes, un doublon probable écarté, une ligne à catégoriser.</span></figcaption>
+      </figure>
+      <p lang="en">Untick a row to leave it out. <span class="ui">“Import 14 transaction(s)”</span> writes everything at once.</p>
+      <p lang="fr">Décochez une ligne pour la laisser de côté. <span class="ui">« Importer 14 mouvement(s) »</span> écrit tout d'un coup.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">A rule as you go</span><span lang="fr">Une règle au passage</span></p>
+        <p lang="en"><span class="ui">“Quick rule”</span>, at the top of the preview: click a label to fill in the pattern, choose how it matches (<span class="ui">“Contains”</span>, <span class="ui">“Starts with”</span>…) and the category, then <span class="ui">“Create the rule”</span>. The rule is saved at once, and the rows you have not changed are categorized again. <span class="ui">“Advanced categorization ›”</span> opens the full rules editor. <a href="categorization.html">Categories and rules</a></p>
+        <p lang="fr"><span class="ui">« Création rapide de règle »</span>, en haut de l'aperçu : cliquez sur un libellé pour remplir le motif, choisissez comment il s'applique (<span class="ui">« Contient »</span>, <span class="ui">« Commence par »</span>…) et la catégorie, puis <span class="ui">« Créer la règle »</span>. La règle est enregistrée tout de suite, et les lignes que vous n'avez pas modifiées sont catégorisées à nouveau. <span class="ui">« Catégorisation avancée › »</span> ouvre l'éditeur de règles complet. <a href="categorization.html">Catégories et règles</a></p>
+      </aside>
+
+      <h2 id="duplicates"><span lang="en">Duplicates</span><span lang="fr">Les doublons</span></h2>
+      <p lang="en">Statements that overlap are not a problem: you can import the last three months every month.</p>
+      <p lang="fr">Des relevés qui se chevauchent ne posent pas de problème : vous pouvez importer les trois derniers mois chaque mois.</p>
+      <ul>
+        <li lang="en"><strong><span class="ui">“Already present”</span></strong>: the same transaction (account, date, amount, label) is already in the database. It is not imported again. If a file has the same transaction twice and the database once, one of the two is new.</li>
+        <li lang="fr"><strong><span class="ui">« Déjà présents »</span></strong> : le même mouvement (compte, date, montant, libellé) est déjà dans la base. Il n'est pas importé à nouveau. Si un fichier contient deux fois le même mouvement et la base une fois, l'un des deux est nouveau.</li>
+        <li lang="en"><strong><span class="ui">“Probable duplicates”</span></strong>: the account already has a transaction on the same date and of the same amount, with another label. Often the same one, written differently: an OFX after a CSV, a statement after a sync. These rows are not imported unless you tick them; each one shows the transaction already there.</li>
+        <li lang="fr"><strong><span class="ui">« Doublons probables »</span></strong> : le compte a déjà un mouvement à la même date et du même montant, avec un autre libellé. Souvent le même, écrit autrement : un OFX après un CSV, un relevé après une synchronisation. Ces lignes ne sont pas importées, sauf si vous les cochez ; chacune montre le mouvement déjà présent.</li>
+        <li lang="en"><strong><span class="ui">“Skipped rows”</span></strong>: rows the format leaves out (a total line, a filtered operation type, an unreadable date), with the reason.</li>
+        <li lang="fr"><strong><span class="ui">« Lignes ignorées »</span></strong> : les lignes que le format écarte (une ligne de total, un type d'opération filtré, une date illisible), avec la raison.</li>
+      </ul>
+      <p lang="en">Importing a file a second time is harmless: Paraige says <span class="ui">“This file was already imported on…”</span>, and only what is missing would be added.</p>
+      <p lang="fr">Importer un fichier une seconde fois est sans danger : Paraige indique <span class="ui">« Ce fichier a déjà été importé le… »</span>, et seul ce qui manque serait ajouté.</p>
+
+      <h2 id="balance"><span lang="en">The statement's balance</span><span lang="fr">Le solde du relevé</span></h2>
+      <p lang="en">When the file gives a balance, it is saved with the import: <span class="ui">“Balance: €4,800.00 on 2026-12-05 (Per row, 16 point(s))”</span>. A CSV with a balance on each row gives one balance a day; a CSV that repeats the balance of the export day on every row gives just that one; an OFX gives its closing balance; a QIF has none.</p>
+      <p lang="fr">Quand le fichier donne un solde, il est enregistré avec l'import : <span class="ui">« Solde : 4 800,00 € au 05/12/2026 (Par ligne, 16 point(s)) »</span>. Un CSV avec un solde sur chaque ligne donne un solde par jour ; un CSV qui répète le solde du jour de l'export sur chaque ligne n'en donne que celui-là ; un OFX donne son solde de clôture ; un QIF n'en a pas.</p>
+      <p lang="en">Paraige also checks it against the previous balance plus the transactions since then, and shows the gap if there is one. It is for information only: the file's balance is kept. <a href="balances.html#gap">When the balance and the transactions disagree</a></p>
+      <p lang="fr">Paraige le vérifie aussi avec le solde précédent plus les mouvements depuis, et montre l'écart s'il y en a un. C'est informatif : le solde du fichier est retenu. <a href="balances.html#gap">Quand le solde et les mouvements ne collent pas</a></p>
+      <p lang="en">Without a balance in the file (<span class="ui">“No balance in this statement”</span>), add one by hand on the account's page. <a href="balances.html#add">Add a balance by hand</a></p>
+      <p lang="fr">Sans solde dans le fichier (<span class="ui">« Pas de solde dans ce relevé »</span>), ajoutez-en un à la main sur la page du compte. <a href="balances.html#add">Ajouter un solde à la main</a></p>
+
+      <h2 id="ofx-qif"><span lang="en">OFX and QIF</span><span lang="fr">OFX et QIF</span></h2>
+      <ul>
+        <li lang="en">A file can hold several statements (one per account): choose the <span class="ui">“Statement”</span> to import, then the account.</li>
+        <li lang="fr">Un fichier peut contenir plusieurs relevés (un par compte) : choisissez le <span class="ui">« Relevé »</span> à importer, puis le compte.</li>
+        <li lang="en">The dates of a QIF can sometimes be read both ways (03/04: 3 April or 4 March?): Paraige asks, <span class="ui">“Day/month”</span> or <span class="ui">“Month/day”</span>.</li>
+        <li lang="fr">Les dates d'un QIF peuvent parfois se lire dans les deux sens (03/04 : 3 avril ou 4 mars ?) : Paraige demande, <span class="ui">« Jour/mois »</span> ou <span class="ui">« Mois/jour »</span>.</li>
+        <li lang="en">A transaction split over several categories is imported with its total; investment statements are ignored.</li>
+        <li lang="fr">Un mouvement ventilé sur plusieurs catégories est importé avec son total ; les relevés de titres sont ignorés.</li>
+      </ul>
+
+      <h2 id="undo"><span lang="en">Undo an import</span><span lang="fr">Annuler un import</span></h2>
+      <p lang="en">Imported into the wrong account? In <span class="ui">“Already imported”</span>, <span class="ui">“Undo the import”</span> deletes the transactions and balances this file brought, and nothing else: <span class="ui">“Delete the 14 transaction(s) and 16 balance(s) imported from … on …?”</span>. You can then import the file again, into the right account.</p>
+      <p lang="fr">Importé dans le mauvais compte ? Dans <span class="ui">« Déjà importés »</span>, <span class="ui">« Annuler l'import »</span> supprime les mouvements et les soldes que ce fichier a apportés, et rien d'autre : <span class="ui">« Supprimer les 14 mouvement(s) et 16 solde(s) importés depuis … le … ? »</span>. Vous pouvez ensuite importer à nouveau le fichier, dans le bon compte.</p>
+
+      <h2 id="folder"><span lang="en">The statements folder</span><span lang="fr">Le dossier des relevés</span></h2>
+      <p lang="en">Settings › <span class="ui">“Statement import”</span> sets the folder (also from the Import page, <span class="ui">“Change folder…”</span>) and an option: <span class="ui">“After import, move the file into the “importés” sub-folder”</span>, to keep the folder tidy.</p>
+      <p lang="fr">Paramètres › <span class="ui">« Import de relevés »</span> règle le dossier (aussi depuis la page Import, <span class="ui">« Changer de dossier… »</span>) et une option : <span class="ui">« Après import, déplacer le fichier dans le sous-dossier « importés » »</span>, pour garder le dossier en ordre.</p>
+      <p lang="en">When the folder holds statements not imported yet, an <a href="alerts.html">alert</a> says so: <span class="ui">“2 statement(s) to import in the folder”</span>.</p>
+      <p lang="fr">Quand le dossier contient des relevés pas encore importés, une <a href="alerts.html">alerte</a> le signale : <span class="ui">« 2 relevé(s) à importer dans le dossier »</span>.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">A good rhythm</span><span lang="fr">Un bon rythme</span></p>
+        <p lang="en">Once a week or once a month: download the statements of each account into the folder, open the Import page, import each file, categorize the few rows left. Overlapping periods are fine; a gap is what to avoid, since a missing period means missing transactions in your cash flow.</p>
+        <p lang="fr">Une fois par semaine ou par mois : téléchargez les relevés de chaque compte dans le dossier, ouvrez la page Import, importez chaque fichier, catégorisez les quelques lignes qui restent. Des périodes qui se chevauchent ne gênent pas ; c'est un trou qu'il faut éviter, puisqu'une période manquante, ce sont des mouvements qui manquent dans vos flux.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

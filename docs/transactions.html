@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Transactions — Paraige documentation" data-title-fr="Mouvements — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions — Paraige documentation</title>
+  <meta name="description" content="Search, filter and edit transactions, one by one or in bulk.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="transactions">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></p>
+      <h1><span lang="en">Transactions</span><span lang="fr">Mouvements</span></h1>
+      <p class="lede"><span lang="en">Search, filter and edit transactions, one by one or in bulk.</span><span lang="fr">Rechercher, filtrer et modifier les mouvements, seuls ou par lots.</span></p>
+      <p lang="en">Transactions › <span class="ui">“All transactions”</span> lists every transaction of every account, the most recent first. The list stays fast even with hundreds of thousands of rows.</p>
+      <p lang="fr">Mouvements › <span class="ui">« Tous les mouvements »</span> liste tous les mouvements de tous les comptes, les plus récents d'abord. La liste reste rapide même avec des centaines de milliers de lignes.</p>
+
+      <h2 id="filters"><span lang="en">Search and filters</span><span lang="fr">Recherche et filtres</span></h2>
+      <p lang="en">The filters at the top combine:</p>
+      <p lang="fr">Les filtres du haut se combinent :</p>
+      <ul>
+        <li lang="en"><span class="ui">“Owner”</span>: the transactions of the accounts this person holds a share of; <span class="ui">“Account”</span>: one account;</li>
+        <li lang="fr"><span class="ui">« Détenteur »</span> : les mouvements des comptes dont cette personne détient une part ; <span class="ui">« Compte »</span> : un seul compte ;</li>
+        <li lang="en"><span class="ui">“From”</span> and <span class="ui">“To”</span>: the period, both days included;</li>
+        <li lang="fr"><span class="ui">« Du »</span> et <span class="ui">« Au »</span> : la période, les deux jours compris ;</li>
+        <li lang="en"><span class="ui">“Label”</span>: searched anywhere in the label, case and accents ignored (“boulangerie” finds “BOULANGERIE”);</li>
+        <li lang="fr"><span class="ui">« Libellé »</span> : cherché n'importe où dans le libellé, sans tenir compte des majuscules ni des accents (« boulangerie » trouve « BOULANGERIE ») ;</li>
+        <li lang="en"><span class="ui">“Min amount”</span> and <span class="ui">“Max amount”</span>: signed amounts, a spending is negative. To find spendings over €50, set the max to -50;</li>
+        <li lang="fr"><span class="ui">« Montant min »</span> et <span class="ui">« Montant max »</span> : des montants signés, une dépense est négative. Pour trouver les dépenses de plus de 50 €, mettez le max à -50 ;</li>
+        <li lang="en"><span class="ui">“Category”</span>: one category, or <span class="ui">“Uncategorized”</span>.</li>
+        <li lang="fr"><span class="ui">« Catégorie »</span> : une catégorie, ou <span class="ui">« Non catégorisé »</span>.</li>
+      </ul>
+      <p lang="en"><span class="ui">“Reset”</span> clears them all. Above the table, the number of transactions found, their total in, out and net, in your reference currency. Click a column header to sort by date, label, account, category or amount.</p>
+      <p lang="fr"><span class="ui">« Réinitialiser »</span> les efface tous. Au-dessus du tableau, le nombre de mouvements trouvés, leurs entrées, sorties et solde, dans votre devise de référence. Cliquez sur l'en-tête d'une colonne pour trier par date, libellé, compte, catégorie ou montant.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/transactions-search" src="../assets/img/docs/transactions-search-en.webp" width="1440" height="901" loading="lazy" alt="All transactions filtered on the label boulangerie: 219 transactions, their totals, and the table"></div>
+        <figcaption><span lang="en">A search on the label: the totals follow the filter.</span><span lang="fr">Une recherche sur le libellé : les totaux suivent le filtre.</span></figcaption>
+      </figure>
+      <p lang="en">Other pages open this list already filtered: <span class="ui">“All the account's transactions ›”</span> on an account's page, or the transactions of a category from Administration › Categories.</p>
+      <p lang="fr">D'autres pages ouvrent cette liste déjà filtrée : <span class="ui">« Tous les mouvements du compte › »</span> sur la page d'un compte, ou les mouvements d'une catégorie depuis Administration › Catégories.</p>
+      <p lang="en">A transaction in another currency shows its amount in that currency, followed by the converted value. <a href="currencies.html#display">How amounts are shown</a></p>
+      <p lang="fr">Un mouvement dans une autre devise montre son montant dans cette devise, suivi de la valeur convertie. <a href="currencies.html#display">Comment les montants s'affichent</a></p>
+
+      <h2 id="details"><span lang="en">The details of a transaction</span><span lang="fr">Le détail d'un mouvement</span></h2>
+      <p lang="en">Double-click a transaction to open its details on the side: dates, label as cleaned by the format and raw label as read in the file, account, owners and their shares, currency and conversion, the import it came from, and, if any, the <a href="holidays.html">holidays</a> it belongs to or the <a href="loans.html">loan</a> it pays.</p>
+      <p lang="fr">Double-cliquez sur un mouvement pour ouvrir son détail sur le côté : dates, libellé tel que nettoyé par le format et libellé brut tel que lu dans le fichier, compte, détenteurs et leurs parts, devise et conversion, l'import d'où il vient, et, s'il y a lieu, les <a href="holidays.html">vacances</a> auxquelles il appartient ou l'<a href="loans.html">emprunt</a> qu'il rembourse.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/tx-details" src="../assets/img/docs/tx-details-en.webp" width="1440" height="901" loading="lazy" alt="Details panel of a bakery payment: amount, dates, labels, account, owners, currency, category select, and the buttons Similar transactions, Create a rule and Save"></div>
+        <figcaption><span lang="en">The details of a transaction: only its category can be changed.</span><span lang="fr">Le détail d'un mouvement : seule sa catégorie se modifie.</span></figcaption>
+      </figure>
+      <p lang="en">A transaction is what the bank says: its date, label and amount cannot be changed. What you can do from the panel:</p>
+      <p lang="fr">Un mouvement est ce que dit la banque : sa date, son libellé et son montant ne se modifient pas. Ce que vous pouvez faire depuis le panneau :</p>
+      <ul>
+        <li lang="en">change the <span class="ui">“Category”</span>, then <span class="ui">“Save”</span>;</li>
+        <li lang="fr">changer la <span class="ui">« Catégorie »</span>, puis <span class="ui">« Enregistrer »</span> ;</li>
+        <li lang="en"><span class="ui">“Similar transactions”</span>: searches the label without its digits and punctuation (“CB BAKERY 04/12” → “cb bakery”), to see all the payments of the same kind;</li>
+        <li lang="fr"><span class="ui">« Mouvements similaires »</span> : cherche le libellé sans ses chiffres ni sa ponctuation (« CB BOULANGERIE DU PORT 04/12 » → « cb boulangerie du port »), pour voir tous les paiements du même genre ;</li>
+        <li lang="en"><span class="ui">“Create a rule…”</span>: opens Categorization with the label as the rule's pattern, so that the next ones are categorized on their own. <a href="categorization.html">Categories and rules</a></li>
+        <li lang="fr"><span class="ui">« Créer une règle… »</span> : ouvre Catégorisation avec le libellé comme motif de la règle, pour que les suivants soient catégorisés tout seuls. <a href="categorization.html">Catégories et règles</a></li>
+      </ul>
+
+      <h2 id="bulk"><span lang="en">Several at once</span><span lang="fr">Plusieurs à la fois</span></h2>
+      <p lang="en">Select rows as in the Finder: a click selects one row, <kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Windows and Linux) adds or removes a row, <kbd>⇧</kbd>-click selects the range from the last row clicked. A bar appears under the list: <span class="ui">“3 selected”</span>, a <span class="ui">“Category”</span> to choose, <span class="ui">“Apply”</span>, and <span class="ui">“Deselect”</span>.</p>
+      <p lang="fr">Sélectionnez les lignes comme dans le Finder : un clic sélectionne une ligne, <kbd>⌘</kbd>-clic (<kbd>Ctrl</kbd>-clic sous Windows et Linux) ajoute ou retire une ligne, <kbd>⇧</kbd>-clic sélectionne la plage depuis la dernière ligne cliquée. Une barre apparaît sous la liste : <span class="ui">« 3 sélectionné(s) »</span>, une <span class="ui">« Catégorie »</span> à choisir, <span class="ui">« Appliquer »</span>, et <span class="ui">« Désélectionner »</span>.</p>
+      <p lang="en">A good way to tidy up: search a label, select the first row then <kbd>⇧</kbd>-click the last, choose the category, <span class="ui">“Apply”</span>. The same list, with the same selection, is used on the Cash flow, Holidays, Fixed charges and Categorization pages.</p>
+      <p lang="fr">Une bonne façon de mettre de l'ordre : cherchez un libellé, sélectionnez la première ligne puis <kbd>⇧</kbd>-cliquez sur la dernière, choisissez la catégorie, <span class="ui">« Appliquer »</span>. La même liste, avec la même sélection, sert sur les pages Flux, Vacances, Frais fixes et Catégorisation.</p>
+
+      <h2 id="delete"><span lang="en">Remove transactions</span><span lang="fr">Retirer des mouvements</span></h2>
+      <p lang="en">A transaction cannot be deleted on its own: what a statement brought is removed with its import. Imported into the wrong account, or the wrong file? <a href="import.html#undo">Undo the import</a> on the Import page: its transactions and balances are deleted, nothing else. Deleting an account deletes its transactions too. <a href="accounts.html">Banks and accounts</a></p>
+      <p lang="fr">Un mouvement ne se supprime pas seul : ce qu'un relevé a apporté se retire avec son import. Importé dans le mauvais compte, ou le mauvais fichier ? <a href="import.html#undo">Annulez l'import</a> sur la page Import : ses mouvements et ses soldes sont supprimés, rien d'autre. Supprimer un compte supprime aussi ses mouvements. <a href="accounts.html">Banques et comptes</a></p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

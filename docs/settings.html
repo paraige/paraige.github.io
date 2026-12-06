@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Settings and appearance — Paraige documentation" data-title-fr="Paramètres et apparence — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings and appearance — Paraige documentation</title>
+  <meta name="description" content="A tour of the settings, tab by tab, and the themes.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="settings">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Settings and help</span><span lang="fr">Réglages et aide</span></p>
+      <h1><span lang="en">Settings and appearance</span><span lang="fr">Paramètres et apparence</span></h1>
+      <p class="lede"><span lang="en">Every setting, tab by tab.</span><span lang="fr">Tous les réglages, onglet par onglet.</span></p>
+      <p lang="en">Open the settings with <span class="ui">“Settings”</span>, at the bottom of the sidebar, or <kbd>⌘</kbd>&nbsp;<kbd>,</kbd> (<kbd>Ctrl</kbd>&nbsp;<kbd>,</kbd> on Windows and Linux). On macOS, they are also in the Paraige menu. A box takes effect as soon as you tick it; API keys need <span class="ui">“Save”</span>.</p>
+      <p lang="fr">Ouvrez les paramètres avec <span class="ui">« Paramètres »</span>, en bas de la barre latérale, ou <kbd>⌘</kbd>&nbsp;<kbd>,</kbd> (<kbd>Ctrl</kbd>&nbsp;<kbd>,</kbd> sous Windows et Linux). Sur macOS, ils sont aussi dans le menu Paraige. Une case s'applique dès que vous la cochez ; les clés d'API demandent <span class="ui">« Enregistrer »</span>.</p>
+      <p lang="en">The settings are saved in the database, with your data: a backup keeps them. The API keys, the price programs and your Enable Banking application are in <code>local.json</code>, next to it. <a href="backups.html#folder">The data folder</a></p>
+      <p lang="fr">Les réglages sont enregistrés dans la base, avec vos données : une sauvegarde les garde. Les clés d'API, les programmes de cours et votre application Enable Banking sont dans <code>local.json</code>, à côté. <a href="backups.html#folder">Le dossier de données</a></p>
+
+      <h2 id="general"><span lang="en">General</span><span lang="fr">Général</span></h2>
+      <ul>
+        <li lang="en"><strong>Language</strong>: Français or English. Dates and numbers follow it: 05/12/2026 and 1 234,56 € in French, 2026-12-05 and €1,234.56 in English. <span class="ui">“FR”</span> and <span class="ui">“EN”</span>, at the bottom of the sidebar, switch it too.</li>
+        <li lang="fr"><strong>Langue</strong> : Français ou English. Les dates et les nombres suivent : 05/12/2026 et 1 234,56 € en français, 2026-12-05 et €1,234.56 en anglais. <span class="ui">« FR »</span> et <span class="ui">« EN »</span>, en bas de la barre latérale, la changent aussi.</li>
+        <li lang="en"><strong>Reference currency</strong>: the currency of the totals, the net worth, the cash flow and the projection. <a href="currencies.html#reference">Currencies</a></li>
+        <li lang="fr"><strong>Devise de référence</strong> : la devise des totaux, du patrimoine, des flux et de la projection. <a href="currencies.html#reference">Devises</a></li>
+        <li lang="en"><span class="ui">“Collapsible sections open by default”</span>: for example <span class="ui">“Spending per day”</span> and <span class="ui">“Budget targets”</span> in Cash flow. It applies to the pages opened afterwards.</li>
+        <li lang="fr"><span class="ui">« Sections repliables ouvertes par défaut »</span> : par exemple <span class="ui">« Dépenses par jour »</span> et <span class="ui">« Objectifs budgétaires »</span> dans Flux. S'applique aux pages ouvertes ensuite.</li>
+      </ul>
+
+      <h2 id="appearance"><span lang="en">Appearance</span><span lang="fr">Apparence</span></h2>
+      <figure>
+        <div class="window"><img data-shot="docs/settings-appearance" src="../assets/img/docs/settings-appearance-en.webp" width="1440" height="901" loading="lazy" alt="Settings, Appearance tab: six theme tiles, Premium selected, and the sidebar pages with one checkbox each"></div>
+        <figcaption><span lang="en">Six themes, and the pages of the sidebar.</span><span lang="fr">Six thèmes, et les pages de la barre latérale.</span></figcaption>
+      </figure>
+      <p lang="en">Six themes, each with a small preview: <span class="ui">“Light”</span>, <span class="ui">“Dark”</span>, <span class="ui">“System”</span> (light or dark like your system), <span class="ui">“Premium”</span> (dark and gold), <span class="ui">“Ocean”</span> (night blue) and <span class="ui">“Sand”</span> (light and warm). Gains stay green and losses red in all of them. Light, Dark and System are also the three icons at the bottom of the sidebar.</p>
+      <p lang="fr">Six thèmes, chacun avec un petit aperçu : <span class="ui">« Clair »</span>, <span class="ui">« Sombre »</span>, <span class="ui">« Système »</span> (clair ou sombre comme votre système), <span class="ui">« Premium »</span> (sombre et doré), <span class="ui">« Océan »</span> (bleu nuit) et <span class="ui">« Sable »</span> (clair et chaud). Les gains restent en vert et les pertes en rouge dans tous. Clair, Sombre et Système sont aussi les trois icônes en bas de la barre latérale.</p>
+      <h3 id="sidebar"><span lang="en">Sidebar</span><span lang="fr">Barre latérale</span></h3>
+      <p lang="en">One box per page, by section: untick the pages you do not use. A hidden page comes back as soon as you tick it again, and stays reachable meanwhile through its keyboard shortcut, if it has one. <span class="ui">“Settings”</span> is always shown. On a small screen, fewer pages leave room for the others.</p>
+      <p lang="fr">Une case par page, par section : décochez les pages dont vous ne vous servez pas. Une page masquée revient dès que vous la recochez, et reste accessible entre-temps par son raccourci clavier, si elle en a un. <span class="ui">« Paramètres »</span> reste toujours affiché. Sur un petit écran, moins de pages laissent de la place aux autres.</p>
+      <p lang="en"><a href="shortcuts.html">Keyboard shortcuts</a></p>
+      <p lang="fr"><a href="shortcuts.html">Raccourcis clavier</a></p>
+
+      <h2 id="tabs"><span lang="en">The other tabs</span><span lang="fr">Les autres onglets</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Tab</span><span lang="fr">Onglet</span></th><th><span lang="en">What you set there</span><span lang="fr">Ce qu'on y règle</span></th><th><span lang="en">Details</span><span lang="fr">Détails</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="ui"><span lang="en">“Asset prices”</span><span lang="fr">« Cours des actifs »</span></span></td>
+              <td><span lang="en">Automatic updates and how often; the EODHD and CoinGecko API keys.</span><span lang="fr">La mise à jour automatique et sa fréquence ; les clés d'API EODHD et CoinGecko.</span></td>
+              <td><a href="prices.html#updates"><span lang="en">Asset prices</span><span lang="fr">Cours des actifs</span></a></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">“Import”</span><span lang="fr">« Import »</span></span></td>
+              <td><span lang="en">The statements folder, and whether to move each file into <code>importés</code> after import.</span><span lang="fr">Le dossier des relevés, et le déplacement de chaque fichier dans <code>importés</code> après import.</span></td>
+              <td><a href="import.html#folder"><span lang="en">Importing statements</span><span lang="fr">Importer des relevés</span></a></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">“Bank sync”</span><span lang="fr">« Synchronisation bancaire »</span></span></td>
+              <td><span lang="en">Turning it on, your Enable Banking application, the linked banks.</span><span lang="fr">L'activation, votre application Enable Banking, les banques reliées.</span></td>
+              <td><a href="enable-banking.html#setup"><span lang="en">Bank sync</span><span lang="fr">Synchronisation bancaire</span></a></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">“Alerts”</span><span lang="fr">« Alertes »</span></span></td>
+              <td><span lang="en">Each alert, on or off, and its threshold.</span><span lang="fr">Chaque alerte, active ou non, et son seuil.</span></td>
+              <td><a href="alerts.html#settings"><span lang="en">Alerts</span><span lang="fr">Alertes</span></a></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">“Data”</span><span lang="fr">« Données »</span></span></td>
+              <td><span lang="en">Backups, encryption, secret keys, and what the database holds.</span><span lang="fr">Les sauvegardes, le chiffrement, les clés secrètes, et ce que contient la base.</span></td>
+              <td><a href="backups.html"><span lang="en">Backups and data</span><span lang="fr">Sauvegardes et données</span></a>, <a href="security.html"><span lang="en">Security</span><span lang="fr">Sécurité</span></a></td>
+            </tr>
+            <tr>
+              <td><span class="ui"><span lang="en">“Assistant”</span><span lang="fr">« Assistant »</span></span></td>
+              <td><span lang="en">Letting an assistant query Paraige, and its configuration.</span><span lang="fr">L'accès d'un assistant à Paraige, et sa configuration.</span></td>
+              <td><a href="assistant.html"><span lang="en">Assistant (MCP)</span><span lang="fr">Assistant (MCP)</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="help"><span lang="en">Help</span><span lang="fr">Aide</span></h2>
+      <ul>
+        <li lang="en"><span class="ui">“Detailed guide”</span> opens this guide in your browser, in the language of the application.</li>
+        <li lang="fr"><span class="ui">« Guide détaillé »</span> ouvre ce guide dans votre navigateur, dans la langue de l'application.</li>
+        <li lang="en"><span class="ui">“FAQ”</span> opens the <a href="faq.html">frequently asked questions</a>.</li>
+        <li lang="fr"><span class="ui">« Questions fréquentes »</span> ouvre la <a href="faq.html">foire aux questions</a>.</li>
+        <li lang="en"><span class="ui">“Report a problem”</span> opens the GitHub page where you describe it. <a href="faq.html#report">What to give, and what never to attach</a></li>
+        <li lang="fr"><span class="ui">« Signaler un problème »</span> ouvre la page GitHub où le décrire. <a href="faq.html#report">Quoi donner, et quoi ne jamais joindre</a></li>
+      </ul>
+
+      <h2 id="about"><span lang="en">About</span><span lang="fr">À propos</span></h2>
+      <ul>
+        <li lang="en">The version of Paraige, to give when you report a problem.</li>
+        <li lang="fr">La version de Paraige, à donner quand vous signalez un problème.</li>
+        <li lang="en"><span class="ui">“Data folder”</span> and <span class="ui">“Logs”</span>, each with <span class="ui">“Open”</span>. <a href="faq.html#report">Report a problem</a></li>
+        <li lang="fr"><span class="ui">« Dossier des données »</span> et <span class="ui">« Journaux »</span>, chacun avec <span class="ui">« Ouvrir »</span>. <a href="faq.html#report">Signaler un problème</a></li>
+        <li lang="en"><span class="ui">“New versions”</span>: the daily check, <span class="ui">“Check now”</span>, and <span class="ui">“Download”</span> when a newer version exists. <a href="install.html#updates">Updates</a></li>
+        <li lang="fr"><span class="ui">« Nouvelles versions »</span> : la vérification quotidienne, <span class="ui">« Vérifier maintenant »</span>, et <span class="ui">« Télécharger »</span> quand une version plus récente existe. <a href="install.html#updates">Mises à jour</a></li>
+      </ul>
+
+      <p class="doc-meta"><span lang="en">Updated on 6 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 6 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

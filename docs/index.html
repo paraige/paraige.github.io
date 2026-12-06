@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Paraige — documentation" data-title-fr="Paraige — documentation">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paraige — documentation</title>
+  <meta name="description" content="What Paraige does, how this documentation is organised and where to start.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="index">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow">Documentation</p>
+      <h1><span lang="en">Using Paraige</span><span lang="fr">Utiliser Paraige</span></h1>
+      <p class="lede"><span lang="en">Paraige follows a household's wealth: accounts, savings, investments, possessions and loans. This documentation explains each page of the app, how to use it, and what is done to protect your data.</span><span lang="fr">Paraige suit le patrimoine d'un foyer : comptes, livrets, placements, biens et emprunts. Cette documentation explique chaque page de l'application, comment s'en servir, et ce qui est fait pour protéger vos données.</span></p>
+
+      <h2 id="in-short"><span lang="en">Paraige in short</span><span lang="fr">Paraige en bref</span></h2>
+      <ul>
+        <li lang="en"><strong>On your computer.</strong> Everything is in a single file on your computer. No account to create, no Paraige server, no usage statistics.</li>
+        <li lang="fr"><strong>Sur votre ordinateur.</strong> Tout est dans un seul fichier, sur votre ordinateur. Pas de compte à créer, pas de serveur Paraige, pas de statistiques d'utilisation.</li>
+        <li lang="en"><strong>Your statements, your balances.</strong> You import your bank's statements (CSV, OFX, QIF) or fetch them with bank sync; Paraige categorizes them from your habits.</li>
+        <li lang="fr"><strong>Vos relevés, vos soldes.</strong> Vous importez les relevés de votre banque (CSV, OFX, QIF) ou vous les faites venir par la synchronisation bancaire ; Paraige les catégorise d'après vos habitudes.</li>
+        <li lang="en"><strong>The whole household.</strong> Several owners, joint accounts, things owned together: each person sees their share, the household sees the total.</li>
+        <li lang="fr"><strong>Tout le foyer.</strong> Plusieurs détenteurs, des comptes joints, des biens à deux : chacun voit sa part, le foyer voit le total.</li>
+        <li lang="en"><strong>Free and open.</strong> MIT license, source code on GitHub. Paraige gives no financial advice: its figures depend on the data you give it.</li>
+        <li lang="fr"><strong>Gratuite et ouverte.</strong> Licence MIT, code source sur GitHub. Paraige ne donne pas de conseil financier : ses chiffres dépendent des données que vous lui fournissez.</li>
+      </ul>
+
+      <h2 id="start"><span lang="en">Where to start</span><span lang="fr">Par où commencer</span></h2>
+      <ol>
+        <li lang="en"><a href="install.html">Install Paraige</a> on macOS, Windows or Linux.</li>
+        <li lang="fr"><a href="install.html">Installer Paraige</a> sur macOS, Windows ou Linux.</li>
+        <li lang="en"><a href="concepts.html">Key concepts</a>: the vocabulary (owner, share, balance…) on one page.</li>
+        <li lang="fr"><a href="concepts.html">Les notions de Paraige</a> : le vocabulaire (détenteur, quote-part, solde…) en une page.</li>
+        <li lang="en"><a href="first-steps.html">First steps</a>: from the welcome screen to a first view of your wealth.</li>
+        <li lang="fr"><a href="first-steps.html">Premiers pas</a> : de l'écran de bienvenue à une première vue de votre patrimoine.</li>
+      </ol>
+      <p lang="en">After that, each topic below matches a page or a setting of the app.</p>
+      <p lang="fr">Ensuite, chaque sujet ci-dessous correspond à une page ou à un réglage de l'application.</p>
+      <section class="doc-group" aria-labelledby="group-start">
+        <h2 id="group-start"><span lang="en">Getting started</span><span lang="fr">Démarrer</span></h2>
+        <ul class="doc-cards">
+          <li><a href="install.html"><strong><span lang="en">Install and update</span><span lang="fr">Installer et mettre à jour</span></strong><span class="desc"><span lang="en">Download Paraige, first launch on macOS, Windows and Linux, updates.</span><span lang="fr">Télécharger Paraige, le premier lancement sur macOS, Windows et Linux, les mises à jour.</span></span></a></li>
+          <li><a href="first-steps.html"><strong><span lang="en">First steps</span><span lang="fr">Premiers pas</span></strong><span class="desc"><span lang="en">From the welcome screen to a first view of your wealth: owner, bank, account, first statement.</span><span lang="fr">De l&#x27;écran d&#x27;accueil à une première vue de votre patrimoine : détenteur, banque, compte, premier relevé.</span></span></a></li>
+          <li><a href="concepts.html"><strong><span lang="en">Key concepts</span><span lang="fr">Les notions de Paraige</span></strong><span class="desc"><span lang="en">Owners, banks, accounts, shares, balances, transactions, assets, categories: the vocabulary on one page.</span><span lang="fr">Détenteurs, banques, comptes, quotes-parts, soldes, mouvements, actifs, catégories : le vocabulaire en une page.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="doc-group" aria-labelledby="group-wealth">
+        <h2 id="group-wealth"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></h2>
+        <ul class="doc-cards">
+          <li><a href="owners.html"><strong><span lang="en">Owners and shares</span><span lang="fr">Détenteurs et quotes-parts</span></strong><span class="desc"><span lang="en">Follow a household: add owners, share an account or an asset, see each one&#x27;s wealth.</span><span lang="fr">Suivre un foyer : ajouter des détenteurs, partager un compte ou un actif, voir le patrimoine de chacun.</span></span></a></li>
+          <li><a href="accounts.html"><strong><span lang="en">Banks and accounts</span><span lang="fr">Banques et comptes</span></strong><span class="desc"><span lang="en">Create banks and accounts, account types, close rather than delete, the account page.</span><span lang="fr">Créer ses banques et ses comptes, les types de comptes, clôturer plutôt que supprimer, la page d&#x27;un compte.</span></span></a></li>
+          <li><a href="balances.html"><strong><span lang="en">Balances</span><span lang="fr">Soldes</span></strong><span class="desc"><span lang="en">Why Paraige relies on the balances given by the bank, how to enter them, and the gap check.</span><span lang="fr">Pourquoi Paraige s&#x27;appuie sur les soldes donnés par la banque, comment les saisir, et le contrôle d&#x27;écart.</span></span></a></li>
+          <li><a href="assets.html"><strong><span lang="en">Assets</span><span lang="fr">Actifs</span></strong><span class="desc"><span lang="en">ETFs, stocks, crypto, gold, silver, watches, cars, real estate: describe, hold and value them.</span><span lang="fr">ETF, actions, crypto, or, argent, montres, voitures, immobilier : les décrire, les détenir, les valoriser.</span></span></a></li>
+          <li><a href="prices.html"><strong><span lang="en">Asset prices</span><span lang="fr">Cours des actifs</span></strong><span class="desc"><span lang="en">Automatic price sources, API keys, scripts and programs, and what to do when a price fails.</span><span lang="fr">Les sources de cours automatiques, les clés d&#x27;API, les scripts et programmes, et que faire en cas d&#x27;erreur.</span></span></a></li>
+          <li><a href="loans.html"><strong><span lang="en">Loans</span><span lang="fr">Emprunts</span></strong><span class="desc"><span lang="en">Describe a loan, its schedule, match the payments and follow the outstanding capital.</span><span lang="fr">Décrire un prêt, son tableau d&#x27;amortissement, rattacher les paiements et suivre le capital restant dû.</span></span></a></li>
+          <li><a href="currencies.html"><strong><span lang="en">Currencies</span><span lang="fr">Devises</span></strong><span class="desc"><span lang="en">Accounts and assets in several currencies, the reference currency and ECB rates.</span><span lang="fr">Comptes et actifs dans plusieurs devises, la devise de référence et les taux de la BCE.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="doc-group" aria-labelledby="group-money">
+        <h2 id="group-money"><span lang="en">Your transactions</span><span lang="fr">Vos mouvements</span></h2>
+        <ul class="doc-cards">
+          <li><a href="import.html"><strong><span lang="en">Import statements</span><span lang="fr">Importer des relevés</span></strong><span class="desc"><span lang="en">CSV, OFX and QIF: the preview, duplicates, the file&#x27;s balance, the import folder and undoing a batch.</span><span lang="fr">CSV, OFX et QIF : l&#x27;aperçu, les doublons, le solde du fichier, le dossier d&#x27;import et l&#x27;annulation d&#x27;un lot.</span></span></a></li>
+          <li><a href="csv-formats.html"><strong><span lang="en">CSV formats</span><span lang="fr">Formats CSV</span></strong><span class="desc"><span lang="en">Bank formats already known, the wizard to describe a new one, the editor and sharing.</span><span lang="fr">Les formats de banques déjà connus, l&#x27;assistant pour décrire un nouveau format, l&#x27;éditeur et le partage.</span></span></a></li>
+          <li><a href="enable-banking.html"><strong><span lang="en">Bank sync</span><span lang="fr">Synchronisation bancaire</span></strong><span class="desc"><span lang="en">Link your accounts with Enable Banking: your own application, the authorisation, syncing, renewal.</span><span lang="fr">Relier ses comptes avec Enable Banking : votre propre application, l&#x27;autorisation, la synchronisation, le renouvellement.</span></span></a></li>
+          <li><a href="transactions.html"><strong><span lang="en">Transactions</span><span lang="fr">Mouvements</span></strong><span class="desc"><span lang="en">Search, filter and edit transactions, one by one or in bulk.</span><span lang="fr">Rechercher, filtrer et modifier les mouvements, seuls ou par lots.</span></span></a></li>
+          <li><a href="categorization.html"><strong><span lang="en">Categories and rules</span><span lang="fr">Catégories et règles</span></strong><span class="desc"><span lang="en">Organise categories, categorise what is left, create rules and understand the suggestions.</span><span lang="fr">Organiser les catégories, catégoriser ce qui reste, créer des règles et comprendre les propositions.</span></span></a></li>
+          <li><a href="budgets.html"><strong><span lang="en">Budget targets</span><span lang="fr">Objectifs budgétaires</span></strong><span class="desc"><span lang="en">Set a monthly target per category and follow it in Cash flow.</span><span lang="fr">Fixer un objectif mensuel par catégorie et le suivre dans Flux.</span></span></a></li>
+          <li><a href="recurring.html"><strong><span lang="en">Fixed charges</span><span lang="fr">Frais fixes</span></strong><span class="desc"><span lang="en">Follow the spending that comes back every month: rent, subscriptions, insurance.</span><span lang="fr">Suivre les dépenses qui reviennent chaque mois : loyer, abonnements, assurances.</span></span></a></li>
+          <li><a href="holidays.html"><strong><span lang="en">Holidays</span><span lang="fr">Vacances</span></strong><span class="desc"><span lang="en">The cost of each trip, taken automatically from the spending made during its dates.</span><span lang="fr">Le coût de chaque séjour, repris automatiquement des dépenses faites pendant ses dates.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="doc-group" aria-labelledby="group-insight">
+        <h2 id="group-insight"><span lang="en">Understand</span><span lang="fr">Comprendre</span></h2>
+        <ul class="doc-cards">
+          <li><a href="home.html"><strong><span lang="en">Home</span><span lang="fr">Accueil</span></strong><span class="desc"><span lang="en">Net worth at a glance: gross, debts, breakdown, and what needs your attention.</span><span lang="fr">Le patrimoine net d&#x27;un coup d&#x27;œil : brut, dettes, répartition, et ce qui demande votre attention.</span></span></a></li>
+          <li><a href="cashflow.html"><strong><span lang="en">Cash flow</span><span lang="fr">Flux</span></strong><span class="desc"><span lang="en">The month&#x27;s income and spending by category, spending per day and budget targets.</span><span lang="fr">Revenus et dépenses du mois par catégorie, dépenses par jour et objectifs budgétaires.</span></span></a></li>
+          <li><a href="recap.html"><strong><span lang="en">Recap and holdings</span><span lang="fr">Récap et détentions</span></strong><span class="desc"><span lang="en">The year in one table: net change, money in and out, by kind and by type; holdings.</span><span lang="fr">L&#x27;année en un tableau : évolution nette, entrées et sorties, par nature et par type ; les détentions.</span></span></a></li>
+          <li><a href="projection.html"><strong><span lang="en">Projection</span><span lang="fr">Projection</span></strong><span class="desc"><span lang="en">Where your wealth could go: three scenarios, a target, in constant euros if you like.</span><span lang="fr">Où pourrait aller votre patrimoine : trois hypothèses, un objectif, en euros constants si vous voulez.</span></span></a></li>
+          <li><a href="alerts.html"><strong><span lang="en">Alerts</span><span lang="fr">Alertes</span></strong><span class="desc"><span lang="en">What Paraige watches for you, why an alert shows up and how to deal with it.</span><span lang="fr">Ce que Paraige surveille pour vous, pourquoi une alerte apparaît et comment la traiter.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="doc-group" aria-labelledby="group-data">
+        <h2 id="group-data"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></h2>
+        <ul class="doc-cards">
+          <li><a href="backups.html"><strong><span lang="en">Backups and data</span><span lang="fr">Sauvegardes et données</span></strong><span class="desc"><span lang="en">Where your data is, daily backups, restoring, moving to another computer.</span><span lang="fr">Où sont vos données, les sauvegardes quotidiennes, restaurer, changer d&#x27;ordinateur.</span></span></a></li>
+          <li><a href="security.html"><strong><span lang="en">Security</span><span lang="fr">Sécurité</span></strong><span class="desc"><span lang="en">What Paraige does to protect your data: database encryption, keyring, secret keys.</span><span lang="fr">Ce que Paraige fait pour protéger vos données : chiffrement de la base, trousseau, clés secrètes.</span></span></a></li>
+          <li><a href="privacy.html"><strong><span lang="en">Privacy</span><span lang="fr">Confidentialité</span></strong><span class="desc"><span lang="en">Everything that leaves your computer, service by service, and how to turn it off.</span><span lang="fr">Tout ce qui sort de votre ordinateur, service par service, et comment le couper.</span></span></a></li>
+          <li><a href="assistant.html"><strong><span lang="en">Assistant (MCP)</span><span lang="fr">Assistant (MCP)</span></strong><span class="desc"><span lang="en">Ask an assistant, local or online, about your wealth, read-only.</span><span lang="fr">Poser des questions sur votre patrimoine à un assistant, local ou en ligne, en lecture seule.</span></span></a></li>
+          <li><a href="database.html"><strong><span lang="en">The database</span><span lang="fr">La base de données</span></strong><span class="desc"><span lang="en">The SQLite file, its tables, why it is built this way, and its limits.</span><span lang="fr">Le fichier SQLite, ses tables, pourquoi il est construit ainsi, et ses limites.</span></span></a></li>
+        </ul>
+      </section>
+      <section class="doc-group" aria-labelledby="group-help">
+        <h2 id="group-help"><span lang="en">Settings and help</span><span lang="fr">Réglages et aide</span></h2>
+        <ul class="doc-cards">
+          <li><a href="settings.html"><strong><span lang="en">Settings and appearance</span><span lang="fr">Paramètres et apparence</span></strong><span class="desc"><span lang="en">A tour of the settings, tab by tab, and the themes.</span><span lang="fr">Le tour des paramètres, onglet par onglet, et les thèmes.</span></span></a></li>
+          <li><a href="shortcuts.html"><strong><span lang="en">Keyboard shortcuts</span><span lang="fr">Raccourcis clavier</span></strong><span class="desc"><span lang="en">Go faster: pages, back, reload, previous and next month.</span><span lang="fr">Aller plus vite : pages, retour, rechargement, mois précédent et suivant.</span></span></a></li>
+          <li><a href="faq.html"><strong><span lang="en">FAQ</span><span lang="fr">Questions fréquentes</span></strong><span class="desc"><span lang="en">Questions that come up, and what to do when something goes wrong.</span><span lang="fr">Les questions qui reviennent, et quoi faire quand quelque chose ne va pas.</span></span></a></li>
+        </ul>
+      </section>
+
+      <h2 id="help"><span lang="en">A question, a problem?</span><span lang="fr">Une question, un problème ?</span></h2>
+      <p lang="en">Start with the <a href="faq.html">FAQ</a>. Otherwise, open an issue on <a href="https://github.com/paraige/paraige/issues">GitHub</a>, in English or French. Never attach your database or your statements: they hold your data.</p>
+      <p lang="fr">Commencez par les <a href="faq.html">questions fréquentes</a>. Sinon, ouvrez une demande sur <a href="https://github.com/paraige/paraige/issues">GitHub</a>, en français ou en anglais. Ne joignez jamais votre base ni vos relevés : ils contiennent vos données.</p>
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

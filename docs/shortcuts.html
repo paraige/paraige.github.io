@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Keyboard shortcuts — Paraige documentation" data-title-fr="Raccourcis clavier — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard shortcuts — Paraige documentation</title>
+  <meta name="description" content="Go faster: pages, back, reload, previous and next month.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="shortcuts">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Settings and help</span><span lang="fr">Réglages et aide</span></p>
+      <h1><span lang="en">Keyboard shortcuts</span><span lang="fr">Raccourcis clavier</span></h1>
+      <p class="lede"><span lang="en">Move around Paraige from the keyboard.</span><span lang="fr">Se déplacer dans Paraige au clavier.</span></p>
+      <p lang="en">On Windows and Linux, <kbd>Ctrl</kbd> takes the place of <kbd>⌘</kbd>.</p>
+      <p lang="fr">Sous Windows et Linux, <kbd>Ctrl</kbd> remplace <kbd>⌘</kbd>.</p>
+
+      <h2 id="pages"><span lang="en">Pages</span><span lang="fr">Pages</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Go to</span><span lang="fr">Aller à</span></th><th>macOS</th><th><span lang="en">Windows and Linux</span><span lang="fr">Windows et Linux</span></th></tr></thead>
+          <tbody>
+            <tr><td><a href="home.html"><span lang="en">Home</span><span lang="fr">Accueil</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>1</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>1</kbd></td></tr>
+            <tr><td><a href="cashflow.html"><span lang="en">Cash flow</span><span lang="fr">Flux</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>2</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>2</kbd></td></tr>
+            <tr><td><a href="recap.html"><span lang="en">Recap</span><span lang="fr">Récap</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>3</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>3</kbd></td></tr>
+            <tr><td><a href="accounts.html#overview"><span lang="en">Accounts</span><span lang="fr">Comptes</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>4</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>4</kbd></td></tr>
+            <tr><td><a href="assets.html#overview"><span lang="en">Assets</span><span lang="fr">Actifs</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>5</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>5</kbd></td></tr>
+            <tr><td><a href="transactions.html"><span lang="en">All transactions</span><span lang="fr">Tous les mouvements</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>6</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>6</kbd></td></tr>
+            <tr><td><a href="settings.html"><span lang="en">Settings</span><span lang="fr">Paramètres</span></a></td><td><kbd>⌘</kbd>&nbsp;<kbd>,</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>,</kbd></td></tr>
+            <tr><td><span lang="en">The previous page</span><span lang="fr">La page précédente</span></td><td><kbd>⌘</kbd>&nbsp;<kbd>[</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>[</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p lang="en">These shortcuts also work for pages hidden from the sidebar. <a href="settings.html#sidebar">Sidebar</a></p>
+      <p lang="fr">Ces raccourcis marchent aussi pour les pages masquées de la barre latérale. <a href="settings.html#sidebar">Barre latérale</a></p>
+
+      <h2 id="app"><span lang="en">The application</span><span lang="fr">L'application</span></h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th><span lang="en">Action</span><span lang="fr">Action</span></th><th>macOS</th><th><span lang="en">Windows and Linux</span><span lang="fr">Windows et Linux</span></th></tr></thead>
+          <tbody>
+            <tr><td><span lang="en">Reload the data: Paraige reads the database again and recomputes every figure, the page staying on screen meanwhile.</span><span lang="fr">Recharger les données : Paraige relit la base et recalcule tous les chiffres, la page restant affichée pendant ce temps.</span></td><td><kbd>⌘</kbd>&nbsp;<kbd>R</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>R</kbd></td></tr>
+            <tr><td><span lang="en">Quit Paraige</span><span lang="fr">Quitter Paraige</span></td><td><kbd>⌘</kbd>&nbsp;<kbd>Q</kbd></td><td><kbd>Ctrl</kbd>&nbsp;<kbd>Q</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="months"><span lang="en">Months</span><span lang="fr">Mois</span></h2>
+      <p lang="en">On the <a href="cashflow.html">Cash flow</a> and <a href="recurring.html">Fixed charges</a> pages, <kbd>←</kbd> and <kbd>→</kbd> show the previous and the next month. In a text field, the arrows move the cursor as usual.</p>
+      <p lang="fr">Sur les pages <a href="cashflow.html">Flux</a> et <a href="recurring.html">Frais fixes</a>, <kbd>←</kbd> et <kbd>→</kbd> affichent le mois précédent et le suivant. Dans un champ de texte, les flèches déplacent le curseur comme d'habitude.</p>
+
+      <h2 id="lists"><span lang="en">Lists</span><span lang="fr">Listes</span></h2>
+      <p lang="en">In the lists of transactions, and in the tables where you can act on several rows at once (Categorization, for example):</p>
+      <p lang="fr">Dans les listes de mouvements, et dans les tableaux où l'on peut agir sur plusieurs lignes à la fois (Catégorisation, par exemple) :</p>
+      <ul>
+        <li lang="en">a click selects one row;</li>
+        <li lang="fr">un clic sélectionne une ligne ;</li>
+        <li lang="en"><kbd>⌘</kbd>-click (<kbd>Ctrl</kbd>-click on Windows and Linux) adds or removes a row;</li>
+        <li lang="fr"><kbd>⌘</kbd>-clic (<kbd>Ctrl</kbd>-clic sous Windows et Linux) ajoute ou retire une ligne ;</li>
+        <li lang="en"><kbd>⇧</kbd>-click selects the range from the last row clicked;</li>
+        <li lang="fr"><kbd>⇧</kbd>-clic sélectionne la plage depuis la dernière ligne cliquée ;</li>
+        <li lang="en">a double click on a transaction opens its details. <a href="transactions.html#details">The details of a transaction</a></li>
+        <li lang="fr">un double-clic sur un mouvement ouvre son détail. <a href="transactions.html#details">Le détail d'un mouvement</a></li>
+      </ul>
+      <p lang="en"><a href="transactions.html#bulk">Several transactions at once</a></p>
+      <p lang="fr"><a href="transactions.html#bulk">Plusieurs mouvements à la fois</a></p>
+
+      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

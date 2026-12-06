@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Assistant (MCP) — Paraige documentation" data-title-fr="Assistant (MCP) — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant (MCP) — Paraige documentation</title>
+  <meta name="description" content="Ask an assistant, local or online, about your wealth, read-only.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="assistant">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Data and security</span><span lang="fr">Données et sécurité</span></p>
+      <h1><span lang="en">Assistant (MCP)</span><span lang="fr">Assistant (MCP)</span></h1>
+      <p class="lede"><span lang="en">Ask an assistant, local or online, about your wealth, read-only.</span><span lang="fr">Poser des questions sur votre patrimoine à un assistant, local ou en ligne, en lecture seule.</span></p>
+      <p lang="en">Paraige's pages answer the usual questions. For the others (“How much did we spend on restaurants this year compared with last year?”, “Which direct debits went up?”), an assistant can query Paraige directly: a model running on your computer (LM Studio, Ollama), or an online service such as Claude.</p>
+      <p lang="fr">Les pages de Paraige répondent aux questions courantes. Pour les autres (« Combien avons-nous dépensé en restaurants cette année par rapport à l'an dernier ? », « Quels prélèvements ont augmenté ? »), un assistant peut interroger Paraige directement : un modèle qui tourne sur votre ordinateur (LM Studio, Ollama), ou un service en ligne comme Claude.</p>
+
+      <h2 id="what"><span lang="en">How it works</span><span lang="fr">Comment ça marche</span></h2>
+      <p lang="en">Paraige comes with a small program, <code>paraige-mcp</code>, that speaks MCP (Model Context Protocol), the language assistants use to call tools. Your assistant starts it on your computer and asks it questions; it opens the database <strong>read-only</strong>, answers, and changes nothing. Paraige does not need to be open.</p>
+      <p lang="fr">Paraige est livré avec un petit programme, <code>paraige-mcp</code>, qui parle MCP (Model Context Protocol), le langage que les assistants utilisent pour appeler des outils. Votre assistant le lance sur votre ordinateur et lui pose ses questions ; il ouvre la base <strong>en lecture seule</strong>, répond, et ne modifie rien. Paraige n'a pas besoin d'être ouvert.</p>
+
+      <h2 id="enable"><span lang="en">Turn it on</span><span lang="fr">L'activer</span></h2>
+      <p lang="en">Settings › <span class="ui">“Assistant”</span>: tick <span class="ui">“Let an assistant query Paraige”</span>. Until then, <code>paraige-mcp</code> answers every question with “The assistant is turned off in Paraige”.</p>
+      <p lang="fr">Paramètres › <span class="ui">« Assistant »</span> : cochez <span class="ui">« Permettre à un assistant de consulter Paraige »</span>. Jusque-là, <code>paraige-mcp</code> répond à chaque question que l'assistant est coupé dans Paraige.</p>
+      <figure>
+        <div class="window"><img data-shot="docs/assistant-settings" src="../assets/img/docs/assistant-settings-en.webp" width="1440" height="525" loading="lazy" alt="Settings, Assistant tab: what the assistant can do, what is passed to it, the box Let an assistant query Paraige ticked, the box Totals only, and how to connect an assistant"></div>
+        <figcaption><span lang="en">What the assistant can read, and where it goes.</span><span lang="fr">Ce que l'assistant peut lire, et où ça va.</span></figcaption>
+      </figure>
+      <aside class="callout privacy">
+        <p class="callout-title"><span lang="en">Local or online: where your figures go</span><span lang="fr">Local ou en ligne : où vont vos chiffres</span></p>
+        <p lang="en">What Paraige answers is passed to the assistant. With a local model, nothing leaves your computer. With an online service, these answers are sent to that service, under its terms, like anything you type into it. <a href="privacy.html">Privacy</a></p>
+        <p lang="fr">Ce que Paraige répond est transmis à l'assistant. Avec un modèle local, rien ne quitte votre ordinateur. Avec un service en ligne, ces réponses sont envoyées à ce service, selon ses conditions, comme tout ce que vous y tapez. <a href="privacy.html">Confidentialité</a></p>
+      </aside>
+      <p lang="en"><span class="ui">“Totals only”</span> limits the answers to amounts and totals: no transaction labels, no individual transactions. The assistant can still say how much went to restaurants, not where.</p>
+      <p lang="fr"><span class="ui">« Totaux seulement »</span> limite les réponses aux montants et totaux : ni libellés ni mouvements individuels. L'assistant peut encore dire combien est parti en restaurants, pas où.</p>
+
+      <h2 id="connect"><span lang="en">Connect your assistant</span><span lang="fr">Brancher votre assistant</span></h2>
+      <p lang="en"><span class="ui">“Copy the configuration”</span>, in the same tab, copies what the assistant needs: the path of <code>paraige-mcp</code> on this computer. On a Mac, it reads:</p>
+      <p lang="fr"><span class="ui">« Copier la configuration »</span>, dans le même onglet, copie ce dont l'assistant a besoin : le chemin de <code>paraige-mcp</code> sur cet ordinateur. Sur un Mac, cela donne :</p>
+      <pre><code>{
+  "mcpServers": {
+    "paraige": {
+      "command": "/Applications/Paraige.app/Contents/MacOS/paraige-mcp"
+    }
+  }
+}</code></pre>
+      <p lang="en">On Windows and Linux, <code>paraige-mcp</code> is next to the Paraige program, in the folder you extracted.</p>
+      <p lang="fr">Sur Windows et Linux, <code>paraige-mcp</code> est à côté du programme Paraige, dans le dossier que vous avez extrait.</p>
+      <ul>
+        <li lang="en"><strong>Claude Desktop</strong>: Settings › Developer › Edit Config opens <code>claude_desktop_config.json</code>. Paste the configuration; if the file already has <code>"mcpServers"</code>, add only the <code>"paraige"</code> entry inside it. Quit Claude Desktop and open it again.</li>
+        <li lang="fr"><strong>Claude Desktop</strong> : Réglages › Développeur › Modifier la configuration ouvre <code>claude_desktop_config.json</code>. Collez la configuration ; si le fichier a déjà <code>"mcpServers"</code>, ajoutez seulement l'entrée <code>"paraige"</code> à l'intérieur. Quittez Claude Desktop et rouvrez-le.</li>
+        <li lang="en"><strong>LM Studio</strong>: paste it the same way into its <code>mcp.json</code> file, then choose a model that can use tools.</li>
+        <li lang="fr"><strong>LM Studio</strong> : collez-la de la même façon dans son fichier <code>mcp.json</code>, puis choisissez un modèle capable d'utiliser des outils.</li>
+        <li lang="en"><strong>Ollama</strong> runs the models but does not connect to MCP programs by itself: use a client that supports MCP with your Ollama models, and give it the same configuration.</li>
+        <li lang="fr"><strong>Ollama</strong> fait tourner les modèles mais ne se branche pas seul à un programme MCP : utilisez un client compatible MCP avec vos modèles Ollama, et donnez-lui la même configuration.</li>
+      </ul>
+      <p lang="en">The tab then shows the last access: <span class="ui">“Last access by an assistant: …”</span>, with the tool used.</p>
+      <p lang="fr">L'onglet indique ensuite le dernier accès : <span class="ui">« Dernier accès d'un assistant : … »</span>, avec l'outil utilisé.</p>
+
+      <h2 id="questions"><span lang="en">What to ask</span><span lang="fr">Que demander</span></h2>
+      <ul>
+        <li lang="en">“How much did we spend on restaurants this year, compared with last year?”</li>
+        <li lang="fr">« Combien avons-nous dépensé en restaurants cette année, par rapport à l'an dernier ? »</li>
+        <li lang="en">“Which subscriptions went up since January?”</li>
+        <li lang="fr">« Quels abonnements ont augmenté depuis janvier ? »</li>
+        <li lang="en">“What was our savings rate in 2025?”</li>
+        <li lang="fr">« Quel a été notre taux d'épargne en 2025 ? »</li>
+        <li lang="en">“How much is left to repay on the mortgage, and when does it end?”</li>
+        <li lang="fr">« Combien reste-t-il à rembourser sur le prêt immobilier, et quand se termine-t-il ? »</li>
+        <li lang="en">“Can we afford a €25,000 car without touching the blocked savings?”</li>
+        <li lang="fr">« Pouvons-nous nous offrir une voiture à 25 000 € sans toucher à l'épargne bloquée ? »</li>
+      </ul>
+      <p lang="en">The assistant has fifteen tools: net worth and liquidity, owners, accounts, categories, the cash flow of a month, the recap of a year, spending over a period, transaction search, fixed charges, the balance history of an account, assets, loans, budgets, holidays and alerts. It picks them by itself.</p>
+      <p lang="fr">L'assistant dispose de quinze outils : patrimoine net et liquidités, détenteurs, comptes, catégories, flux d'un mois, récap d'une année, dépenses sur une période, recherche de mouvements, frais fixes, historique du solde d'un compte, actifs, emprunts, budgets, vacances et alertes. Il les choisit lui-même.</p>
+      <aside class="callout warn">
+        <p class="callout-title"><span lang="en">Check what matters</span><span lang="fr">Vérifiez ce qui compte</span></p>
+        <p lang="en">Paraige's figures are exact, but an assistant can misread them or add things up wrong. Before a decision, check the figure in Paraige's own pages.</p>
+        <p lang="fr">Les chiffres de Paraige sont exacts, mais un assistant peut les lire de travers ou mal les additionner. Avant une décision, vérifiez le chiffre dans les pages de Paraige.</p>
+      </aside>
+
+      <h2 id="limits"><span lang="en">When the assistant cannot read</span><span lang="fr">Quand l'assistant ne peut pas lire</span></h2>
+      <ul>
+        <li lang="en">The database is protected by a password: <code>paraige-mcp</code> has no way to open it. To use the assistant, keep the key in the keyring instead. <a href="security.html#modes">Keyring or password?</a></li>
+        <li lang="fr">La base est protégée par un mot de passe : <code>paraige-mcp</code> n'a aucun moyen de l'ouvrir. Pour utiliser l'assistant, rangez plutôt la clé dans le trousseau. <a href="security.html#modes">Trousseau ou mot de passe ?</a></li>
+        <li lang="en">With the key in the keyring, macOS may ask the first time whether <code>paraige-mcp</code> can use the keychain: answer <strong>Always Allow</strong>.</li>
+        <li lang="fr">Avec la clé dans le trousseau, macOS peut demander la première fois si <code>paraige-mcp</code> peut utiliser le trousseau : répondez <strong>Toujours autoriser</strong>.</li>
+      </ul>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">Independent</span><span lang="fr">Indépendant</span></p>
+        <p lang="en">Paraige is not affiliated with Anthropic (Claude), LM Studio or Ollama.</p>
+        <p lang="fr">Paraige n'est affilié ni à Anthropic (Claude), ni à LM Studio, ni à Ollama.</p>
+      </aside>
+
+      <p class="doc-meta"><span lang="en">Updated on 6 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 6 décembre 2026 pour Paraige 0.3.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
