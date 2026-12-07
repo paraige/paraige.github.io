@@ -111,8 +111,8 @@
         <li lang="en">the minimum and maximum number of columns, when set, rule out the formats that cannot match.</li>
         <li lang="fr">le nombre minimum et maximum de colonnes, quand il est réglé, écarte les formats qui ne peuvent pas convenir.</li>
       </ul>
-      <p lang="en">When no format reads the file, the preview says so: <span class="ui">“No bank format reads this file. Choose the bank and the format, or create a format.”</span>. Choose the statement's bank, then <span class="ui">“Create a format for this file (wizard)”</span>: the wizard opens with this file as its sample.</p>
-      <p lang="fr">Quand aucun format ne lit le fichier, l'aperçu l'indique : <span class="ui">« Aucun format de banque ne lit ce fichier. Choisissez la banque et le format, ou créez un format. »</span>. Choisissez la banque du relevé, puis <span class="ui">« Créer un format pour ce fichier (assistant) »</span> : l'assistant s'ouvre avec ce fichier comme exemple.</p>
+      <p lang="en">When no format reads the file, the preview says so: <span class="ui">“No bank format reads this file. Choose the bank and the format, or create a format.”</span>. Choose the statement's bank (already chosen if you have only one), then <span class="ui">“Create a format for this file (wizard)”</span>: the wizard opens with this file as its sample, and once the format is saved, you are back on the import of the file.</p>
+      <p lang="fr">Quand aucun format ne lit le fichier, l'aperçu l'indique : <span class="ui">« Aucun format de banque ne lit ce fichier. Choisissez la banque et le format, ou créez un format. »</span>. Choisissez la banque du relevé (déjà choisie si vous n'en avez qu'une), puis <span class="ui">« Créer un format pour ce fichier (assistant) »</span> : l'assistant s'ouvre avec ce fichier comme exemple, et une fois le format enregistré, vous revenez à l'import du fichier.</p>
 
       <h2 id="bank"><span lang="en">The formats of a bank</span><span lang="fr">Les formats d'une banque</span></h2>
       <p lang="en">Administration › <span class="ui">“Banks &amp; CSV formats”</span> shows how many formats each bank has; on a bank's page, the <span class="ui">“CSV formats”</span> card lists them. For each one:</p>
@@ -131,8 +131,8 @@
       </ul>
 
       <h2 id="wizard"><span lang="en">The wizard</span><span lang="fr">L'assistant</span></h2>
-      <p lang="en">On the bank's page, <span class="ui">“New format (wizard)”</span>. Five steps; from the second one, a preview shows the rows read and those skipped, with the reason.</p>
-      <p lang="fr">Sur la page de la banque, <span class="ui">« Nouveau format (assistant) »</span>. Cinq étapes ; dès la deuxième, un aperçu montre les lignes lues et celles écartées, avec la raison.</p>
+      <p lang="en">On the bank's page, <span class="ui">“New format (wizard)”</span>. Five steps; from the second one, a preview shows the rows read and those skipped, with the reason. A click on a step goes back to it, or ahead when the steps before are complete.</p>
+      <p lang="fr">Sur la page de la banque, <span class="ui">« Nouveau format (assistant) »</span>. Cinq étapes ; dès la deuxième, un aperçu montre les lignes lues et celles écartées, avec la raison. Un clic sur une étape y revient, ou y avance quand les étapes d'avant sont complètes.</p>
       <ol class="steps">
         <li>
           <h3><span lang="en">“File”</span><span lang="fr">« Fichier »</span></h3>
@@ -156,8 +156,8 @@
         </li>
         <li>
           <h3><span lang="en">“Save”</span><span lang="fr">« Enregistrer »</span></h3>
-          <p lang="en">The <span class="ui">“Identifier”</span>, the <span class="ui">“Default currency”</span>, the <span class="ui">“Balance”</span> mode, and the <span class="ui">“Automatic detection”</span>: <span class="ui">“Fill from the sample's header”</span> fills in the characteristic column names.</p>
-          <p lang="fr">L'<span class="ui">« Identifiant »</span>, la <span class="ui">« Devise par défaut »</span>, le mode de <span class="ui">« Solde »</span>, et la <span class="ui">« Détection automatique »</span> : <span class="ui">« Remplir depuis l'en-tête de l'exemple »</span> remplit les noms de colonnes caractéristiques.</p>
+          <p lang="en">The <span class="ui">“Format name”</span>, the <span class="ui">“Default currency”</span>, the <span class="ui">“Balance”</span> mode, and the <span class="ui">“Automatic detection”</span>: <span class="ui">“Fill from the sample's header”</span> fills in the characteristic column names.</p>
+          <p lang="fr">Le <span class="ui">« Nom du format »</span>, la <span class="ui">« Devise par défaut »</span>, le mode de <span class="ui">« Solde »</span>, et la <span class="ui">« Détection automatique »</span> : <span class="ui">« Remplir depuis l'en-tête de l'exemple »</span> remplit les noms de colonnes caractéristiques.</p>
         </li>
       </ol>
       <p lang="en">Then import the statement as usual: the new format recognizes it.</p>
@@ -217,7 +217,7 @@
       <p lang="en">When a bank changes its export, a new <code>_v2</code> format is added rather than changing <code>_v1</code>: older statements still need it.</p>
       <p lang="fr">Quand une banque change son export, on ajoute un nouveau format <code>_v2</code> plutôt que de modifier <code>_v1</code> : les relevés plus anciens en ont encore besoin.</p>
 
-      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+      <p class="doc-meta"><span lang="en">Updated on 7 December 2026 for Paraige 0.3.3.</span><span lang="fr">Mis à jour le 7 décembre 2026 pour Paraige 0.3.3.</span></p>
 
       <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
     </main>
