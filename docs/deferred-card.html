@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Deferred debit cards — Paraige documentation" data-title-fr="Cartes à débit différé — documentation Paraige">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deferred debit cards — Paraige documentation</title>
+  <meta name="description" content="Follow a deferred debit card or a credit card without counting its spending twice.">
+  <meta name="theme-color" content="#23211e">
+  <link rel="icon" type="image/png" href="../assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/docs.css">
+  <script>
+    // Language before the first paint: ?lang=, then the saved choice, then the browser.
+    (function () {
+      var lang = new URLSearchParams(location.search).get('lang');
+      try { lang = lang || localStorage.getItem('paraige-lang'); } catch (e) {}
+      lang = lang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      if (lang !== 'fr') lang = 'en';
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script src="../assets/js/docs.js" defer></script>
+</head>
+<body data-page="deferred-card">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="fr">Aller au contenu</span></a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/img/icon.png" alt="" width="32" height="32">
+        <span>Paraige</span>
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="active" href="index.html">Documentation</a>
+        <a href="../index.html"><span lang="en">Back to the site</span><span lang="fr">Retour au site</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button type="button" data-set-lang="fr" aria-label="Français">FR</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap docs">
+    <button class="docs-nav-toggle" type="button" aria-controls="docs-nav" aria-expanded="false">
+      <span lang="en">Contents</span><span lang="fr">Sommaire</span>
+    </button>
+    <nav id="docs-nav" class="docs-nav" aria-label="Documentation" data-docs-nav>
+      <noscript><a href="index.html"><span lang="en">All topics</span><span lang="fr">Tous les sujets</span></a></noscript>
+    </nav>
+    <main id="main" class="doc">
+      <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
+      <h1><span lang="en">Deferred debit cards</span><span lang="fr">Cartes à débit différé</span></h1>
+      <p class="lede"><span lang="en">Follow a deferred debit card or a credit card without counting its spending twice.</span><span lang="fr">Suivre une carte à débit différé ou une carte de crédit sans compter ses dépenses deux fois.</span></p>
+
+      <h2 id="which"><span lang="en">Immediate or deferred debit?</span><span lang="fr">Débit immédiat ou différé ?</span></h2>
+      <ul>
+        <li lang="en"><strong>Immediate debit</strong>: each card payment appears on the current account a day or two later. Nothing more to do: import the current account, the card needs no account of its own.</li>
+        <li lang="fr"><strong>Débit immédiat</strong> : chaque paiement par carte apparaît sur le compte courant un ou deux jours après. Rien de plus à faire : importez le compte courant, la carte n'a pas besoin de compte à elle.</li>
+        <li lang="en"><strong>Deferred debit, or credit card</strong>: the payments add up on the card all month long, and the current account only shows <strong>one debit a month</strong>, their total (“CARD STATEMENT 1,997.72”). The detail, needed to categorize, is in the card's own statement.</li>
+        <li lang="fr"><strong>Débit différé, ou carte de crédit</strong> : les paiements s'accumulent sur la carte tout le mois, et le compte courant ne montre qu'<strong>un prélèvement par mois</strong>, leur total (« DÉCOMPTE CARTE 1 997,72 »). Le détail, nécessaire pour catégoriser, est dans le relevé propre à la carte.</li>
+      </ul>
+      <p lang="en">The account type <span class="ui">“Deferred debit cards”</span> is for this second case only.</p>
+      <p lang="fr">Le type de compte <span class="ui">« Cartes à débit différé »</span> ne sert qu'à ce second cas.</p>
+
+      <h2 id="setup"><span lang="en">Set it up</span><span lang="fr">La mettre en place</span></h2>
+      <ol>
+        <li lang="en"><strong>An account for the card</strong>: Administration › Accounts › <span class="ui">“Add an account”</span>, type <span class="ui">“Deferred debit cards”</span>, same bank and same owners as the current account it is debited from. <a href="accounts.html">Banks and accounts</a></li>
+        <li lang="fr"><strong>Un compte pour la carte</strong> : Administration › Comptes › <span class="ui">« Ajouter un compte »</span>, type <span class="ui">« Cartes à débit différé »</span>, même banque et mêmes détenteurs que le compte courant sur lequel elle est prélevée. <a href="accounts.html">Banques et comptes</a></li>
+        <li lang="en"><strong>Its detail</strong>: import the card's statement into this account, and categorize its payments like any others. <a href="import.html">Import statements</a></li>
+        <li lang="fr"><strong>Son détail</strong> : importez le relevé de la carte dans ce compte, et catégorisez ses paiements comme les autres. <a href="import.html">Importer des relevés</a></li>
+        <li lang="en"><strong>The monthly debit, on the current account</strong>: put it in a category ticked <span class="ui">“Transfer”</span> (<span class="ui">“Internal transfers”</span> in a new database). A rule does it every month: <span class="ui">“Contains”</span> and the start of its label, for example <code>CARD STATEMENT</code>. <a href="categorization.html#rules">Rules</a></li>
+        <li lang="fr"><strong>Le prélèvement mensuel, sur le compte courant</strong> : rangez-le dans une catégorie cochée <span class="ui">« Virement »</span> (<span class="ui">« Virements internes »</span> dans une nouvelle base). Une règle le fait chaque mois : <span class="ui">« Contient »</span> et le début de son libellé, par exemple <code>DECOMPTE CARTE</code>. <a href="categorization.html#rules">Les règles</a></li>
+      </ol>
+
+      <h2 id="why"><span lang="en">Why the “Transfer” category</span><span lang="fr">Pourquoi la catégorie « Virement »</span></h2>
+      <p lang="en">The same 1,997.72 € is there twice: spread over the card's payments, and in one piece on the current account. A category ticked <span class="ui">“Transfer”</span> is neither income nor spending: Cash flow, the Recap and the projection then count the card's payments, once. Left uncategorized or in another category, the debit would double the month's spending.</p>
+      <p lang="fr">Les mêmes 1 997,72 € sont là deux fois : répartis dans les paiements de la carte, et d'un bloc sur le compte courant. Une catégorie cochée <span class="ui">« Virement »</span> n'est ni un revenu ni une dépense : Flux, le Récap et la projection comptent alors les paiements de la carte, une seule fois. Laissé non catégorisé ou rangé ailleurs, le prélèvement doublerait les dépenses du mois.</p>
+      <p lang="en">With a CSV statement, you can also leave the debit out of the import altogether: a filter of the current account's format, <span class="ui">“Operations excluded”</span> with its operation code, or <span class="ui">“Labels excluded (expression)”</span>. It then never enters Paraige. This does not work for OFX, QIF and bank sync: use the category. <a href="csv-formats.html#options">CSV format options</a></p>
+      <p lang="fr">Avec un relevé CSV, vous pouvez aussi écarter le prélèvement de l'import : un filtre du format du compte courant, <span class="ui">« Opérations exclues »</span> avec son code d'opération, ou <span class="ui">« Libellés exclus (expression) »</span>. Il n'entre alors jamais dans Paraige. Cela ne vaut pas pour l'OFX, le QIF et la synchronisation bancaire : utilisez la catégorie. <a href="csv-formats.html#options">Les options d'un format CSV</a></p>
+
+      <h2 id="balance"><span lang="en">The card's balance</span><span lang="fr">Le solde de la carte</span></h2>
+      <p lang="en">The balance of the card account is what the card owes: negative during the month, back to about zero after the debit. It counts among the debts of the Home page (<span class="ui">“Cards and overdrafts”</span>). If the card's statement gives no balance, type the one shown by your bank, on the import or on the account's page. <a href="balances.html#add">Add a balance by hand</a></p>
+      <p lang="fr">Le solde du compte carte, c'est ce que la carte doit : négatif pendant le mois, revenu vers zéro après le prélèvement. Il compte parmi les dettes de l'Accueil (<span class="ui">« Cartes et découverts »</span>). Si le relevé de la carte ne donne pas de solde, saisissez celui qu'affiche votre banque, à l'import ou sur la page du compte. <a href="balances.html#add">Ajouter un solde à la main</a></p>
+
+      <p class="doc-meta"><span lang="en">Updated on 7 December 2026 for Paraige 0.3.5.</span><span lang="fr">Mis à jour le 7 décembre 2026 pour Paraige 0.3.5.</span></p>
+
+      <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="brand small"><img src="../assets/img/icon.png" alt="" width="20" height="20"> Paraige</span>
+      <div class="foot-text">
+        <p lang="en">Free, provided as is, without warranty. Not investment advice. Screenshots and examples: a fictitious household.</p>
+        <p lang="fr">Gratuite, fournie telle quelle, sans garantie. Ne constitue pas un conseil en investissement. Captures et exemples : un foyer fictif.</p>
+        <p><a href="../index.html"><span lang="en">Website</span><span lang="fr">Site</span></a> · <a href="../legal.html"><span lang="en">Legal notice and privacy</span><span lang="fr">Mentions légales et confidentialité</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

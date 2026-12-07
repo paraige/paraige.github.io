@@ -13,6 +13,7 @@
     { fr: 'Votre patrimoine', en: 'Your wealth', pages: [
       ['owners', 'Détenteurs et quotes-parts', 'Owners and shares'],
       ['accounts', 'Banques et comptes', 'Banks and accounts'],
+      ['deferred-card', 'Cartes à débit différé', 'Deferred debit cards'],
       ['balances', 'Soldes', 'Balances'],
       ['assets', 'Actifs', 'Assets'],
       ['prices', 'Cours des actifs', 'Asset prices'],
