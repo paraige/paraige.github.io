@@ -31,6 +31,92 @@
   });
   setLang(root.dataset.lang === 'fr' ? 'fr' : 'en', false);
 
+  // ---------- Menu on narrow screens ----------
+
+  // The header links do not fit on a phone: a button shows them below the header.
+  var nav = document.querySelector('.top-nav');
+  var topInner = document.querySelector('.top-inner');
+  if (nav && topInner) {
+    nav.id = nav.id || 'top-nav';
+    var menuButton = document.createElement('button');
+    menuButton.type = 'button';
+    menuButton.className = 'menu-toggle';
+    menuButton.setAttribute('aria-controls', nav.id);
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Menu');
+    menuButton.innerHTML = '<span></span><span></span><span></span>';
+    topInner.appendChild(menuButton);
+    var setMenu = function (open) {
+      nav.classList.toggle('open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    };
+    menuButton.addEventListener('click', function () {
+      setMenu(!nav.classList.contains('open'));
+    });
+    // A link followed (often an anchor of the same page) closes the menu.
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setMenu(false);
+    });
+  }
+
+  // ---------- Screenshots enlarged on click ----------
+
+  // Fitted to the screen first; a click on the image shows it at full size (scrollable),
+  // useful on a phone. Escape, the close button or a click beside the image closes it.
+  var lightbox = null;
+  var lastFocus = null;
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.remove();
+    lightbox = null;
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  function openLightbox(img) {
+    lastFocus = document.activeElement;
+    lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', img.alt || 'Screenshot');
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'lightbox-close';
+    close.setAttribute('aria-label', root.dataset.lang === 'fr' ? 'Fermer' : 'Close');
+    close.textContent = '×';
+    var big = document.createElement('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    lightbox.appendChild(close);
+    lightbox.appendChild(big);
+    document.body.appendChild(lightbox);
+    document.body.classList.add('lightbox-open');
+    close.focus();
+    close.addEventListener('click', closeLightbox);
+    big.addEventListener('click', function (event) {
+      event.stopPropagation();
+      lightbox.classList.toggle('actual');
+    });
+    lightbox.addEventListener('click', closeLightbox);
+  }
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeLightbox();
+  });
+  document.querySelectorAll('.window img').forEach(function (img) {
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.addEventListener('click', function () { openLightbox(img); });
+    img.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLightbox(img);
+      }
+    });
+  });
+
   // ---------- Pages explorer ----------
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.explorer-nav [role="tab"]'));
