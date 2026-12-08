@@ -17,10 +17,12 @@ Tout utilisateur.
 2. Tableau et graphique de répartition (par type, par détenteur).
 3. Filtre par détenteur.
 4. Bandeaux (nouvelle version…) et badge des alertes.
+5. Onglet « Patrimoine financier » : total, mobilisable (hors comptes bloqués et types non comptés, réglage Paramètres › Général), barre, détails par compte, avant impôts.
 
 ## Captures
 
-- Accueil (base de démo)
+- Accueil (base de démo) : `home`
+- Patrimoine financier avec les détails : `home-financial` (`CLICKS="457,256 897,256"`)
 
 ## Sources (dans `paraige-rs` sauf mention)
 
