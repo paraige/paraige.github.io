@@ -112,7 +112,7 @@
       <p lang="en">The asset is created with no quantity: add its purchases next.</p>
       <p lang="fr">L'actif est créé sans quantité : ajoutez ensuite ses achats.</p>
 
-      <h2 id="trades"><span lang="en">Purchases and sales</span><span lang="fr">Achats et ventes</span></h2>
+      <h2 id="trades"><span lang="en">Purchases, sales and dividends</span><span lang="fr">Achats, ventes et dividendes</span></h2>
       <p lang="en">On the asset's page, <span class="ui">“Add a trade”</span>:</p>
       <p lang="fr">Sur la page de l'actif, <span class="ui">« Ajouter une opération »</span> :</p>
       <ul>
@@ -122,11 +122,13 @@
         <li lang="fr"><span class="ui">« Sens »</span> (<span class="ui">« Achat »</span> ou <span class="ui">« Vente »</span>), <span class="ui">« Date »</span>, <span class="ui">« Quantité »</span> : 0,0125 bitcoin, 3 parts, 1 maison.</li>
         <li lang="en"><span class="ui">“Unit price”</span> and its <span class="ui">“Currency”</span>: the price of one unit, as on your broker's statement.</li>
         <li lang="fr"><span class="ui">« Prix unitaire »</span> et sa <span class="ui">« Devise »</span> : le prix d'une unité, comme sur l'avis d'opéré de votre courtier.</li>
-        <li lang="en"><span class="ui">“Fees”</span>: the total amount of the fees for this trade, brokerage included, not a percentage.</li>
-        <li lang="fr"><span class="ui">« Frais »</span> : le montant total des frais de l'opération, courtage compris, pas un pourcentage.</li>
+        <li lang="en"><span class="ui">“Fees”</span>: the total amount of the fees for this trade, brokerage included, not a percentage, in the currency chosen beside it.</li>
+        <li lang="fr"><span class="ui">« Frais »</span> : le montant total des frais de l'opération, courtage compris, pas un pourcentage, dans la devise choisie à côté.</li>
       </ul>
-      <p lang="en">Paraige refuses a quantity of zero, a negative price or fees, and a sale for more than an owner holds on that date (<span class="ui">“Sale refused: an owner would sell more than they hold on that date.”</span>). For the same reason, a purchase cannot be deleted if a later sale relies on it: delete the sale first.</p>
-      <p lang="fr">Paraige refuse une quantité nulle, un prix ou des frais négatifs, et une vente de plus que ce qu'un détenteur possède à cette date (<span class="ui">« Vente refusée : un détenteur vendrait plus qu'il ne détient à cette date. »</span>). Pour la même raison, un achat ne peut pas être supprimé si une vente ultérieure en dépend : supprimez d'abord la vente.</p>
+      <p lang="en">A <strong>dividend</strong> (or a coupon, a distribution) is entered the same way, with the side <span class="ui">“Dividend”</span>: its date, its <span class="ui">“Gross amount”</span> and its currency, and under <span class="ui">“Withheld”</span> the taxes and fees taken before it reached you (withholding tax, custody fees). It does not change the quantity held, nor the amount invested; it counts in the <a href="#return">annual return</a>. Accumulating ETFs reinvest theirs: there is nothing to enter.</p>
+      <p lang="fr">Un <strong>dividende</strong> (ou un coupon, une distribution) se saisit de la même façon, avec le sens <span class="ui">« Dividende »</span> : sa date, son <span class="ui">« Montant brut »</span> et sa devise, et dans <span class="ui">« Retenues »</span> les impôts et frais prélevés avant qu'il vous parvienne (prélèvement à la source, frais de garde). Il ne change ni la quantité détenue, ni l'investi ; il compte dans le <a href="#return">rendement annuel</a>. Les ETF capitalisants réinvestissent les leurs : il n'y a rien à saisir.</p>
+      <p lang="en">Paraige refuses a quantity of zero, a negative price or fees, a dividend of zero, and a sale for more than an owner holds on that date (<span class="ui">“Sale refused: an owner would sell more than they hold on that date.”</span>). For the same reason, a purchase cannot be deleted if a later sale relies on it: delete the sale first.</p>
+      <p lang="fr">Paraige refuse une quantité nulle, un prix ou des frais négatifs, un dividende nul, et une vente de plus que ce qu'un détenteur possède à cette date (<span class="ui">« Vente refusée : un détenteur vendrait plus qu'il ne détient à cette date. »</span>). Pour la même raison, un achat ne peut pas être supprimé si une vente ultérieure en dépend : supprimez d'abord la vente.</p>
       <aside class="callout">
         <p class="callout-title"><span lang="en">Regular investments</span><span lang="fr">Les versements programmés</span></p>
         <p lang="en">For an ETF bought every month, enter each purchase as it shows on your statements: Paraige needs the date, quantity and price of each one to know what you hold at any date, and what you invested.</p>
@@ -145,6 +147,29 @@
       <p lang="en">For an asset priced in another currency, each purchase is converted at the rate of its own day, and the value at today's rate: the gain includes the currency's move. <a href="currencies.html">Currencies</a></p>
       <p lang="fr">Pour un actif coté dans une autre devise, chaque achat est converti au taux de son jour, et la valeur au taux du jour : la plus-value comprend l'évolution de la devise. <a href="currencies.html">Devises</a></p>
 
+      <h2 id="return"><span lang="en">Annual return</span><span lang="fr">Rendement annuel</span></h2>
+      <p lang="en">The unrealized gain says how much you have gained, not how fast. €1,000 gained on money invested five years ago is not worth €1,000 gained on money invested last month. The <strong><span class="ui">“Annual return”</span></strong> answers the question “what has my money earned per year?”, to compare an ETF with a savings account at 3 %, or two assets bought at different times.</p>
+      <p lang="fr">La plus-value latente dit combien vous avez gagné, pas à quelle vitesse. 1 000 € gagnés sur de l'argent placé il y a cinq ans ne valent pas 1 000 € gagnés sur de l'argent placé le mois dernier. Le <strong><span class="ui">« Rendement annuel »</span></strong> répond à la question « combien mon argent a-t-il rapporté par an ? », pour comparer un ETF à un livret à 3 %, ou deux actifs achetés à des moments différents.</p>
+      <p lang="en">It is the money-weighted return (internal rate of return), the figure a spreadsheet's <code>XIRR</code> gives: the yearly rate at which the money put in would have grown into what came out plus what you hold today. Paraige uses:</p>
+      <p lang="fr">C'est le taux de rendement interne (TRI), le chiffre que donne <code>TRI.PAIEMENTS</code> (<code>XIRR</code>) dans un tableur : le taux annuel auquel l'argent investi aurait dû croître pour donner ce qui est ressorti plus ce que vous détenez aujourd'hui. Paraige prend :</p>
+      <ul>
+        <li lang="en">each purchase, at its date, fees included: money put in;</li>
+        <li lang="fr">chaque achat, à sa date, frais compris : de l'argent investi ;</li>
+        <li lang="en">each sale and each dividend, at its date, net of fees: money taken out;</li>
+        <li lang="fr">chaque vente et chaque dividende, à sa date, nets de frais : de l'argent récupéré ;</li>
+        <li lang="en">the value today, as if everything were sold now.</li>
+        <li lang="fr">la valeur d'aujourd'hui, comme si tout était vendu maintenant.</li>
+      </ul>
+      <p lang="en">An ETF bought every month thus has a fair rate: the last purchases have only been working for a few weeks. Foreign currencies are converted at the rate of each trade's day, so the return includes the currency's move. With the Owner filter, each trade counts for that person's share, or for the group's.</p>
+      <p lang="fr">Un ETF acheté chaque mois a ainsi un taux juste : les derniers achats ne travaillent que depuis quelques semaines. Les devises étrangères sont converties au taux du jour de chaque opération : le rendement comprend l'évolution de la devise. Avec le filtre Détenteur, chaque opération compte pour la part de la personne, ou du groupe.</p>
+      <p lang="en">It is shown on the Assets page (column <span class="ui">“Return / yr”</span>), for each asset, each type and the total, and on each asset's page. For a type and for the total, assets sold since also count: a sale with a gain is part of the return. When dividends have been entered, a <span class="ui">“Dividends”</span> column gives what they brought in, net.</p>
+      <p lang="fr">Il s'affiche sur la page Actifs (colonne <span class="ui">« Rdt / an »</span>), pour chaque actif, chaque type et le total, et sur la page de chaque actif. Pour un type et pour le total, les actifs vendus depuis comptent aussi : une vente avec plus-value fait partie du rendement. Quand des dividendes ont été saisis, une colonne <span class="ui">« Dividendes »</span> donne ce qu'ils ont rapporté, nets.</p>
+      <aside class="callout">
+        <p class="callout-title"><span lang="en">After a year of history</span><span lang="fr">À partir d'un an d'historique</span></p>
+        <p lang="en">Before a year since the first purchase, the return shows “—”: a yearly rate would mean little (a 3 % rise in one month would show as about +40 % a year). It also shows “—” for an asset held without any price, whose value is unknown. Like the gains, it is before taxes, and past returns say nothing about future ones.</p>
+        <p lang="fr">Avant un an depuis le premier achat, le rendement affiche « — » : un taux annuel n'aurait guère de sens (une hausse de 3 % en un mois s'afficherait comme environ +40 % par an). Il affiche aussi « — » pour un actif détenu sans aucun cours, dont la valeur est inconnue. Comme les plus-values, il est avant impôts, et les rendements passés ne disent rien des rendements futurs.</p>
+      </aside>
+
       <h2 id="estimates"><span lang="en">Real estate, cars, watches</span><span lang="fr">Immobilier, voitures, montres</span></h2>
       <p lang="en">Their purchase is a trade like any other: quantity 1, the purchase price as unit price, and the costs (notary, agency) as fees. Their value is an <strong>estimate you enter</strong> on the asset's page, in the <span class="ui">“Prices”</span> card: a date, an amount, <span class="ui">“Save”</span>. Once or twice a year is enough; until then, the last estimate is kept.</p>
       <p lang="fr">Leur achat est une opération comme les autres : quantité 1, le prix d'achat comme prix unitaire, et les frais (notaire, agence) en frais. Leur valeur est une <strong>estimation que vous saisissez</strong> sur la page de l'actif, dans la carte <span class="ui">« Cours »</span> : une date, un montant, <span class="ui">« Enregistrer »</span>. Une ou deux fois par an suffit ; d'ici là, la dernière estimation est gardée.</p>
@@ -161,7 +186,7 @@
       <figure>
         <div class="window">
           <img data-shot="docs/asset-page" src="../assets/img/docs/asset-page-en.webp" width="1440" height="901" loading="lazy"
-               alt="Page of an ETF: quantity, last price, value, invested and unrealized gain, evolution chart, trades and prices">
+               alt="Page of an ETF: quantity, last price, value, invested, unrealized gain and annual return, evolution chart, trades and prices">
         </div>
         <figcaption><span lang="en">An ETF bought every month, held in a brokerage account.</span><span lang="fr">Un ETF acheté chaque mois, détenu dans un PEA.</span></figcaption>
       </figure>
@@ -170,8 +195,8 @@
         <li lang="fr">Sous le nom : son type, son code, le compte qui le détient, et le filtre par <a href="owners.html#filter">détenteur</a>.</li>
         <li lang="en">Its price source, the date of the last update and <span class="ui">“Update the price”</span>, for an automatic price.</li>
         <li lang="fr">Sa source de cours, la date de la dernière mise à jour et <span class="ui">« Mettre à jour le cours »</span>, pour un cours automatique.</li>
-        <li lang="en">Quantity, last price, value, invested, unrealized gain.</li>
-        <li lang="fr">Quantité, dernier cours, valeur, investi, plus-value latente.</li>
+        <li lang="en">Quantity, last price, value, invested, unrealized gain, <a href="#return">annual return</a> and, if any, dividends received.</li>
+        <li lang="fr">Quantité, dernier cours, valeur, investi, plus-value latente, <a href="#return">rendement annuel</a> et, s'il y en a, dividendes reçus.</li>
         <li lang="en"><span class="ui">“Evolution”</span>: the value of the holding, or the price (<span class="ui">“Value”</span> / <span class="ui">“Price”</span>).</li>
         <li lang="fr"><span class="ui">« Évolution »</span> : la valeur de la position, ou le cours (<span class="ui">« Valeur »</span> / <span class="ui">« Cours »</span>).</li>
         <li lang="en"><span class="ui">“Trades”</span> and <span class="ui">“Prices”</span>. The cross at the end of a trade deletes it: a trade is not edited, delete it and enter it again. Select prices to delete them.</li>
@@ -179,12 +204,12 @@
       </ul>
 
       <h2 id="overview"><span lang="en">The Assets pages</span><span lang="fr">Les pages Actifs</span></h2>
-      <p lang="en"><strong>Assets</strong> (in Pages) shows the value of your holdings today, by type, then asset by asset when you choose a type at the top: value, unrealized gain in euros and in percent, invested. Next to it, their breakdown; below, their evolution. Gains are before taxes.</p>
-      <p lang="fr"><strong>Actifs</strong> (dans Pages) montre la valeur de vos positions aujourd'hui, par type, puis actif par actif quand vous choisissez un type en haut : valeur, plus-value latente en euros et en pourcentage, investi. À côté, leur répartition ; dessous, leur évolution. Les plus-values sont avant impôts.</p>
+      <p lang="en"><strong>Assets</strong> (in Pages) shows the value of your holdings today, by type, then asset by asset when you choose a type at the top: value, unrealized gain in euros and in percent, <a href="#return">annual return</a>, invested (and dividends, if any). Next to it, their breakdown; below, their evolution. Gains are before taxes.</p>
+      <p lang="fr"><strong>Actifs</strong> (dans Pages) montre la valeur de vos positions aujourd'hui, par type, puis actif par actif quand vous choisissez un type en haut : valeur, plus-value latente en euros et en pourcentage, <a href="#return">rendement annuel</a>, investi (et dividendes, s'il y en a). À côté, leur répartition ; dessous, leur évolution. Les plus-values sont avant impôts.</p>
       <figure>
         <div class="window">
           <img data-shot="assets" src="../assets/img/assets-en.webp" width="1440" height="901" loading="lazy"
-               alt="Assets page: value, unrealized gain and amount invested by type, breakdown and evolution">
+               alt="Assets page: value, unrealized gain, annual return and amount invested by type, breakdown and evolution">
         </div>
         <figcaption><span lang="en">The assets of a fictitious household, by type.</span><span lang="fr">Les actifs d'un foyer fictif, par type.</span></figcaption>
       </figure>
@@ -195,7 +220,7 @@
       <p lang="en">An asset can only be deleted without any trade left: <span class="ui">“Cannot delete: 37 trade(s). Delete the trades first.”</span> Its prices are deleted with it. An asset sold in full needs no deleting: with a quantity of zero, it no longer counts, and its history stays.</p>
       <p lang="fr">Un actif ne se supprime que s'il ne lui reste aucune opération : <span class="ui">« Suppression impossible : 37 opération(s). Supprimez d'abord les opérations. »</span> Ses cours sont supprimés avec lui. Un actif vendu en totalité n'a pas besoin d'être supprimé : à quantité nulle, il ne compte plus, et son historique reste.</p>
 
-      <p class="doc-meta"><span lang="en">Updated on 5 December 2026 for Paraige 0.3.</span><span lang="fr">Mis à jour le 5 décembre 2026 pour Paraige 0.3.</span></p>
+      <p class="doc-meta"><span lang="en">Updated on 11 December 2026 for Paraige 0.3.9.</span><span lang="fr">Mis à jour le 11 décembre 2026 pour Paraige 0.3.9.</span></p>
 
       <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
     </main>

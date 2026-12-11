@@ -54,7 +54,7 @@
     <main id="main" class="doc">
       <p class="doc-eyebrow"><span lang="en">Your wealth</span><span lang="fr">Votre patrimoine</span></p>
       <h1><span lang="en">Owners and shares</span><span lang="fr">Détenteurs et quotes-parts</span></h1>
-      <p class="lede"><span lang="en">Follow a household: add owners, share an account or an asset, see each one's wealth.</span><span lang="fr">Suivre un foyer : ajouter des détenteurs, partager un compte ou un actif, voir le patrimoine de chacun.</span></p>
+      <p class="lede"><span lang="en">Follow a household: add owners, share an account or an asset, see each one's wealth, or that of a group such as a couple.</span><span lang="fr">Suivre un foyer : ajouter des détenteurs, partager un compte ou un actif, voir le patrimoine de chacun, ou d'un groupe comme un couple.</span></p>
       <p lang="en">An <strong>owner</strong> is a person whose wealth you follow: you, your partner, a child. Each account, each asset purchase and each loan says who it belongs to, and in what <strong>share</strong>. Paraige can then show the wealth of the whole household, or of one person.</p>
       <p lang="fr">Un <strong>détenteur</strong> est une personne dont vous suivez le patrimoine : vous, votre conjoint, un enfant. Chaque compte, chaque achat d'actif et chaque emprunt dit à qui il appartient, et pour quelle <strong>quote-part</strong>. Paraige peut alors montrer le patrimoine du foyer entier, ou d'une seule personne.</p>
 
@@ -139,14 +139,42 @@
       <h2 id="filter"><span lang="en">See one person's wealth</span><span lang="fr">Voir le patrimoine d'une personne</span></h2>
       <p lang="en">At the top of most pages, <span class="ui">“Owner: All | Camille | Thomas”</span> chooses whose wealth is shown. <span class="ui">“All”</span> is the whole household. With one owner, each amount is multiplied by their share: a joint account held 50 / 50 counts for half of its balance, a loan for half of what is still owed.</p>
       <p lang="fr">En haut de la plupart des pages, <span class="ui">« Détenteur : Tous | Camille | Thomas »</span> choisit le patrimoine affiché. <span class="ui">« Tous »</span>, c'est le foyer entier. Avec un détenteur, chaque montant est multiplié par sa quote-part : un compte joint détenu à 50 / 50 compte pour la moitié de son solde, un emprunt pour la moitié de ce qui reste dû.</p>
-      <p lang="en">The filter is on the Home, Cash flow, Recap, Projection, Accounts, Assets, Loans and Fixed charges pages, and on an asset's page. It only appears once there are at least two owners. In All transactions, the <span class="ui">“Owner”</span> filter keeps the transactions of their accounts, and the totals count their share.</p>
-      <p lang="fr">Le filtre est sur les pages Accueil, Flux, Récap, Projection, Comptes, Actifs, Emprunts et Frais fixes, et sur la page d'un actif. Il n'apparaît qu'à partir de deux détenteurs. Dans Tous les mouvements, le filtre <span class="ui">« Détenteur »</span> garde les mouvements de ses comptes, et les totaux comptent sa part.</p>
+      <p lang="en">The filter is on the Home, Cash flow, Recap, Projection, Accounts, Assets, Loans and Fixed charges pages, and on an asset's page. It only appears once there are at least two owners: alone, everything is yours, and <span class="ui">“All”</span> would show the same thing. On an asset's page, it lists only the people who hold that asset, and only when there are at least two. In All transactions, the <span class="ui">“Owner”</span> filter keeps the transactions of their accounts, and the totals count their share.</p>
+      <p lang="fr">Le filtre est sur les pages Accueil, Flux, Récap, Projection, Comptes, Actifs, Emprunts et Frais fixes, et sur la page d'un actif. Il n'apparaît qu'à partir de deux détenteurs : seul, tout vous appartient, et <span class="ui">« Tous »</span> montrerait la même chose. Sur la page d'un actif, il ne propose que les personnes qui détiennent cet actif, et seulement s'il y en a au moins deux. Dans Tous les mouvements, le filtre <span class="ui">« Détenteur »</span> garde les mouvements de ses comptes, et les totaux comptent sa part.</p>
       <p lang="en">The figures of each person always add up to the household's: Camille's net worth plus Thomas's equals the net worth of “All”, give or take a rounded cent.</p>
       <p lang="fr">Les chiffres de chacun s'additionnent toujours pour donner ceux du foyer : le patrimoine net de Camille plus celui de Thomas égale celui de « Tous », à un centime d'arrondi près.</p>
 
+      <h2 id="groups"><span lang="en">Groups of owners</span><span lang="fr">Groupes de détenteurs</span></h2>
+      <p lang="en">A <strong>group</strong> brings several owners together under one name, for instance <span class="ui">“Couple”</span> for you and your partner, or <span class="ui">“Parents”</span> in a household with children. Chosen in the Owner filter, it shows what its members own together: their shares are added up.</p>
+      <p lang="fr">Un <strong>groupe</strong> réunit plusieurs détenteurs sous un nom, par exemple <span class="ui">« Couple »</span> pour vous et votre conjoint, ou <span class="ui">« Parents »</span> dans un foyer avec enfants. Choisi dans le filtre Détenteur, il montre ce que ses membres possèdent ensemble : leurs quotes-parts s'additionnent.</p>
+      <ul>
+        <li lang="en">A joint account held 50 / 50 by the two members of “Couple” counts in full.</li>
+        <li lang="fr">Un compte joint détenu à 50 / 50 par les deux membres de « Couple » compte en entier.</li>
+        <li lang="en">Each member's personal accounts count, as with the owner alone.</li>
+        <li lang="fr">Les comptes personnels de chaque membre comptent, comme avec le détenteur seul.</li>
+        <li lang="en">A child's savings account does not count if the child is not in the group.</li>
+        <li lang="fr">Le livret d'un enfant ne compte pas si l'enfant n'est pas dans le groupe.</li>
+        <li lang="en">A loan taken out by the two members counts for all that is still owed.</li>
+        <li lang="fr">Un emprunt pris par les deux membres compte pour tout ce qui reste dû.</li>
+      </ul>
+      <p lang="en">Groups are optional: create none, one or several, in Administration › Owners › <span class="ui">“Groups of owners”</span> › <span class="ui">“New group”</span>. Give a name and tick the members, at least two. The name cannot be that of another group or of an owner, since both appear in the same filter. Click a group to rename it, change its members or delete it. An owner can belong to several groups.</p>
+      <p lang="fr">Les groupes sont facultatifs : aucun, un ou plusieurs, dans Administration › Détenteurs › <span class="ui">« Groupes de détenteurs »</span> › <span class="ui">« Nouveau groupe »</span>. Donnez un nom et cochez les membres, au moins deux. Le nom ne peut pas être celui d'un autre groupe ni d'un détenteur, puisque les deux apparaissent dans le même filtre. Cliquez sur un groupe pour le renommer, changer ses membres ou le supprimer. Un détenteur peut faire partie de plusieurs groupes.</p>
+      <p lang="en">A group holds nothing itself: accounts, assets and loans keep their owners and shares. Deleting a group changes nothing else; deleting an owner removes them from their groups.</p>
+      <p lang="fr">Un groupe ne détient rien lui-même : comptes, actifs et emprunts gardent leurs détenteurs et leurs quotes-parts. Supprimer un groupe ne change rien d'autre ; supprimer un détenteur le retire de ses groupes.</p>
+
+      <h2 id="filter-settings"><span lang="en">Set up the Owner filter</span><span lang="fr">Régler le filtre Détenteur</span></h2>
+      <p lang="en">Under the groups, the <span class="ui">“Owner filter”</span> card chooses what the filter offers, and where pages start.</p>
+      <p lang="fr">Sous les groupes, la carte <span class="ui">« Filtre Détenteur »</span> choisit ce que propose le filtre, et où démarrent les pages.</p>
+      <ul>
+        <li lang="en"><span class="ui">“Choices offered, besides “All””</span>: <span class="ui">“Owners and groups”</span> (the default), <span class="ui">“Owners only”</span> or <span class="ui">“Groups only”</span>. With “Groups only”, a couple can follow just <span class="ui">“All | Couple”</span>, without one tab per person.</li>
+        <li lang="fr"><span class="ui">« Choix proposés, en plus de « Tous » »</span> : <span class="ui">« Détenteurs et groupes »</span> (par défaut), <span class="ui">« Détenteurs seulement »</span> ou <span class="ui">« Groupes seulement »</span>. Avec « Groupes seulement », un couple peut se contenter de <span class="ui">« Tous | Couple »</span>, sans un onglet par personne.</li>
+        <li lang="en"><span class="ui">“Choice when a page opens”</span>: <span class="ui">“All”</span>, an owner or a group. Pages opened from the sidebar start on it; it can then be changed on each page.</li>
+        <li lang="fr"><span class="ui">« Choix à l'ouverture des pages »</span> : <span class="ui">« Tous »</span>, un détenteur ou un groupe. Les pages ouvertes depuis la barre latérale démarrent dessus ; il se change ensuite sur chaque page.</li>
+      </ul>
+
       <h2 id="delete"><span lang="en">Delete an owner</span><span lang="fr">Supprimer un détenteur</span></h2>
-      <p lang="en">An owner can only be deleted once nothing refers to them any more. Otherwise, their form says what is in the way: <span class="ui">“Cannot delete: 2 account(s), 5 asset trade(s) and 1 loan(s) attached.”</span> Give those shares to someone else first, or delete what is no longer needed. Deleting cannot be undone.</p>
-      <p lang="fr">Un détenteur ne se supprime que lorsque plus rien ne le désigne. Sinon, son formulaire dit ce qui l'en empêche : <span class="ui">« Suppression impossible : 2 compte(s), 5 opération(s) d'actifs et 1 emprunt(s) rattachés. »</span> Donnez d'abord ces quotes-parts à quelqu'un d'autre, ou supprimez ce qui ne sert plus. La suppression est définitive.</p>
+      <p lang="en">An owner can only be deleted once nothing refers to them any more. Otherwise, their form says what is in the way: <span class="ui">“Cannot delete: 2 account(s), 5 asset trade(s) and 1 loan(s) attached.”</span> Give those shares to someone else first, or delete what is no longer needed. Deleting cannot be undone. The owner is also removed from their groups.</p>
+      <p lang="fr">Un détenteur ne se supprime que lorsque plus rien ne le désigne. Sinon, son formulaire dit ce qui l'en empêche : <span class="ui">« Suppression impossible : 2 compte(s), 5 opération(s) d'actifs et 1 emprunt(s) rattachés. »</span> Donnez d'abord ces quotes-parts à quelqu'un d'autre, ou supprimez ce qui ne sert plus. La suppression est définitive. Le détenteur est aussi retiré de ses groupes.</p>
 
       <aside class="callout privacy">
         <p class="callout-title"><span lang="en">Owners are not user accounts</span><span lang="fr">Les détenteurs ne sont pas des comptes d'utilisateur</span></p>
@@ -154,7 +182,7 @@
         <p lang="fr">Il n'y a pas de connexion par personne : qui ouvre Paraige sur cet ordinateur voit tout le foyer. Pour protéger les données des autres utilisateurs de l'ordinateur, <a href="security.html">chiffrez la base</a>.</p>
       </aside>
 
-      <p class="doc-meta"><span lang="en">Updated on 7 December 2026 for Paraige 0.3.3.</span><span lang="fr">Mis à jour le 7 décembre 2026 pour Paraige 0.3.3.</span></p>
+      <p class="doc-meta"><span lang="en">Updated on 11 December 2026 for Paraige 0.3.9.</span><span lang="fr">Mis à jour le 11 décembre 2026 pour Paraige 0.3.9.</span></p>
 
       <nav class="doc-pager" aria-label="Pages" data-docs-pager></nav>
     </main>
